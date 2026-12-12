@@ -481,8 +481,8 @@ namespace Configs {
                 injected.sniff = QJsonObject{{"action", "sniff"}};
                 if (!settings.resolve_domain_strategy.isEmpty()) {
                     QJsonArray resolveInbounds{tags::mixedIn, tags::tunIn};
-                for (const auto &listener : routeDeps.listeners) resolveInbounds << listener.inboundTag;
-                injected.resolve = QJsonObject{
+                    for (const auto &listener : routeDeps.listeners) resolveInbounds << listener.inboundTag;
+                    injected.resolve = QJsonObject{
                         {"inbound", resolveInbounds},
                         {"action", "resolve"},
                         {"strategy", settings.resolve_domain_strategy},
