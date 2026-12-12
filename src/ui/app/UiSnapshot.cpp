@@ -16,6 +16,7 @@
 #include "include/database/SettingsRepo.h"
 #include "include/ui/setting/RouteItem.h"
 #include "include/ui/setting/dialog_listeners.h"
+#include "include/ui/profile/dialog_edit_profile.h"
 
 namespace UiSnapshot {
     namespace {
@@ -128,6 +129,19 @@ namespace UiSnapshot {
             });
         });
         at += 1500;
+        // THRONE_UI_SNAPSHOT_PROFILE=<id>: that profile's editor too.
+        if (const int profileId = qEnvironmentVariableIntValue("THRONE_UI_SNAPSHOT_PROFILE"); profileId > 0) {
+            QTimer::singleShot(at, mainWindow, [mainWindow, profileId] {
+                auto *dialog = new DialogEditProfile(QString(), profileId, mainWindow);
+                dialog->setAttribute(Qt::WA_DeleteOnClose);
+                dialog->show();
+                QTimer::singleShot(900, dialog, [dialog] {
+                    save(dialog, QStringLiteral("profile-edit"));
+                    dialog->reject();
+                });
+            });
+            at += 2000;
+        }
         QTimer::singleShot(at, mainWindow, [mainWindow] {
             QMetaObject::invokeMethod(mainWindow, "on_menu_exit_triggered", Qt::QueuedConnection);
         });
