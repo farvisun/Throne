@@ -24,11 +24,13 @@
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
 #include "include/database/SettingsRepo.h"
+#include "include/engine/EngineHost.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/vpn/VpnAuthController.h"
 #include "include/engine/vpn/VpnEndpoints.h"
 #include "include/global/LocalNetwork.hpp"
 #include "include/global/RunningProfiles.hpp"
+#include "include/ui/setting/ThemeManager.hpp"
 #include "include/stats/autoselector/AutoSelectorMonitor.hpp"
 #include "include/sys/KillSwitch.hpp"
 #include "include/ui/app/GuiStartup.h"
@@ -235,11 +237,8 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     const auto* settings = Configs::dataManager->settingsRepo.get();
 
     auto refresh_speed_label = [=,this] {
-        if (traffic_update_cache == "") {
-            ui->label_speed->setText(QObject::tr("Proxy: %1\nDirect: %2").arg("", ""));
-        } else {
-            ui->label_speed->setText(traffic_update_cache);
-        }
+        // Blank while nothing runs: two empty "Proxy:" and "Direct:" rows read as a broken readout.
+        ui->label_speed->setText(traffic_update_cache);
     };
 
     if (!traffic_update.isEmpty()) {
@@ -256,6 +255,7 @@ void MainWindow::refresh_status(const QString &traffic_update) {
 
     const auto running = runningSnapshot();
     const auto [group_name, runningDetail] = runningContextOf(running.get(), vpnAuth()->exitStateText());
+    refresh_status_dot();
     const QStringList liveLines = running != nullptr ? liveConnectionLines(running->id) : QStringList();
 
     if (QDateTime::currentSecsSinceEpoch() - last_test_time > 2) {
@@ -305,6 +305,17 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     refresh_window_title();
     refresh_tray_tooltip();
     refresh_startstop_button();
+}
+
+void MainWindow::refresh_status_dot() {
+    if (m_statusDot == nullptr) return;
+    const auto &tokens = themeManager()->tokens;
+    const auto *engine = Engine::host();
+    const auto state = engine != nullptr ? engine->connectionState() : Engine::ConnectionState::Idle;
+    const QColor colour = state == Engine::ConnectionState::Running ? tokens.success
+                        : state == Engine::ConnectionState::Idle    ? tokens.muted
+                                                                    : tokens.warning;
+    m_statusDot->setStyleSheet(QStringLiteral("background-color: %1; border-radius: %2px;").arg(colour.name()).arg(m_statusDot->width() / 2));
 }
 
 QStringList MainWindow::liveConnectionLines(int startedId) const {
@@ -548,11 +559,13 @@ void MainWindow::refresh_proxy_list_column_size() {
             std::array<int, columnCount> widths{};
             int pinnedWidth = 0;
             const auto *measured = static_cast<const QAbstractItemView *>(ui->profilesTableView);
+            // Breathing room on each side: content-tight columns run their text into the grid lines.
+            const int padding = hHeader->fontMetrics().horizontalAdvance(QLatin1Char('M'));
             // sizeHintForColumn only measures on-screen rows, so pin these or they jitter while scrolling.
             for (int col : {ProfilesTableModel::ColType, ProfilesTableModel::ColLatency, ProfilesTableModel::ColExitIP,
                             ProfilesTableModel::ColSpeed, ProfilesTableModel::ColTraffic}) {
                 if (hHeader->isSectionHidden(col)) continue;
-                const int content = qMax(measured->sizeHintForColumn(col), hHeader->sectionSizeHint(col));
+                const int content = qMax(measured->sizeHintForColumn(col), hHeader->sectionSizeHint(col)) + padding;
                 widths[col] = qBound(hHeader->minimumSectionSize(), qMax(content, group->calculated_column_width.value(col)),
                                      hHeader->maximumSectionSize());
                 pinnedWidth += widths[col];
@@ -565,10 +578,18 @@ void MainWindow::refresh_proxy_list_column_size() {
                     stretched << col;
                 }
             }
-            if (const int count = static_cast<int>(stretched.size()); count > 0) {
+            // The name is what people scan for, so it gets three parts of the room to the address's two.
+            const auto weightOf = [](int col) { return col == ProfilesTableModel::ColName ? 3 : 2; };
+            int totalWeight = 0;
+            for (const int col : stretched) totalWeight += weightOf(col);
+            if (totalWeight > 0) {
                 const int room = qMax(0, hHeader->viewport()->width() - pinnedWidth);
-                int remainder = room % count;
-                for (const int col : stretched) widths[col] = qMax(room / count, hHeader->minimumSectionSize()) + (remainder-- > 0 ? 1 : 0);
+                int given = 0;
+                for (const int col : stretched) {
+                    const int share = col == stretched.last() ? room - given : room * weightOf(col) / totalWeight;
+                    given += share;
+                    widths[col] = qMax(share, hHeader->minimumSectionSize());
+                }
             }
             group->clearCalculatedColumnWidth();
             for (int i = 0; i < columnCount; i++) {

@@ -405,6 +405,10 @@ private:
     void refresh_window_title();
     void refresh_tray_tooltip();
 
+    // The dot before the status text: green while connected, amber while connecting or stopping, grey when idle.
+    void refresh_status_dot();
+    QLabel *m_statusDot = nullptr;
+
     // One line per profile the running config carries besides startedId, with what uses it.
     QStringList liveConnectionLines(int startedId) const;
     void refresh_pin_action();

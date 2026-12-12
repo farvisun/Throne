@@ -31,26 +31,6 @@
           <height>0</height>
          </size>
         </property>
-        <property name="styleSheet">
-         <string notr="true">QToolButton {
-    padding-left: 8px;
-    padding-right: 8px;
-}
-
-/* The indicator shares the bottom row with the label (ToolButtonTextUnderIcon),
-   so the widest button in any language is the tight one -- its text runs closest
-   to the arrow. It fits because the drawn chevron only occupies the middle of
-   its 16px subcontrol box, leaving ~14px clear at the button edge against the
-   label's ~14.5px of slack. Don't pad the buttons to &quot;fix&quot; this: that widens
-   all five for a gap only one of them ever needs (#1665). If a future
-   translation looks cramped here, check that label first. */
-QToolButton::menu-indicator {
-    subcontrol-origin: border;
-    subcontrol-position: bottom right;
-    right: 2px;
-    bottom: 3px;
-}</string>
-        </property>
         <property name="text">
          <string>Program</string>
         </property>
@@ -75,26 +55,6 @@ QToolButton::menu-indicator {
           <width>0</width>
           <height>0</height>
          </size>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">QToolButton {
-    padding-left: 8px;
-    padding-right: 8px;
-}
-
-/* The indicator shares the bottom row with the label (ToolButtonTextUnderIcon),
-   so the widest button in any language is the tight one -- its text runs closest
-   to the arrow. It fits because the drawn chevron only occupies the middle of
-   its 16px subcontrol box, leaving ~14px clear at the button edge against the
-   label's ~14.5px of slack. Don't pad the buttons to &quot;fix&quot; this: that widens
-   all five for a gap only one of them ever needs (#1665). If a future
-   translation looks cramped here, check that label first. */
-QToolButton::menu-indicator {
-    subcontrol-origin: border;
-    subcontrol-position: bottom right;
-    right: 2px;
-    bottom: 3px;
-}</string>
         </property>
         <property name="text">
          <string>Settings</string>
@@ -121,26 +81,6 @@ QToolButton::menu-indicator {
           <height>0</height>
          </size>
         </property>
-        <property name="styleSheet">
-         <string notr="true">QToolButton {
-    padding-left: 8px;
-    padding-right: 8px;
-}
-
-/* The indicator shares the bottom row with the label (ToolButtonTextUnderIcon),
-   so the widest button in any language is the tight one -- its text runs closest
-   to the arrow. It fits because the drawn chevron only occupies the middle of
-   its 16px subcontrol box, leaving ~14px clear at the button edge against the
-   label's ~14.5px of slack. Don't pad the buttons to &quot;fix&quot; this: that widens
-   all five for a gap only one of them ever needs (#1665). If a future
-   translation looks cramped here, check that label first. */
-QToolButton::menu-indicator {
-    subcontrol-origin: border;
-    subcontrol-position: bottom right;
-    right: 2px;
-    bottom: 3px;
-}</string>
-        </property>
         <property name="text">
          <string>Groups</string>
         </property>
@@ -166,26 +106,6 @@ QToolButton::menu-indicator {
           <height>0</height>
          </size>
         </property>
-        <property name="styleSheet">
-         <string notr="true">QToolButton {
-    padding-left: 8px;
-    padding-right: 8px;
-}
-
-/* The indicator shares the bottom row with the label (ToolButtonTextUnderIcon),
-   so the widest button in any language is the tight one -- its text runs closest
-   to the arrow. It fits because the drawn chevron only occupies the middle of
-   its 16px subcontrol box, leaving ~14px clear at the button edge against the
-   label's ~14.5px of slack. Don't pad the buttons to &quot;fix&quot; this: that widens
-   all five for a gap only one of them ever needs (#1665). If a future
-   translation looks cramped here, check that label first. */
-QToolButton::menu-indicator {
-    subcontrol-origin: border;
-    subcontrol-position: bottom right;
-    right: 2px;
-    bottom: 3px;
-}</string>
-        </property>
         <property name="text">
          <string>Routing</string>
         </property>
@@ -210,26 +130,6 @@ QToolButton::menu-indicator {
           <width>0</width>
           <height>0</height>
          </size>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">QToolButton {
-    padding-left: 8px;
-    padding-right: 8px;
-}
-
-/* The indicator shares the bottom row with the label (ToolButtonTextUnderIcon),
-   so the widest button in any language is the tight one -- its text runs closest
-   to the arrow. It fits because the drawn chevron only occupies the middle of
-   its 16px subcontrol box, leaving ~14px clear at the button edge against the
-   label's ~14.5px of slack. Don't pad the buttons to &quot;fix&quot; this: that widens
-   all five for a gap only one of them ever needs (#1665). If a future
-   translation looks cramped here, check that label first. */
-QToolButton::menu-indicator {
-    subcontrol-origin: border;
-    subcontrol-position: bottom right;
-    right: 2px;
-    bottom: 3px;
-}</string>
         </property>
         <property name="text">
          <string>Tools</string>

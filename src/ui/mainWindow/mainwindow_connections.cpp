@@ -17,6 +17,7 @@
 #include "include/ui/utils/ConnectionsFilterHeader.h"
 #include "include/ui/utils/ConnectionsTreeFilterProxyModel.h"
 #include "include/ui/utils/ConnectionsTreeModel.h"
+#include "include/ui/utils/EmptyStateOverlay.h"
 #include "include/ui/utils/ThemedIcon.hpp"
 
 #include <algorithm>
@@ -214,6 +215,8 @@ void MainWindow::setupConnectionList()
     connectionsFilterModel = new ConnectionsTreeFilterProxyModel(this);
     connectionsFilterModel->setSourceModel(connectionsModel);
     ui->connections->setModel(connectionsFilterModel);
+    EmptyState::Attach(ui->connections, tr("No connections"),
+                       tr("Connections made through Throne show up here while a profile is connected."));
 
     // Order matters: setModel() after this would re-init the sections and drop the resize modes below.
     connectionFilterHeader = new ConnectionsFilterHeader(ui->connections);
@@ -223,6 +226,7 @@ void MainWindow::setupConnectionList()
 
     auto* header = ui->connections->header();
     header->setHighlightSections(false);
+    header->setDefaultAlignment(Qt::AlignLeading | Qt::AlignVCenter);
     connectionFilterHeader->setUserWidths(ParseConnectionColumnWidths(Configs::dataManager->settingsRepo->connection_column_widths));
     connect(connectionFilterHeader, &ConnectionsFilterHeader::userWidthsChanged, this, [this]
     {

@@ -742,6 +742,10 @@ set(PROJECT_SOURCES
         src/global/Common.cpp
         include/ui/app/GuiStartup.h
         src/ui/app/GuiStartup.cpp
+        include/ui/app/UiSnapshot.h
+        src/ui/app/UiSnapshot.cpp
+        include/ui/utils/EmptyStateOverlay.h
+        src/ui/utils/EmptyStateOverlay.cpp
         include/ui/app/dialog_about.h
         src/ui/app/dialog_about.cpp
         include/ui/app/dialog_update.h

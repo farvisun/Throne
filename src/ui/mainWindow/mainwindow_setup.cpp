@@ -297,6 +297,12 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     });
     // Carries profile names and the exit lookup service's answer; as AutoText a tag on the first line renders it all as HTML.
     ui->label_running->setTextFormat(Qt::PlainText);
+    m_statusDot = new QLabel(this);
+    m_statusDot->setFixedSize(8, 8);
+    ui->horizontalLayout->insertWidget(0, m_statusDot, 0, Qt::AlignVCenter);
+    ui->horizontalLayout->insertSpacing(1, 6);
+    if (auto *engine = Engine::host()) connect(engine, &Engine::EngineControl::connectionStateChanged, this, [this] { refresh_status_dot(); });
+    connect(themeManager(), &ThemeManager::themeChanged, this, [this] { refresh_status_dot(); });
     ui->label_running->installEventFilter(this);
     ui->label_inbound->installEventFilter(this);
     ui->splitter->installEventFilter(this);
@@ -337,6 +343,15 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->toolButton_testing->setMenu(ui->menuTesting);
     ui->toolButton_tools->setMenu(ui->menuTools);
     ui->toolButton_program->installEventFilter(this);
+
+    // Flat buttons that only frame on hover, as in a native toolbar. Each opens its menu on click, so no arrow is drawn: under
+    // the label it collided with long words in every style.
+    for (auto *button : {ui->toolButton_program, ui->toolButton_preferences, ui->toolButton_testing, ui->toolButton_routing,
+                         ui->toolButton_tools}) {
+        button->setAutoRaise(true);
+        button->setStyleSheet(QStringLiteral("QToolButton { padding: 2px 10px; }"
+                                             "QToolButton::menu-indicator { image: none; width: 0px; }"));
+    }
 
     designMinimumSize = minimumSize();
     applyTopBarMetrics();
@@ -698,6 +713,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->profilesTableView->verticalHeader()->setSectionResizeMode(QHeaderView::Fixed);
     ui->profilesTableView->setTabKeyNavigation(false);
     ui->profilesTableView->horizontalHeader()->setResizeContentsPrecision(0);
+    // Headers line up with the cell text under them, as in native list views.
+    ui->profilesTableView->horizontalHeader()->setDefaultAlignment(Qt::AlignLeading | Qt::AlignVCenter);
 
     connect(ui->profilesTableView->verticalScrollBar(), &QScrollBar::valueChanged, ui->profilesTableView, [=, this] {
         if (!ui->profilesTableView->isVisible()) return;
