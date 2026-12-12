@@ -62,6 +62,19 @@ namespace {
             QProxyStyle::drawPrimitive(element, option, painter, widget);
         }
     };
+
+    // Fusion and the other Qt styles size a tab to the text with no slack and lift the selected one two pixels, which brings
+    // its glyph tops against the tab's top edge. Taller tabs and no lift keep every label clear of the frame.
+    class RoomyTabsStyle : public QProxyStyle {
+    public:
+        using QProxyStyle::QProxyStyle;
+
+        int pixelMetric(PixelMetric metric, const QStyleOption *option, const QWidget *widget) const override {
+            if (metric == PM_TabBarTabVSpace) return QProxyStyle::pixelMetric(metric, option, widget) + 6;
+            if (metric == PM_TabBarTabShiftVertical) return 0;
+            return QProxyStyle::pixelMetric(metric, option, widget);
+        }
+    };
 }
 
 struct ThemeColors {
@@ -465,6 +478,8 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 12, 1)
             if (windows11Tabs) style = new Windows11TableStyle(style);
 #endif
+            // QMacStyle draws its own segmented tabs, which have the room already.
+            if (styleName.compare(QStringLiteral("macos"), Qt::CaseInsensitive) != 0) style = new RoomyTabsStyle(style);
             qApp->setStyle(style);
         }
         macosPane = styleName.compare(QStringLiteral("macos"), Qt::CaseInsensitive) == 0;
