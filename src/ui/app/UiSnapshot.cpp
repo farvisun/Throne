@@ -16,6 +16,7 @@
 #include "include/database/SettingsRepo.h"
 #include "include/ui/setting/RouteItem.h"
 #include "include/ui/setting/dialog_listeners.h"
+#include "include/ui/setting/dialog_dev_proxy.h"
 #include "include/ui/profile/dialog_edit_profile.h"
 
 namespace UiSnapshot {
@@ -129,6 +130,16 @@ namespace UiSnapshot {
             });
         });
         at += 1500;
+        QTimer::singleShot(at, mainWindow, [mainWindow] {
+            // Its tool checks run child processes; give them time to land.
+            auto *dialog = new DialogDevProxy(mainWindow);
+            dialog->show();
+            QTimer::singleShot(5000, dialog, [dialog] {
+                save(dialog, QStringLiteral("dev-proxy"));
+                dialog->reject();
+            });
+        });
+        at += 6000;
         // THRONE_UI_SNAPSHOT_PROFILE=<id>: that profile's editor too.
         if (const int profileId = qEnvironmentVariableIntValue("THRONE_UI_SNAPSHOT_PROFILE"); profileId > 0) {
             QTimer::singleShot(at, mainWindow, [mainWindow, profileId] {
