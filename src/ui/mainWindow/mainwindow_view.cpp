@@ -467,11 +467,25 @@ void MainWindow::set_traffic_lines(const QList<Stats::TrafficLine> &lines) {
     if (trafficChart == nullptr) return;
     const bool extras = Configs::dataManager->settingsRepo->traffic_graph_extras;
     m_trafficFolded = false;
+    m_trafficLineRow.clear();
     QList<LiveChartRow> rows;
     int nextSlot = 1;
+    int proxyRow = 0;
     for (const auto &line : lines) {
         LiveChartRow row;
         row.key = line.key;
+        // A listener's or a live rule's own profile: always its own line, named after what uses it.
+        const QStringList users = line.kind == Stats::TrafficLineKind::Route && line.key.startsWith(QLatin1String("route:"))
+                                      ? Configs::RunningLiveUsers(line.key.mid(6).toInt())
+                                      : QStringList();
+        if (!users.isEmpty()) {
+            row.label = line.name;
+            row.kind = users.join(QStringLiteral(", "));
+            row.paletteSlot = std::min(nextSlot++, 4);
+            m_trafficLineRow << static_cast<int>(rows.size());
+            rows << row;
+            continue;
+        }
         switch (line.kind) {
             case Stats::TrafficLineKind::Proxy:
                 row.label = tr("Proxy");
@@ -483,6 +497,7 @@ void MainWindow::set_traffic_lines(const QList<Stats::TrafficLine> &lines) {
             case Stats::TrafficLineKind::Other:
                 if (!extras) {
                     m_trafficFolded = true;
+                    m_trafficLineRow << -1;
                     continue;
                 }
                 row.label = line.name;
@@ -496,8 +511,14 @@ void MainWindow::set_traffic_lines(const QList<Stats::TrafficLine> &lines) {
                 row.paletteSlot = -1;
                 break;
         }
+        if (line.kind == Stats::TrafficLineKind::Proxy) proxyRow = static_cast<int>(rows.size());
+        m_trafficLineRow << static_cast<int>(rows.size());
         rows << row;
     }
+    for (auto &row : m_trafficLineRow) {
+        if (row < 0) row = proxyRow;
+    }
+    m_trafficRowCount = static_cast<int>(rows.size());
     trafficChart->setRows(rows);
 }
 
@@ -509,9 +530,9 @@ void MainWindow::add_traffic_point(qint64 monoMs, bool coreRunning, const QVecto
         trafficChart->addPoint(monoMs, coreRunning, values);
         return;
     }
-    QVector<double> folded(4, std::numeric_limits<double>::quiet_NaN());
-    for (qsizetype line = 0; line < m_trafficLines.size(); ++line) {
-        const int at = m_trafficLines[line].kind == Stats::TrafficLineKind::Direct ? 2 : 0;
+    QVector<double> folded(m_trafficRowCount * 2, std::numeric_limits<double>::quiet_NaN());
+    for (qsizetype line = 0; line < m_trafficLines.size() && line < m_trafficLineRow.size(); ++line) {
+        const int at = m_trafficLineRow[line] * 2;
         for (int k = 0; k < 2; ++k) {
             const double v = values[line * 2 + k];
             if (std::isnan(v)) continue;

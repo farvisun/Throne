@@ -328,6 +328,8 @@ namespace Engine {
                 }
                 return false;
             }
+            // Before beginRun: the traffic graph names a live outbound's line after what uses it.
+            Configs::SetRunningLiveProfiles(result->liveProfiles);
             m_stats->beginRun(result->chainGroups);
             m_autoSelector->noteBuilt(ent, result->autoSelectors);
 
@@ -338,7 +340,6 @@ namespace Engine {
             Configs::SetRunningProfiles(result->involvedProfiles);
             Configs::SetRunningRoute(result->routeId);
             Configs::SetRunningRouteRules({result->routeRuleOrigins, result->outboundNames, result->vpnEndpointProfiles});
-            Configs::SetRunningLiveProfiles(result->liveProfiles);
             for (auto it = result->liveProfiles.cbegin(); it != result->liveProfiles.cend(); ++it) {
                 if (it.key() == ent->id) continue;
                 const auto live = Configs::dataManager->profilesRepo->GetProfile(it.key());

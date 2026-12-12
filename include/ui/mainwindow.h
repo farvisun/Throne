@@ -308,6 +308,9 @@ private:
     QList<Stats::TrafficLine> m_trafficLines;
     // Route, aux and "other" lines summed into Proxy because the graph shows only Proxy and Direct.
     bool m_trafficFolded = false;
+    // Per traffic line, the chart row it is drawn on; hidden lines are summed into the Proxy row.
+    QList<int> m_trafficLineRow;
+    int m_trafficRowCount = 0;
     QTimer *m_trafficGraphSaveDebounce = nullptr;
     QAction *m_trafficStatsChartAction = nullptr;
     using LiveRates = Engine::LiveRates;
