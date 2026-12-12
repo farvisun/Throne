@@ -81,7 +81,11 @@ namespace Engine {
         void submitAutoAnswer(const VpnAuthChallenge &challenge, const QString &username, const QString &password,
                               const QString &secret, const QMap<QString, QString> &formValues);
 
-        void autoRestartForAuth(const QString &endpointTag, int profileID);
+        // waitSecs > 0 holds the restart that long first, so a TOTP code the server just refused is not sent again.
+        void autoRestartForAuth(const QString &endpointTag, int profileID, int waitSecs = 0);
+
+        // 0 unless otpID is a TOTP entry still showing the code last sent for endpointTag; then until the next window.
+        [[nodiscard]] int secondsUntilFreshCode(const QString &endpointTag, int otpID) const;
 
         void offerRestartForAuth(const QString &endpointTag, int profileID, const QString &error);
 
@@ -112,6 +116,8 @@ namespace Engine {
         QSet<QString> m_vpnChallengeAnswering;
         QHash<int, int> m_vpnAutoRestarts;
         qint64 m_vpnAutoRestartAt = 0;
+        // A restart waiting for the next TOTP window; the poller reports the failure again meanwhile.
+        bool m_vpnAutoRestartPending = false;
         // This run already restarted for a sign-in, or asked whether to; one question per run.
         bool m_vpnRestartOffered = false;
         quint64 m_vpnRunSerial = 0;

@@ -206,6 +206,7 @@ namespace Engine {
         m_cancelTimers.clear();
         m_authFailed = false;
         m_vpnRestartOffered = false;
+        m_vpnAutoRestartPending = false;
         ++m_vpnRunSerial;
         emit endpointStatusChanged({}, {}, false);
     }
@@ -434,19 +435,47 @@ namespace Engine {
         });
     }
 
-    void VpnAuthController::autoRestartForAuth(const QString &endpointTag, int profileID) {
+    int VpnAuthController::secondsUntilFreshCode(const QString &endpointTag, int otpID) const {
+        const auto otp = Configs::dataManager->otpProfilesRepo->GetOtpProfile(otpID);
+        if (otp == nullptr || otp->type != OTP::Type::TOTP) return 0;
+        const auto last = m_vpnOtpLastCode.value(endpointTag);
+        if (last.isEmpty() || otp->CurrentCode() != last) return 0;
+        return OTP::SecondsRemaining(*otp) + 1;
+    }
+
+    void VpnAuthController::autoRestartForAuth(const QString &endpointTag, int profileID, int waitSecs) {
         const auto running = m_control->runningSnapshot();
-        if (running == nullptr) return;
+        if (running == nullptr || m_vpnAutoRestartPending) return;
 
         const auto now = QDateTime::currentSecsSinceEpoch();
         if (now - m_vpnAutoRestartAt < kAutoRestartCooldownSecs) return;
 
-        m_vpnAutoRestarts[profileID] = m_vpnAutoRestarts.value(profileID) + 1;
+        const auto name = Stats::VpnEndpointDisplayName(endpointTag);
+        if (waitSecs > 0) {
+            m_vpnAutoRestartPending = true;
+            MW_show_log(MainWindowTr::tr("[VPN] %1 rejected the one-time code; retrying with the next code in %2 s.").arg(name).arg(waitSecs));
+            const auto run = m_vpnRunSerial;
+            const int runningID = running->id;
+            QPointer<VpnAuthController> self(this);
+            QTimer::singleShot(waitSecs * 1000, this, [self, run, runningID, endpointTag, profileID] {
+                if (self == nullptr) return;
+                self->m_vpnAutoRestartPending = false;
+                if (self->m_vpnRunSerial != run) return;
+                if (const auto current = self->m_control->runningSnapshot(); current == nullptr || current->id != runningID) return;
+                self->autoRestartForAuth(endpointTag, profileID, 0);
+            });
+            return;
+        }
+
+        const int attempt = m_vpnAutoRestarts.value(profileID) + 1;
+        m_vpnAutoRestarts[profileID] = attempt;
         m_vpnAutoRestartAt = now;
         m_vpnRestartOffered = true;
 
-        MW_show_log(MainWindowTr::tr("[VPN] %1 rejected the saved credentials; restarting the profile with a new one-time code.")
-                        .arg(Stats::VpnEndpointDisplayName(endpointTag)));
+        MW_show_log(MainWindowTr::tr("[VPN] %1 rejected the sign-in; restarting the profile with a new one-time code (%2/%3).")
+                        .arg(name)
+                        .arg(attempt)
+                        .arg(kMaxAutoRestarts));
         restartForAuth(running->id, false);
     }
 
@@ -503,9 +532,13 @@ namespace Engine {
         // Only the exit's failure has already cut the proxy off; a restart for any other endpoint drops working connections.
         const bool isExit = endpointTag == QStringLiteral("proxy");
         // OpenConnect reads credentials once, at build time, so only a rebuild hands it a new code. OpenVPN asks the poller
-        // on every session, so its terminal failure goes to the credentials prompt.
-        if (ocon != nullptr && ocon->otp_profile_id >= 0 && m_vpnAutoRestarts.value(profileID) < kMaxAutoRestarts) {
-            if (isExit) autoRestartForAuth(endpointTag, profileID);
+        // on every session: a server that ends the session on a refused code (rather than asking again) also needs a
+        // restart, but one whose session already refused kMaxOtpRejects fresh codes has the wrong password, so that goes
+        // to the credentials prompt.
+        const int otpID = ocon != nullptr ? ocon->otp_profile_id : ovpn->otp_profile_id;
+        const bool codesSpent = ovpn != nullptr && m_vpnOtpRejects.value(endpointTag) >= kMaxOtpRejects;
+        if (otpID >= 0 && !codesSpent && m_vpnAutoRestarts.value(profileID) < kMaxAutoRestarts) {
+            if (isExit) autoRestartForAuth(endpointTag, profileID, ovpn != nullptr ? secondsUntilFreshCode(endpointTag, otpID) : 0);
             else if (!m_vpnRestartOffered) offerRestartForAuth(endpointTag, profileID, error);
             return;
         }
