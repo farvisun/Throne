@@ -32,6 +32,7 @@
 #include "include/sys/ServiceManager.hpp"
 #include "include/ui/app/GuiStartup.h"
 #include "include/ui/app/UiSnapshot.h"
+#include "include/ui/utils/ReadableText.h"
 #include "include/ui/mainwindow.h"
 #include "include/stats/traffic/TrafficStatsManager.hpp"
 #include "include/api/RPC.h"
@@ -191,6 +192,7 @@ int main(int argc, char* argv[]) {
     if (Configs::dataManager->settingsRepo->start_minimal) Configs::dataManager->settingsRepo->flag_tray = true;
 
     GuiStartup::LoadTranslator();
+    ReadableText::Install(&a);
 
     // Must follow the single-instance check: opening the log earlier truncates the running instance's file and fakes a crash marker.
     Engine::Bootstrap::StartLogging(dataDir);

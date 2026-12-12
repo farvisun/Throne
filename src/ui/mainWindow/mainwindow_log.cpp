@@ -16,6 +16,7 @@
 #include "3rdparty/qv2ray/v2/ui/LogHighlighter.hpp"
 #include "include/ui/setting/ThemeManager.hpp"
 #include "include/ui/utils/ThemedIcon.hpp"
+#include "include/ui/utils/ReadableText.h"
 
 using Qv2ray::ui::LogLevel;
 
@@ -47,6 +48,9 @@ namespace {
         QTextBlockFormat format;
         format.setLeftMargin(indent);
         format.setTextIndent(-indent);
+        // Wrapped continuations need air between them, and a little more between entries.
+        format.setLineHeight(ReadableText::kLineHeightPercent - 10, QTextBlockFormat::ProportionalHeight);
+        format.setBottomMargin(1);
         return format;
     }
 

@@ -45,7 +45,7 @@ namespace EmptyState {
             void restyle() {
                 const auto &tokens = themeManager()->tokens;
                 setText(QStringLiteral("<div style='font-size:15px; font-weight:600; color:%1'>%2</div>"
-                                       "<div style='margin-top:6px; color:%3'>%4</div>")
+                                       "<div style='margin-top:6px; line-height:135%; color:%3'>%4</div>")
                             .arg(tokens.onSurface.name(), m_title.toHtmlEscaped(), tokens.muted.name(), m_hint.toHtmlEscaped()));
             }
 

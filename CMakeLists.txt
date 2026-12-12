@@ -746,6 +746,8 @@ set(PROJECT_SOURCES
         src/ui/app/UiSnapshot.cpp
         include/ui/utils/EmptyStateOverlay.h
         src/ui/utils/EmptyStateOverlay.cpp
+        include/ui/utils/ReadableText.h
+        src/ui/utils/ReadableText.cpp
         include/ui/app/dialog_about.h
         src/ui/app/dialog_about.cpp
         include/ui/app/dialog_update.h
