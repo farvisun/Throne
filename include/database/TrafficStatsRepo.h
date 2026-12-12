@@ -41,6 +41,20 @@ namespace Configs {
         long long down = 0;
     };
 
+    struct AppSeriesPoint {
+        long long bucket_start = 0;
+        QString process_name;
+        long long up = 0;
+        long long down = 0;
+    };
+
+    struct ConfigSeriesPoint {
+        long long bucket_start = 0;
+        int profile_id = 0;
+        long long up = 0;
+        long long down = 0;
+    };
+
     // Kept so deleted/renamed configs and moved apps still resolve in the dashboard.
     struct ConfigMetaRow {
         int profile_id = 0;
@@ -85,6 +99,10 @@ namespace Configs {
         // Empty buckets are omitted; utcOffsetSecs (east of UTC) shifts the UTC-aligned grouping so bucket_start is the local boundary epoch.
         QList<TrafficSeriesPoint> QueryConfigSeries(long long fromSecs, long long toSecs, long long bucketSecs, long long utcOffsetSecs);
         QList<TrafficSeriesPoint> QueryAppSeries(long long fromSecs, long long toSecs, long long bucketSecs, long long utcOffsetSecs);
+        // As QueryConfigSeries, one point per bucket and profile.
+        QList<ConfigSeriesPoint> QueryConfigSeriesByProfile(long long fromSecs, long long toSecs, long long bucketSecs, long long utcOffsetSecs);
+        // As QueryAppSeries, one point per bucket and process.
+        QList<AppSeriesPoint> QueryAppSeriesByName(long long fromSecs, long long toSecs, long long bucketSecs, long long utcOffsetSecs);
 
         [[nodiscard]] bool Disabled() const { return disabled.load(); }
 

@@ -234,6 +234,58 @@ namespace Configs {
         return out;
     }
 
+    QList<ConfigSeriesPoint> TrafficStatsRepo::QueryConfigSeriesByProfile(long long fromSecs, long long toSecs, long long bucketSecs, long long utcOffsetSecs) {
+        QList<ConfigSeriesPoint> out;
+        if (bucketSecs <= 0) return out;
+        const std::string bkt = bucketExpr(bucketSecs, utcOffsetSecs);
+        read("QueryConfigSeriesByProfile", [&] {
+            auto q = db.queryThrow(
+                "SELECT " + bkt + " AS bkt, profile_id, SUM(u), SUM(d) FROM ("
+                "  SELECT bucket_start, profile_id, up AS u, down AS d FROM config_traffic_minute "
+                "    WHERE bucket_start >= ? AND bucket_start < ? "
+                "  UNION ALL "
+                "  SELECT bucket_start, profile_id, up AS u, down AS d FROM config_traffic_hour "
+                "    WHERE bucket_start >= ? AND bucket_start < ? "
+                ") GROUP BY bkt, profile_id ORDER BY bkt",
+                fromSecs, toSecs, fromSecs, toSecs);
+            while (q->executeStep()) {
+                ConfigSeriesPoint p;
+                p.bucket_start = q->getColumn(0).getInt64();
+                p.profile_id = q->getColumn(1).getInt();
+                p.up = q->getColumn(2).getInt64();
+                p.down = q->getColumn(3).getInt64();
+                out.append(p);
+            }
+        });
+        return out;
+    }
+
+    QList<AppSeriesPoint> TrafficStatsRepo::QueryAppSeriesByName(long long fromSecs, long long toSecs, long long bucketSecs, long long utcOffsetSecs) {
+        QList<AppSeriesPoint> out;
+        if (bucketSecs <= 0) return out;
+        const std::string bkt = bucketExpr(bucketSecs, utcOffsetSecs);
+        read("QueryAppSeriesByName", [&] {
+            auto q = db.queryThrow(
+                "SELECT " + bkt + " AS bkt, process_name, SUM(u), SUM(d) FROM ("
+                "  SELECT bucket_start, process_name, up AS u, down AS d FROM app_traffic_minute "
+                "    WHERE bucket_start >= ? AND bucket_start < ? "
+                "  UNION ALL "
+                "  SELECT bucket_start, process_name, up AS u, down AS d FROM app_traffic_hour "
+                "    WHERE bucket_start >= ? AND bucket_start < ? "
+                ") GROUP BY bkt, process_name ORDER BY bkt",
+                fromSecs, toSecs, fromSecs, toSecs);
+            while (q->executeStep()) {
+                AppSeriesPoint p;
+                p.bucket_start = q->getColumn(0).getInt64();
+                p.process_name = QString::fromUtf8(q->getColumn(1).getText());
+                p.up = q->getColumn(2).getInt64();
+                p.down = q->getColumn(3).getInt64();
+                out.append(p);
+            }
+        });
+        return out;
+    }
+
     QList<TrafficSeriesPoint> TrafficStatsRepo::QueryAppSeries(long long fromSecs, long long toSecs, long long bucketSecs, long long utcOffsetSecs) {
         QList<TrafficSeriesPoint> out;
         if (bucketSecs <= 0) return out;
