@@ -17,6 +17,11 @@
 #include "include/ui/setting/RouteItem.h"
 #include "include/ui/setting/dialog_listeners.h"
 #include "include/ui/setting/dialog_dev_proxy.h"
+#include "include/ui/setting/dialog_scenes.h"
+#include "include/database/ScenesRepo.h"
+#include "include/engine/EngineHost.h"
+#include "include/engine/connection/ConnectionManager.h"
+#include "include/engine/services/SceneService.h"
 #include "include/ui/profile/dialog_edit_profile.h"
 
 namespace UiSnapshot {
@@ -140,6 +145,41 @@ namespace UiSnapshot {
             });
         });
         at += 6000;
+        captureDialog(mainWindow, "on_menu_manage_scenes_triggered", QStringLiteral("scenes"), at);
+        at += 2000;
+        QTimer::singleShot(at, mainWindow, [mainWindow] {
+            const auto scenes = Configs::dataManager->scenesRepo->GetAllScenes();
+            auto scene = std::make_shared<Configs::Scene>(scenes.isEmpty() ? Engine::SceneService::Capture() : *scenes.first());
+            auto *dialog = new DialogEditScene(mainWindow, scene);
+            dialog->setAttribute(Qt::WA_DeleteOnClose);
+            dialog->show();
+            QTimer::singleShot(900, dialog, [dialog] {
+                save(dialog, QStringLiteral("scene-edit"));
+                dialog->reject();
+            });
+        });
+        at += 2000;
+        // THRONE_UI_SNAPSHOT_SCENE=<id>[,<id>...]: applies those scenes in turn, logging what each left running (a check of Apply).
+        for (const auto &part : qEnvironmentVariable("THRONE_UI_SNAPSHOT_SCENE").split(u',', Qt::SkipEmptyParts)) {
+            const int sceneId = part.trimmed().toInt();
+            if (sceneId <= 0) continue;
+            QTimer::singleShot(at, mainWindow, [sceneId] {
+                const auto error = Engine::SceneService::Apply(sceneId, false);
+                qInfo().noquote() << "[snapshot] scene" << sceneId << "apply:" << (error ? error->message : QStringLiteral("ok"));
+            });
+            at += 8000;
+            QTimer::singleShot(at, mainWindow, [mainWindow, sceneId] {
+                const auto &settings = Configs::dataManager->settingsRepo;
+                const auto running = Engine::host()->connection()->runningSnapshot();
+                QStringList on;
+                for (const auto &listener : Configs::dataManager->listenersRepo->GetEnabledListeners()) on << QString::number(listener->id);
+                qInfo().noquote() << "[snapshot] state: running" << (running ? QString::number(running->id) : QStringLiteral("none"))
+                                  << "route" << settings->current_route_id << "tun" << settings->spmode_vpn << "sysproxy"
+                                  << settings->spmode_system_proxy << "listeners" << on.join(u',') << "active_scene" << settings->active_scene_id;
+                save(mainWindow, QStringLiteral("scene-%1-applied").arg(sceneId));
+            });
+            at += 1000;
+        }
         // THRONE_UI_SNAPSHOT_PROFILE=<id>: that profile's editor too.
         if (const int profileId = qEnvironmentVariableIntValue("THRONE_UI_SNAPSHOT_PROFILE"); profileId > 0) {
             QTimer::singleShot(at, mainWindow, [mainWindow, profileId] {
