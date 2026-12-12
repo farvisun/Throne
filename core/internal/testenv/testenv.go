@@ -21,6 +21,11 @@ func (e *Env[B]) Close() {
 
 // Measures the running box, through "proxy" when it has one, and owns nothing.
 func Current[B probe.Box](box B, tags []string, useDefaultOutbound bool) *Env[B] {
+	// Named tags the live box carries are measured as they are: the failover watchdog checks a listener's or a routing
+	// rule's outbound in place, without a second connection through a throwaway box.
+	if !useDefaultOutbound && len(tags) > 0 && hasAll(box, tags) {
+		return &Env[B]{Box: box, Tags: tags, close: func() {}}
+	}
 	outTags := tags
 	if _, exists := box.Outbound().Outbound("proxy"); exists {
 		outTags = []string{"proxy"}
@@ -31,6 +36,15 @@ func Current[B probe.Box](box B, tags []string, useDefaultOutbound bool) *Env[B]
 		outTags = []string{box.Outbound().Default().Tag()}
 	}
 	return &Env[B]{Box: box, Tags: outTags, close: func() {}}
+}
+
+func hasAll[B probe.Box](box B, tags []string) bool {
+	for _, tag := range tags {
+		if _, exists := box.Outbound().Outbound(tag); !exists {
+			return false
+		}
+	}
+	return true
 }
 
 type Request struct {
