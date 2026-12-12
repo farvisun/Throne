@@ -5302,20 +5302,28 @@ Error: %2</source>
         <translation>شنونده «%1» نادیده گرفته شد: پروفایلی که ترافیکش از آن رد می‌شود دیگر وجود ندارد. در «شنونده‌ها» پروفایل دیگری انتخاب کنید.</translation>
     </message>
     <message>
-        <source>Listener &quot;%1&quot; targets %2, which uses an extra core or is a custom full config; such a profile can only be started</source>
-        <translation>مقصد شنونده «%1» پروفایل %2 است که از هسته اضافی استفاده می‌کند یا کانفیگ کامل سفارشی است؛ چنین پروفایلی فقط قابل اجرا است</translation>
-    </message>
-    <message>
-        <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
-        <translation>مقصد شنونده «%1» یک انتخابگر خودکار است که فعلاً فقط قابل اجرا است</translation>
-    </message>
-    <message>
         <source>routing profile endpoint</source>
         <translation>نقطه پایانی پروفایل مسیریابی</translation>
     </message>
     <message>
         <source>routing rules</source>
         <translation>قوانین مسیریابی</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; is skipped: %2 can only be started, not used by a listener, because %3.</source>
+        <translation>شنونده «%1» نادیده گرفته شد: %2 را فقط می‌شود اجرا کرد، نه به‌عنوان مقصد شنونده، چون %3.</translation>
+    </message>
+    <message>
+        <source>it is a chain that holds an auto selector</source>
+        <translation>زنجیره‌ای است که انتخابگر خودکار دارد</translation>
+    </message>
+    <message>
+        <source>it uses an extra core or is a custom full config</source>
+        <translation>از هسته اضافه استفاده می‌کند یا پیکربندی کامل سفارشی است</translation>
+    </message>
+    <message>
+        <source>its group puts a front or landing proxy around the auto selector</source>
+        <translation>گروهش یک پراکسی جلویی یا پایانی دور انتخابگر خودکار می‌گذارد</translation>
     </message>
 </context>
 <context>
@@ -9326,10 +9334,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>پروفایلی که از هسته اضافی استفاده می‌کند یا کانفیگ کامل است نمی‌تواند مقصد شنونده باشد.</translation>
     </message>
     <message>
-        <source>An auto selector cannot be a listener&apos;s target yet.</source>
-        <translation>انتخابگر خودکار هنوز نمی‌تواند مقصد شنونده باشد.</translation>
-    </message>
-    <message>
         <source>No listener given</source>
         <translation>شنونده‌ای داده نشده</translation>
     </message>
@@ -9360,6 +9364,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Turn on a listener first.</source>
         <translation>ابتدا یک شنونده را روشن کنید.</translation>
+    </message>
+    <message>
+        <source>A chain that holds an auto selector cannot be a listener&apos;s target.</source>
+        <translation>زنجیره‌ای که انتخابگر خودکار دارد نمی‌تواند مقصد شنونده باشد.</translation>
+    </message>
+    <message>
+        <source>This auto selector&apos;s group puts a front or landing proxy around it, so it can only be started.</source>
+        <translation>گروه این انتخابگر خودکار یک پراکسی جلویی یا پایانی دورش می‌گذارد، پس فقط می‌شود آن را اجرا کرد.</translation>
     </message>
 </context>
 <context>

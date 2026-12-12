@@ -11966,20 +11966,28 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
         <translation>已跳过监听器“%1”：其出口配置已不存在。请在“监听器”中另选一个。</translation>
     </message>
     <message>
-        <source>Listener &quot;%1&quot; targets %2, which uses an extra core or is a custom full config; such a profile can only be started</source>
-        <translation>监听器“%1”的目标 %2 使用额外核心或为自定义完整配置；此类配置只能直接启动</translation>
-    </message>
-    <message>
-        <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
-        <translation>监听器“%1”的目标是自动选择器，目前只能直接启动</translation>
-    </message>
-    <message>
         <source>routing profile endpoint</source>
         <translation>路由配置端点</translation>
     </message>
     <message>
         <source>routing rules</source>
         <translation>路由规则</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; is skipped: %2 can only be started, not used by a listener, because %3.</source>
+        <translation>已跳过监听器“%1”：%2 只能直接启动，不能用于监听器，因为%3。</translation>
+    </message>
+    <message>
+        <source>it is a chain that holds an auto selector</source>
+        <translation>它是包含自动选择器的链</translation>
+    </message>
+    <message>
+        <source>it uses an extra core or is a custom full config</source>
+        <translation>它使用额外核心或是自定义完整配置</translation>
+    </message>
+    <message>
+        <source>its group puts a front or landing proxy around the auto selector</source>
+        <translation>其分组为自动选择器加了前置或落地代理</translation>
     </message>
 </context>
 <context>
@@ -18018,10 +18026,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>使用额外核心或完整配置的配置不能作为监听器的目标。</translation>
     </message>
     <message>
-        <source>An auto selector cannot be a listener&apos;s target yet.</source>
-        <translation>自动选择器暂时不能作为监听器的目标。</translation>
-    </message>
-    <message>
         <source>No listener given</source>
         <translation>未提供监听器</translation>
     </message>
@@ -18052,6 +18056,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Turn on a listener first.</source>
         <translation>请先启用一个监听器。</translation>
+    </message>
+    <message>
+        <source>A chain that holds an auto selector cannot be a listener&apos;s target.</source>
+        <translation>包含自动选择器的链不能作为监听器的目标。</translation>
+    </message>
+    <message>
+        <source>This auto selector&apos;s group puts a front or landing proxy around it, so it can only be started.</source>
+        <translation>此自动选择器所在分组为其加了前置或落地代理，因此只能直接启动。</translation>
     </message>
 </context>
 <context>

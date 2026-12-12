@@ -12003,20 +12003,28 @@ Throne продолжает попытки в фоне; перезапуск Thr
         <translation>Слушатель «%1» пропущен: профиль, через который он работает, больше не существует. Выберите другой в окне «Слушатели».</translation>
     </message>
     <message>
-        <source>Listener &quot;%1&quot; targets %2, which uses an extra core or is a custom full config; such a profile can only be started</source>
-        <translation>Слушатель «%1» направлен на %2, который использует дополнительное ядро или является полным пользовательским конфигом; такой профиль можно только запустить</translation>
-    </message>
-    <message>
-        <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
-        <translation>Слушатель «%1» направлен на автовыбор, который пока можно только запустить</translation>
-    </message>
-    <message>
         <source>routing profile endpoint</source>
         <translation>конечная точка профиля маршрутизации</translation>
     </message>
     <message>
         <source>routing rules</source>
         <translation>правила маршрутизации</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; is skipped: %2 can only be started, not used by a listener, because %3.</source>
+        <translation>Слушатель «%1» пропущен: %2 можно только запустить, но не использовать для слушателя, потому что %3.</translation>
+    </message>
+    <message>
+        <source>it is a chain that holds an auto selector</source>
+        <translation>это цепочка с автоселектором</translation>
+    </message>
+    <message>
+        <source>it uses an extra core or is a custom full config</source>
+        <translation>он использует дополнительное ядро или является пользовательским полным конфигом</translation>
+    </message>
+    <message>
+        <source>its group puts a front or landing proxy around the auto selector</source>
+        <translation>его группа оборачивает автоселектор во front- или landing-прокси</translation>
     </message>
 </context>
 <context>
@@ -18170,10 +18178,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Профиль с дополнительным ядром или полным конфигом не может быть целью слушателя.</translation>
     </message>
     <message>
-        <source>An auto selector cannot be a listener&apos;s target yet.</source>
-        <translation>Автовыбор пока не может быть целью слушателя.</translation>
-    </message>
-    <message>
         <source>No listener given</source>
         <translation>Слушатель не указан</translation>
     </message>
@@ -18204,6 +18208,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Turn on a listener first.</source>
         <translation>Сначала включите слушателя.</translation>
+    </message>
+    <message>
+        <source>A chain that holds an auto selector cannot be a listener&apos;s target.</source>
+        <translation>Цепочка с автоселектором не может быть целью слушателя.</translation>
+    </message>
+    <message>
+        <source>This auto selector&apos;s group puts a front or landing proxy around it, so it can only be started.</source>
+        <translation>Группа этого автоселектора оборачивает его во front- или landing-прокси, поэтому его можно только запустить.</translation>
     </message>
 </context>
 <context>
