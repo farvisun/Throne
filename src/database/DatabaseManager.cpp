@@ -1,6 +1,7 @@
 #include "include/database/GroupsRepo.h"
 #include "include/database/IpListsRepo.h"
 #include "include/database/IpScansRepo.h"
+#include "include/database/ListenersRepo.h"
 #include "include/database/MarkersRepo.h"
 #include "include/database/OtpProfilesRepo.h"
 #include "include/database/ProfilesRepo.h"
@@ -95,7 +96,8 @@ namespace Configs {
                 route_profile_last_id INTEGER NOT NULL DEFAULT 0,
                 otp_profile_last_id INTEGER NOT NULL DEFAULT 0,
                 ip_list_last_id INTEGER NOT NULL DEFAULT 0,
-                ip_scan_last_id INTEGER NOT NULL DEFAULT 0
+                ip_scan_last_id INTEGER NOT NULL DEFAULT 0,
+                listener_last_id INTEGER NOT NULL DEFAULT 0
             )
         )");
 
@@ -106,6 +108,8 @@ namespace Configs {
             db.exec("ALTER TABLE entity_ids ADD COLUMN ip_list_last_id INTEGER NOT NULL DEFAULT 0");
         if (!entityIdsColumnExists(db, "ip_scan_last_id"))
             db.exec("ALTER TABLE entity_ids ADD COLUMN ip_scan_last_id INTEGER NOT NULL DEFAULT 0");
+        if (!entityIdsColumnExists(db, "listener_last_id"))
+            db.exec("ALTER TABLE entity_ids ADD COLUMN listener_last_id INTEGER NOT NULL DEFAULT 0");
 
         auto checkQuery = db.query("SELECT COUNT(*) FROM entity_ids");
         int count = 0;
@@ -137,6 +141,7 @@ namespace Configs {
         settingsRepo = std::make_unique<SettingsRepo>(db);
         trafficStatsRepo = std::make_unique<TrafficStatsRepo>(statsDb);
         markersRepo = std::make_unique<MarkersRepo>(db);
+        listenersRepo = std::make_unique<ListenersRepo>(db);
         ipListsRepo = std::make_unique<IpListsRepo>(scanDb);
         ipScansRepo = std::make_unique<IpScansRepo>(scanDb);
         ipScansRepo->NormalizeInterrupted();

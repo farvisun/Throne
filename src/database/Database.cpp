@@ -328,7 +328,7 @@ namespace Configs {
 
     namespace {
         // Child-first order: delete order matters once foreign keys are re-enabled.
-        const std::vector<std::string> kProfileTables = {"profiles", "groups_order", "groups"};
+        const std::vector<std::string> kProfileTables = {"listeners", "profiles", "groups_order", "groups"};
         const std::vector<std::string> kRouteTables = {"route_rules", "route_profiles"};
         const std::vector<std::string> kSettingsTables = {"settings", "markers"};
         const std::vector<std::string> kOtpTables = {"otp_profiles"};
@@ -576,6 +576,14 @@ namespace Configs {
                     "route_profile_last_id = MAX(route_profile_last_id,"
                     "(SELECT COALESCE(MAX(id),0) FROM route_profiles)" +
                     std::string(bakIds ? ",(SELECT COALESCE(MAX(route_profile_last_id),0) FROM bak.entity_ids)" : "") + ")");
+            }
+
+            if (parts.profiles && tableExists(db, "main", "listeners")) {
+                const bool bakListenerIds = columnExists(db, "bak", "entity_ids", "listener_last_id");
+                db.exec(
+                    "UPDATE entity_ids SET listener_last_id = MAX(listener_last_id,"
+                    "(SELECT COALESCE(MAX(id),0) FROM listeners)" +
+                    std::string(bakListenerIds ? ",(SELECT COALESCE(MAX(listener_last_id),0) FROM bak.entity_ids)" : "") + ")");
             }
 
             if (parts.otp) {

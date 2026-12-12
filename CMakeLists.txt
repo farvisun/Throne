@@ -695,6 +695,7 @@ set(PROJECT_SOURCES
         include/database/SettingsRepo.h
         include/database/TrafficStatsRepo.h
         include/database/MarkersRepo.h
+        include/database/ListenersRepo.h
 
         include/database/entities/Profile.h
         include/database/entities/Group.h
@@ -705,6 +706,7 @@ set(PROJECT_SOURCES
         include/database/entities/IpList.h
         include/database/entities/IpScan.h
         include/database/entities/EndpointSource.h
+        include/database/entities/Listener.h
 
         src/database/entities/Profile.cpp
         src/database/entities/Group.cpp
@@ -722,6 +724,7 @@ set(PROJECT_SOURCES
         src/database/IpScansRepo.cpp
         src/database/TrafficStatsRepo.cpp
         src/database/MarkersRepo.cpp
+        src/database/ListenersRepo.cpp
 
         include/database/DatabaseManager.h
         src/database/DatabaseManager.cpp
