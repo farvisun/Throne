@@ -90,10 +90,19 @@ namespace UiSnapshot {
             editor->show();
             QTimer::singleShot(1200, editor, [editor] {
                 save(editor, QStringLiteral("route-editor"));
-                editor->reject();
+                // Then every other tab of the editor, named after its index.
+                auto *tabs = editor->findChild<QTabWidget *>();
+                const int count = tabs == nullptr ? 0 : tabs->count();
+                for (int i = 1; i < count; ++i) {
+                    QTimer::singleShot(i * 700, editor, [editor, tabs, i] {
+                        tabs->setCurrentIndex(i);
+                        QTimer::singleShot(400, editor, [editor, i] { save(editor, QStringLiteral("route-editor-%1").arg(i)); });
+                    });
+                }
+                QTimer::singleShot(count * 700 + 600, editor, [editor] { editor->reject(); });
             });
         });
-        at += 2500;
+        at += 6000;
         QTimer::singleShot(at, mainWindow, [mainWindow] {
             if (auto *action = mainWindow->findChild<QAction *>(QStringLiteral("actionTraffic_Stats"))) {
                 QTimer::singleShot(1500, mainWindow, [] {
