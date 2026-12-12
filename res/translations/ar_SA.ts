@@ -9299,10 +9299,6 @@ Close without saving?</source>
         <translation>[VPN] %1: تم تسجيل الدخول مجددًا باستخدام رمز لمرة واحدة جديد.</translation>
     </message>
     <message>
-        <source>[VPN] %1 rejected the saved credentials; restarting the profile with a new one-time code.</source>
-        <translation>[VPN] رفض %1 بيانات الاعتماد المحفوظة؛ جارٍ إعادة تشغيل ملف التعريف برمز لمرة واحدة جديد.</translation>
-    </message>
-    <message>
         <source>The server refused the credentials saved with this profile. Enter the ones to use for this session; the profile itself is left unchanged.</source>
         <translation>رفض الخادم بيانات الاعتماد المحفوظة مع ملف التعريف هذا. أدخل البيانات التي تريد استخدامها في هذه الجلسة؛ ولن يتغيّر ملف التعريف نفسه.</translation>
     </message>

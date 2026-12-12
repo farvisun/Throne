@@ -7361,6 +7361,82 @@ Close without saving?</source>
         <source>Static key mode does not use the credentials, certificates or control channel wrap on the profile page; clear them there.</source>
         <translation>静态钥匙模式不使用配置档页面上的凭证、证书或控制通道封装；在那里清空它们。</translation>
     </message>
+    <message>
+        <source>(no password)</source>
+        <translation>（无密码）</translation>
+    </message>
+    <message>
+        <source>Code only</source>
+        <translation>仅验证码</translation>
+    </message>
+    <message>
+        <source>Code sent</source>
+        <translation>验证码发送</translation>
+    </message>
+    <message>
+        <source>Code, then password</source>
+        <translation>先验证码，后密码</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Edit the password with %1 where the code goes.</source>
+        <translation>编辑密码，在验证码的位置写 %1。</translation>
+    </message>
+    <message>
+        <source>How your server expects the one-time code. Not sure? Most servers take it after the password; a .ovpn with static-challenge wants the separate prompt.</source>
+        <translation>服务器期望的一次性验证码格式。不确定？多数服务器接受密码后接验证码；含 static-challenge 的 .ovpn 需要单独提示。</translation>
+    </message>
+    <message>
+        <source>Only the code is sent</source>
+        <translation>只发送验证码</translation>
+    </message>
+    <message>
+        <source>Password, then code</source>
+        <translation>先密码，后验证码</translation>
+    </message>
+    <message>
+        <source>Sent as typed, %1 becoming %2.</source>
+        <translation>按输入发送，%1 替换为 %2。</translation>
+    </message>
+    <message>
+        <source>Sent as: %1</source>
+        <translation>发送为：%1</translation>
+    </message>
+    <message>
+        <source>Separate prompt</source>
+        <translation>单独提示</translation>
+    </message>
+    <message>
+        <source>The code comes first, then the password: 123456secret.</source>
+        <translation>先验证码，后密码：123456secret。</translation>
+    </message>
+    <message>
+        <source>The code is typed right after the password, as one password: secret123456.</source>
+        <translation>验证码紧跟在密码后，合为一个密码：secret123456。</translation>
+    </message>
+    <message>
+        <source>The password goes alone; %1 answers the server&apos;s code prompt.</source>
+        <translation>密码单独发送；%1 用于回答服务器的验证码提示。</translation>
+    </message>
+    <message>
+        <source>The password is just the current code.</source>
+        <translation>密码就是当前验证码。</translation>
+    </message>
+    <message>
+        <source>The password is sent alone and the server asks for the code next (static or dynamic challenge).</source>
+        <translation>密码单独发送，随后服务器索要验证码（静态或动态质询）。</translation>
+    </message>
+    <message>
+        <source>This server asks for the code separately (Static Challenge is set): choose &quot;Separate prompt&quot;.</source>
+        <translation>该服务器单独索要验证码（已设置静态质询）：请选择“单独提示”。</translation>
+    </message>
+    <message>
+        <source>Your password, without the code</source>
+        <translation>您的密码，不含验证码</translation>
+    </message>
 </context>
 <context>
     <name>EditSSH</name>
@@ -9179,10 +9255,6 @@ Close without saving?</source>
         <translation>[VPN] %1: 用新的一次性代码再次登录。</translation>
     </message>
     <message>
-        <source>[VPN] %1 rejected the saved credentials; restarting the profile with a new one-time code.</source>
-        <translation>[VPN] %1 拒绝了保存的凭据; 正在用新的一次性代码重启该配置档。</translation>
-    </message>
-    <message>
         <source>The server refused the credentials saved with this profile. Enter the ones to use for this session; the profile itself is left unchanged.</source>
         <translation>服务器拒绝了随这个配置档保存的凭据。请输入用于本次会话的凭据；该配置档本身将保持不变。</translation>
     </message>
@@ -10037,6 +10109,14 @@ Error: %2</source>
     <message>
         <source>Connections made through Throne show up here while a profile is connected.</source>
         <translation>连接配置后，经由 Throne 的连接会显示在这里。</translation>
+    </message>
+    <message>
+        <source>[VPN] %1 rejected the one-time code; retrying with the next code in %2 s.</source>
+        <translation>[VPN] %1 拒绝了一次性验证码；%2 秒后用下一个验证码重试。</translation>
+    </message>
+    <message>
+        <source>[VPN] %1 rejected the sign-in; restarting the profile with a new one-time code (%2/%3).</source>
+        <translation>[VPN] %1 拒绝了登录；正在用新的一次性验证码重启配置档（%2/%3）。</translation>
     </message>
 </context>
 <context>

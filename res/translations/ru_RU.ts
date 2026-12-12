@@ -7415,6 +7415,82 @@ Close without saving?</source>
         <source>Static key mode does not use the credentials, certificates or control channel wrap on the profile page; clear them there.</source>
         <translation>В режиме статического ключа учетные данные, сертификаты и защита управляющего канала со страницы профиля не используются; очистите их там.</translation>
     </message>
+    <message>
+        <source>(no password)</source>
+        <translation>(без пароля)</translation>
+    </message>
+    <message>
+        <source>Code only</source>
+        <translation>Только код</translation>
+    </message>
+    <message>
+        <source>Code sent</source>
+        <translation>Отправка кода</translation>
+    </message>
+    <message>
+        <source>Code, then password</source>
+        <translation>Код, затем пароль</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Своё</translation>
+    </message>
+    <message>
+        <source>Edit the password with %1 where the code goes.</source>
+        <translation>Измените пароль, указав %1 там, где должен быть код.</translation>
+    </message>
+    <message>
+        <source>How your server expects the one-time code. Not sure? Most servers take it after the password; a .ovpn with static-challenge wants the separate prompt.</source>
+        <translation>Как сервер ждёт одноразовый код. Не уверены? Большинство серверов принимают его после пароля; .ovpn со static-challenge требует отдельного запроса.</translation>
+    </message>
+    <message>
+        <source>Only the code is sent</source>
+        <translation>Отправляется только код</translation>
+    </message>
+    <message>
+        <source>Password, then code</source>
+        <translation>Пароль, затем код</translation>
+    </message>
+    <message>
+        <source>Sent as typed, %1 becoming %2.</source>
+        <translation>Отправляется как введено, %1 становится %2.</translation>
+    </message>
+    <message>
+        <source>Sent as: %1</source>
+        <translation>Отправляется: %1</translation>
+    </message>
+    <message>
+        <source>Separate prompt</source>
+        <translation>Отдельный запрос</translation>
+    </message>
+    <message>
+        <source>The code comes first, then the password: 123456secret.</source>
+        <translation>Сначала код, затем пароль: 123456secret.</translation>
+    </message>
+    <message>
+        <source>The code is typed right after the password, as one password: secret123456.</source>
+        <translation>Код идёт сразу после пароля, одной строкой: secret123456.</translation>
+    </message>
+    <message>
+        <source>The password goes alone; %1 answers the server&apos;s code prompt.</source>
+        <translation>Пароль отправляется отдельно; %1 отвечает на запрос кода сервером.</translation>
+    </message>
+    <message>
+        <source>The password is just the current code.</source>
+        <translation>Пароль — это только текущий код.</translation>
+    </message>
+    <message>
+        <source>The password is sent alone and the server asks for the code next (static or dynamic challenge).</source>
+        <translation>Пароль отправляется отдельно, затем сервер запрашивает код (статический или динамический запрос).</translation>
+    </message>
+    <message>
+        <source>This server asks for the code separately (Static Challenge is set): choose &quot;Separate prompt&quot;.</source>
+        <translation>Этот сервер запрашивает код отдельно (задан Static Challenge): выберите «Отдельный запрос».</translation>
+    </message>
+    <message>
+        <source>Your password, without the code</source>
+        <translation>Ваш пароль, без кода</translation>
+    </message>
 </context>
 <context>
     <name>EditSSH</name>
@@ -8991,10 +9067,6 @@ Download them now?</source>
         <translation>[VPN] %1: выполнен повторный вход с новым одноразовым кодом.</translation>
     </message>
     <message>
-        <source>[VPN] %1 rejected the saved credentials; restarting the profile with a new one-time code.</source>
-        <translation>[VPN] %1: сохраненные учетные данные отклонены; профиль перезапускается с новым одноразовым кодом.</translation>
-    </message>
-    <message>
         <source>The server refused the credentials saved with this profile. Enter the ones to use for this session; the profile itself is left unchanged.</source>
         <translation>Сервер отклонил учетные данные, сохраненные в этом профиле. Введите данные для этого сеанса; сам профиль не изменится.</translation>
     </message>
@@ -10125,6 +10197,14 @@ Error: %2</source>
     <message>
         <source>Connections made through Throne show up here while a profile is connected.</source>
         <translation>Соединения через Throne появятся здесь, пока профиль подключён.</translation>
+    </message>
+    <message>
+        <source>[VPN] %1 rejected the one-time code; retrying with the next code in %2 s.</source>
+        <translation>[VPN] %1 отклонил одноразовый код; повтор со следующим кодом через %2 с.</translation>
+    </message>
+    <message>
+        <source>[VPN] %1 rejected the sign-in; restarting the profile with a new one-time code (%2/%3).</source>
+        <translation>[VPN] %1 отклонил вход; профиль перезапускается с новым одноразовым кодом (%2/%3).</translation>
     </message>
 </context>
 <context>

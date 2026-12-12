@@ -5086,6 +5086,14 @@ Error: %2</source>
         <source>Connections made through Throne show up here while a profile is connected.</source>
         <translation>اتصال‌هایی که از Throne می‌گذرند، وقتی یک پروفایل وصل است اینجا نمایش داده می‌شوند.</translation>
     </message>
+    <message>
+        <source>[VPN] %1 rejected the one-time code; retrying with the next code in %2 s.</source>
+        <translation>[VPN] %1 کد یک‌بارمصرف را رد کرد؛ %2 ثانیه دیگر با کد بعدی دوباره تلاش می‌شود.</translation>
+    </message>
+    <message>
+        <source>[VPN] %1 rejected the sign-in; restarting the profile with a new one-time code (%2/%3).</source>
+        <translation>[VPN] %1 ورود را رد کرد؛ نمایه با کد یک‌بارمصرف جدید دوباره راه‌اندازی می‌شود (%2/%3).</translation>
+    </message>
 </context>
 <context>
     <name>ProfilesTableFilterHeader</name>
@@ -9343,6 +9351,82 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Static key mode does not use the credentials, certificates or control channel wrap on the profile page; clear them there.</source>
         <translation>حالت کلید ایستا از اعتبارنامه‌ها، گواهی‌ها یا پوشش کانال کنترل در صفحهٔ پروفایل استفاده نمی‌کند؛ آن‌ها را همان‌جا پاک کنید.</translation>
+    </message>
+    <message>
+        <source>(no password)</source>
+        <translation>(بدون گذرواژه)</translation>
+    </message>
+    <message>
+        <source>Code only</source>
+        <translation>فقط کد</translation>
+    </message>
+    <message>
+        <source>Code sent</source>
+        <translation>ارسال کد</translation>
+    </message>
+    <message>
+        <source>Code, then password</source>
+        <translation>کد، سپس گذرواژه</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>Edit the password with %1 where the code goes.</source>
+        <translation>گذرواژه را ویرایش کنید و %1 را جای کد بگذارید.</translation>
+    </message>
+    <message>
+        <source>How your server expects the one-time code. Not sure? Most servers take it after the password; a .ovpn with static-challenge wants the separate prompt.</source>
+        <translation>سرور شما کد یک‌بارمصرف را چگونه می‌خواهد. مطمئن نیستید؟ بیشتر سرورها آن را بعد از گذرواژه می‌گیرند؛ فایل .ovpn دارای static-challenge درخواست جداگانه می‌خواهد.</translation>
+    </message>
+    <message>
+        <source>Only the code is sent</source>
+        <translation>فقط کد فرستاده می‌شود</translation>
+    </message>
+    <message>
+        <source>Password, then code</source>
+        <translation>گذرواژه، سپس کد</translation>
+    </message>
+    <message>
+        <source>Sent as typed, %1 becoming %2.</source>
+        <translation>همان‌طور که نوشته شده فرستاده می‌شود و %1 به %2 تبدیل می‌شود.</translation>
+    </message>
+    <message>
+        <source>Sent as: %1</source>
+        <translation>ارسال به‌صورت: %1</translation>
+    </message>
+    <message>
+        <source>Separate prompt</source>
+        <translation>درخواست جداگانه</translation>
+    </message>
+    <message>
+        <source>The code comes first, then the password: 123456secret.</source>
+        <translation>اول کد، سپس گذرواژه: 123456secret.</translation>
+    </message>
+    <message>
+        <source>The code is typed right after the password, as one password: secret123456.</source>
+        <translation>کد بلافاصله بعد از گذرواژه و به‌صورت یک گذرواژه می‌آید: secret123456.</translation>
+    </message>
+    <message>
+        <source>The password goes alone; %1 answers the server&apos;s code prompt.</source>
+        <translation>گذرواژه تنها فرستاده می‌شود؛ %1 پاسخ درخواست کد سرور است.</translation>
+    </message>
+    <message>
+        <source>The password is just the current code.</source>
+        <translation>گذرواژه فقط کد فعلی است.</translation>
+    </message>
+    <message>
+        <source>The password is sent alone and the server asks for the code next (static or dynamic challenge).</source>
+        <translation>گذرواژه تنها فرستاده می‌شود و سرور سپس کد را می‌خواهد (چالش ایستا یا پویا).</translation>
+    </message>
+    <message>
+        <source>This server asks for the code separately (Static Challenge is set): choose &quot;Separate prompt&quot;.</source>
+        <translation>این سرور کد را جداگانه می‌خواهد (Static Challenge تنظیم شده): «درخواست جداگانه» را انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Your password, without the code</source>
+        <translation>گذرواژهٔ شما، بدون کد</translation>
     </message>
 </context>
 <context>
