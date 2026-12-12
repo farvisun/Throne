@@ -64,6 +64,10 @@ namespace Engine {
         emit instance()->routesChanged();
     }
 
+    void EngineEvents::ListenersChanged() {
+        emit instance()->listenersChanged();
+    }
+
     void EngineEvents::SettingsChanged(const QStringList &keys) {
         emit instance()->settingsChanged(keys);
     }

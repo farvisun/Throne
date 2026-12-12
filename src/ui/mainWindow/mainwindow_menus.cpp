@@ -256,6 +256,7 @@ void MainWindow::setupRoutingMenu() {
     moreRoutesMenu->installEventFilter(this);
 
     menu->addAction(ui->menu_routing_settings);
+    menu->addAction(ui->menu_listeners);
     menu->addAction(ui->menu_edit_route);
     menu->addMenu(downloadMenu);
     menu->addMenu(exitMenu);

@@ -10,6 +10,7 @@
 #include "include/ui/setting/dialog_basic_settings.h"
 #include "include/ui/setting/dialog_integration.h"
 #include "include/ui/setting/dialog_manage_routes.h"
+#include "include/ui/setting/dialog_listeners.h"
 #include "include/ui/setting/dialog_otp_manager.h"
 #include "include/ui/setting/dialog_preset_settings.h"
 #include "include/ui/setting/dialog_vpn_settings.h"
@@ -37,6 +38,7 @@ void MainWindow::createCommandPalette() {
         {DialogIntegration::staticMetaObject.className(), ui->menu_integration_settings},
         {DialogManageGroups::staticMetaObject.className(), ui->menu_manage_groups},
         {DialogOtpManager::staticMetaObject.className(), ui->menu_otp_manager},
+        {DialogListeners::staticMetaObject.className(), ui->menu_listeners},
         {DialogTrafficStats::staticMetaObject.className(), ui->actionTraffic_Stats},
         {DialogAbout::staticMetaObject.className(), ui->actionAbout},
     };

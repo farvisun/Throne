@@ -25,6 +25,7 @@ namespace Engine {
         static void ProfilesRemoved(const QList<int> &profileIds);
         static void ProfilesChanged(const QList<int> &profileIds);
         static void RoutesChanged();
+        static void ListenersChanged();
         static void SettingsChanged(const QStringList &keys);
 
     signals:
@@ -47,6 +48,8 @@ namespace Engine {
         void profilesChanged(const QList<int> &profileIds);
         // Routing profiles were added, edited or deleted: committed by a service, from the window or the API.
         void routesChanged();
+        // Listeners were added, edited or deleted.
+        void listenersChanged();
         // Database keys a settings commit (Engine::SettingsService) changed, from a window, a menu or the API alike.
         void settingsChanged(const QStringList &keys);
 

@@ -1,5 +1,7 @@
 #include "include/ui/setting/route/RouteRuleEditor.h"
 
+#include "include/database/DatabaseManager.h"
+#include "include/database/ListenersRepo.h"
 #include "include/global/Configs.hpp"
 #include "include/ui/setting/ProcessPicker.h"
 #include "include/ui/setting/ThemeManager.hpp"
@@ -933,6 +935,11 @@ QLineEdit* RouteRuleEditor::makeInlineEdit(const QString& attr, QWidget* host) {
         layout.names = attr == QLatin1String("process_name");
         layout.paths = !layout.names;
         model = new ProcessCompletionModel(layout, edit);
+    } else if (attr == QLatin1String("inbound")) {
+        // Throne's own inbounds and every listener, so a rule can be limited to one listener's traffic.
+        QStringList tags{QStringLiteral("mixed-in"), QStringLiteral("tun-in")};
+        for (const auto& listener : Configs::dataManager->listenersRepo->GetAllListeners()) tags << listener->Tag();
+        model = new QStringListModel(tags, edit);
     }
     if (model != nullptr) {
         auto* completer = new QCompleter(model, edit);

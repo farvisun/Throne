@@ -13,6 +13,7 @@
 #include <include/api/RPC.h>
 
 #include "include/database/GroupsRepo.h"
+#include "include/database/ListenersRepo.h"
 #include "include/database/MarkersRepo.h"
 #include "include/database/RoutesRepo.h"
 #include "include/scanner/DefaultIpLists.h"

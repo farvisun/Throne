@@ -44,6 +44,7 @@
 #include "include/ui/setting/dialog_basic_settings.h"
 #include "include/ui/setting/dialog_integration.h"
 #include "include/ui/setting/dialog_manage_routes.h"
+#include "include/ui/setting/dialog_listeners.h"
 #include "include/ui/setting/dialog_otp_manager.h"
 #include "include/ui/setting/dialog_preset_settings.h"
 #include "include/ui/setting/dialog_vpn_settings.h"
@@ -118,6 +119,10 @@ void MainWindow::on_menu_preset_settings_triggered() {
 
 void MainWindow::on_menu_otp_manager_triggered() {
     USE_DIALOG(DialogOtpManager)
+}
+
+void MainWindow::on_menu_listeners_triggered() {
+    USE_DIALOG(DialogListeners)
 }
 
 void MainWindow::on_menu_integration_settings_triggered() {

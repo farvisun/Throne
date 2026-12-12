@@ -737,6 +737,7 @@ QToolButton::menu-indicator {
     </property>
     <addaction name="menu_basic_settings"/>
     <addaction name="menu_routing_settings"/>
+    <addaction name="menu_listeners"/>
     <addaction name="menu_vpn_settings"/>
     <addaction name="menu_preset_settings"/>
     <addaction name="menu_integration_settings"/>
@@ -943,6 +944,11 @@ QToolButton::menu-indicator {
   <action name="menu_routing_settings">
    <property name="text">
     <string>Routing Settings</string>
+   </property>
+  </action>
+  <action name="menu_listeners">
+   <property name="text">
+    <string>Listeners</string>
    </property>
   </action>
   <action name="menu_add_from_clipboard">

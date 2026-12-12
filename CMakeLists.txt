@@ -438,6 +438,8 @@ set(PROJECT_SOURCES
         include/ui/group/dialog_manage_groups.ui
 
         src/ui/setting/dialog_manage_routes.cpp
+        src/ui/setting/dialog_listeners.cpp
+        include/ui/setting/dialog_listeners.h
         include/ui/setting/dialog_manage_routes.h
         include/ui/setting/dialog_manage_routes.ui
 
@@ -828,6 +830,8 @@ set(ENGINE_SOURCES
         src/engine/services/StatsService.cpp
         include/engine/services/RouteService.h
         src/engine/services/RouteService.cpp
+        include/engine/services/ListenerService.h
+        src/engine/services/ListenerService.cpp
         include/engine/services/WarpService.h
         src/engine/services/WarpService.cpp
         include/engine/tests/TestObserver.h
