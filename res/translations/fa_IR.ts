@@ -5058,6 +5058,14 @@ Error: %2</source>
         <source>Listeners:</source>
         <translation>شنونده‌ها:</translation>
     </message>
+    <message>
+        <source>No connections</source>
+        <translation>اتصالی نیست</translation>
+    </message>
+    <message>
+        <source>Connections made through Throne show up here while a profile is connected.</source>
+        <translation>اتصال‌هایی که از Throne می‌گذرند، وقتی یک پروفایل وصل است اینجا نمایش داده می‌شوند.</translation>
+    </message>
 </context>
 <context>
     <name>ProfilesTableFilterHeader</name>
@@ -9457,10 +9465,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>پروفایل پیدا نشد، دیگری را انتخاب کنید</translation>
     </message>
     <message>
-        <source>None</source>
-        <translation>ندارد</translation>
-    </message>
-    <message>
         <source>%1 (copy)</source>
         <translation>%1 (کپی)</translation>
     </message>
@@ -9479,6 +9483,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Runs the listeners without connecting a proxy profile: everything else, the main port included, goes out directly through the &quot;%1&quot; profile.</source>
         <translation>شنونده‌ها را بدون وصل کردن پروفایل پراکسی اجرا می‌کند: بقیه ترافیک، از جمله پورت اصلی، مستقیم از طریق پروفایل «%1» خارج می‌شود.</translation>
+    </message>
+    <message>
+        <source>No login: anyone who can reach the port can use it.</source>
+        <translation>بدون ورود: هر کسی که به این پورت دسترسی دارد می‌تواند از آن استفاده کند.</translation>
     </message>
 </context>
 <context>

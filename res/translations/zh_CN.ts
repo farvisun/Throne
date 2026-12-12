@@ -10010,6 +10010,14 @@ Error: %2</source>
         <source>Listeners:</source>
         <translation>监听器：</translation>
     </message>
+    <message>
+        <source>No connections</source>
+        <translation>暂无连接</translation>
+    </message>
+    <message>
+        <source>Connections made through Throne show up here while a profile is connected.</source>
+        <translation>连接配置后，经由 Throne 的连接会显示在这里。</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -18149,10 +18157,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>配置缺失，请另选</translation>
     </message>
     <message>
-        <source>None</source>
-        <translation>无</translation>
-    </message>
-    <message>
         <source>%1 (copy)</source>
         <translation>%1（副本）</translation>
     </message>
@@ -18171,6 +18175,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Runs the listeners without connecting a proxy profile: everything else, the main port included, goes out directly through the &quot;%1&quot; profile.</source>
         <translation>不连接代理配置，仅运行监听器：其余流量（包括主端口）都通过“%1”配置直接发出。</translation>
+    </message>
+    <message>
+        <source>No login: anyone who can reach the port can use it.</source>
+        <translation>无需登录：任何能访问此端口的人都可以使用它。</translation>
     </message>
 </context>
 <context>

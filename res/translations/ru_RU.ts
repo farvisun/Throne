@@ -10098,6 +10098,14 @@ Error: %2</source>
         <source>Listeners:</source>
         <translation>Слушатели:</translation>
     </message>
+    <message>
+        <source>No connections</source>
+        <translation>Нет соединений</translation>
+    </message>
+    <message>
+        <source>Connections made through Throne show up here while a profile is connected.</source>
+        <translation>Соединения через Throne появятся здесь, пока профиль подключён.</translation>
+    </message>
 </context>
 <context>
     <name>OtpItem</name>
@@ -18301,10 +18309,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Профиль не найден, выберите другой</translation>
     </message>
     <message>
-        <source>None</source>
-        <translation>Нет</translation>
-    </message>
-    <message>
         <source>%1 (copy)</source>
         <translation>%1 (копия)</translation>
     </message>
@@ -18323,6 +18327,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Runs the listeners without connecting a proxy profile: everything else, the main port included, goes out directly through the &quot;%1&quot; profile.</source>
         <translation>Запускает слушателей без подключения прокси-профиля: остальной трафик, включая основной порт, идёт напрямую через профиль «%1».</translation>
+    </message>
+    <message>
+        <source>No login: anyone who can reach the port can use it.</source>
+        <translation>Без входа: порт может использовать любой, кто до него достаёт.</translation>
     </message>
 </context>
 <context>
