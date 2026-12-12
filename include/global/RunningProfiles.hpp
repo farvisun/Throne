@@ -3,6 +3,7 @@
 #include <QHash>
 #include <QMap>
 #include <QSet>
+#include <QStringList>
 
 #include "include/configs/RouteRuleOrigin.h"
 
@@ -16,6 +17,15 @@ namespace Configs
     void ClearRunningProfiles();
 
     bool RunningUsesProfile(int profileID);
+
+    // Profiles the running config carries as outbounds of their own besides the started one: id -> what sends traffic
+    // there ("routing rules", a listener's name). Cleared with the running profiles.
+    void SetRunningLiveProfiles(const QMap<int, QStringList> &usedBy);
+
+    QMap<int, QStringList> RunningLiveProfiles();
+
+    // Empty when profileID is not live, or is only the started profile.
+    QStringList RunningLiveUsers(int profileID);
 
     // The routing profile the running config was built with; -1 when none (stopped, or a custom full config).
     void SetRunningRoute(int routeId);

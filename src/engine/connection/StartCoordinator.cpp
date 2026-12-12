@@ -338,6 +338,14 @@ namespace Engine {
             Configs::SetRunningProfiles(result->involvedProfiles);
             Configs::SetRunningRoute(result->routeId);
             Configs::SetRunningRouteRules({result->routeRuleOrigins, result->outboundNames, result->vpnEndpointProfiles});
+            Configs::SetRunningLiveProfiles(result->liveProfiles);
+            for (auto it = result->liveProfiles.cbegin(); it != result->liveProfiles.cend(); ++it) {
+                if (it.key() == ent->id) continue;
+                const auto live = Configs::dataManager->profilesRepo->GetProfile(it.key());
+                if (live == nullptr || live->outbound == nullptr) continue;
+                MW_show_log("++++++++ " + MainWindowTr::tr("Also connected %1, for %2")
+                                              .arg(live->outbound->DisplayTypeAndName(), it.value().join(QStringLiteral(", "))));
+            }
             m_state->setRunning(ent, !result->tunIPv4CIDR.isEmpty());
             if (Configs::dataManager->settingsRepo->spmode_system_proxy) m_hooks.applySystemProxy(true);
 
@@ -350,7 +358,12 @@ namespace Engine {
                 clearRestartNotedBy(hintEpoch);
                 m_vpnAuth->noteRunStarted();
                 emit statusChanged();
-                emit profileRowsChanged({ent->id});
+                // The rows of the profiles that are live besides it show it too.
+                QList<int> rows{ent->id};
+                for (auto it = result->liveProfiles.cbegin(); it != result->liveProfiles.cend(); ++it) {
+                    if (it.key() != ent->id) rows << it.key();
+                }
+                emit profileRowsChanged(rows);
                 emit startFinished(resolved.serial, resolved.profileId, StartOutcome::Started, {});
 
                 // "Only route advertised network" rejects this probe.
@@ -591,6 +604,11 @@ namespace Engine {
                 MW_show_log("<<<<<<<< " + MainWindowTr::tr("Failed to stop, please restart the program."));
             }
 
+            // Their rows stop showing them live once the running profiles are cleared.
+            QList<int> rows{id};
+            for (const int liveId : Configs::RunningLiveProfiles().keys()) {
+                if (liveId != id) rows << liveId;
+            }
             // Cleared here too: a restart prompt armed before the UI-thread teardown would have no id to start.
             Configs::ClearRunningProfiles();
             m_stats->setOutboundNames({});
@@ -604,7 +622,7 @@ namespace Engine {
                 m_vpnAuth->noteRunStopped(id, manual, switching);
                 syncState();
                 emit statusChanged();
-                emit profileRowsChanged({id});
+                emit profileRowsChanged(rows);
 
                 m_stopInFlight = false;
                 emit stopFinished(id);

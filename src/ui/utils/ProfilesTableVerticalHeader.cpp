@@ -88,7 +88,8 @@ void ProfilesTableVerticalHeader::paintSection(QPainter *painter, const QRect &r
     } else {
         text = QString::number(logicalIndex + 1) + QStringLiteral("  ");
     }
-    painter->setPen(marked ? tokens.onRunningMark : palette().color(foregroundRole()));
+    const bool live = !marked && m_model && m_model->isLiveRow(sourceRow);
+    painter->setPen(marked ? tokens.onRunningMark : live ? tokens.accent : palette().color(foregroundRole()));
     painter->drawText(rect.adjusted(pinWidth, 0, 0, 0), Qt::AlignCenter, text);
     const QAbstractItemModel *rows = m_proxy ? static_cast<QAbstractItemModel *>(m_proxy) : m_model;
     if (rows != nullptr && ProfilesTableModel::endsPinnedBlock(rows->index(logicalIndex, 0))) {

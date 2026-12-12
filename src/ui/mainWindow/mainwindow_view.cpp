@@ -20,6 +20,7 @@
 
 #include "include/api/RPC.h"
 #include "include/database/GroupsRepo.h"
+#include "include/database/ListenersRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
 #include "include/database/SettingsRepo.h"
@@ -255,11 +256,13 @@ void MainWindow::refresh_status(const QString &traffic_update) {
 
     const auto running = runningSnapshot();
     const auto [group_name, runningDetail] = runningContextOf(running.get(), vpnAuth()->exitStateText());
+    const QStringList liveLines = running != nullptr ? liveConnectionLines(running->id) : QStringList();
 
     if (QDateTime::currentSecsSinceEpoch() - last_test_time > 2) {
         QString runningLabelText;
         if (running) {
             runningLabelText = QString("[%1] %2").arg(group_name, running->outbound->DisplayName());
+            if (!liveLines.isEmpty()) runningLabelText += QStringLiteral(" +%1").arg(liveLines.size());
             if (!runningDetail.isEmpty()) {
                 runningLabelText += "\n" + runningDetail;
             }
@@ -277,7 +280,15 @@ void MainWindow::refresh_status(const QString &traffic_update) {
             display_socks = DisplayAddress(lan, settings->inbound_socks_port);
         }
     }
-    ui->label_inbound->setText(tr("Mixed: %1").arg(inbound_disabled ? tr("Disabled") : display_socks));
+    QString inboundText = tr("Mixed: %1").arg(inbound_disabled ? tr("Disabled") : display_socks);
+    if (const auto listeners = Configs::dataManager->listenersRepo->GetEnabledListeners(); !listeners.isEmpty()) {
+        inboundText += QStringLiteral(" +%1").arg(listeners.size());
+        QStringList lines;
+        for (const auto &listener : listeners) lines << QStringLiteral("%1: %2:%3").arg(listener->DisplayName(), listener->listen).arg(listener->port);
+        if (!inbound_tip.isEmpty()) inbound_tip += QStringLiteral("\n");
+        inbound_tip += tr("Listeners:") + QStringLiteral("\n") + lines.join(QStringLiteral("\n"));
+    }
+    ui->label_inbound->setText(inboundText);
     ui->label_inbound->setToolTip(inbound_tip);
     syncConnectionSourceColumn();
     ui->checkBox_VPN->setChecked(settings->spmode_vpn);
@@ -285,6 +296,8 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     if (select_mode) {
         ui->label_running->setText(tr("Select") + " *");
         ui->label_running->setToolTip(tr("Double-click or press Enter to pick a profile; Esc to cancel."));
+    } else if (!liveLines.isEmpty()) {
+        ui->label_running->setToolTip(tr("Also connected:") + QStringLiteral("\n") + liveLines.join(QStringLiteral("\n")));
     } else {
         ui->label_running->setToolTip({});
     }
@@ -292,6 +305,18 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     refresh_window_title();
     refresh_tray_tooltip();
     refresh_startstop_button();
+}
+
+QStringList MainWindow::liveConnectionLines(int startedId) const {
+    QStringList lines;
+    const auto live = Configs::RunningLiveProfiles();
+    for (auto it = live.cbegin(); it != live.cend(); ++it) {
+        if (it.key() == startedId) continue;
+        const auto profile = Configs::dataManager->profilesRepo->GetProfile(it.key());
+        if (profile == nullptr || profile->outbound == nullptr) continue;
+        lines << tr("%1 (for %2)").arg(profile->outbound->DisplayTypeAndName(), it.value().join(QStringLiteral(", ")));
+    }
+    return lines;
 }
 
 void MainWindow::refresh_window_title() {
@@ -332,6 +357,7 @@ void MainWindow::refresh_tray_tooltip() {
         if (!runningDetail.isEmpty()) {
             tt << runningDetail;
         }
+        for (const auto &line : liveConnectionLines(running->id)) tt << "+ " + line;
     }
     tray->setToolTip(tt.join("\n"));
 }

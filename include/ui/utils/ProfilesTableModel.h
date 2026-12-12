@@ -85,6 +85,9 @@ public:
 
     bool isStartedRow(int sourceRow) const;
 
+    // The running config carries the row's profile as an outbound of its own for a listener or a routing rule.
+    bool isLiveRow(int sourceRow) const;
+
     int pinnedCount() const { return m_pinnedCount; }
 
     bool isPinnedRow(int sourceRow) const { return sourceRow >= 0 && sourceRow < m_pinnedCount; }

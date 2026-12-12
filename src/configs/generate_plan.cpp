@@ -321,6 +321,7 @@ namespace Configs {
                     }
                     if (!addAuxOutbound(ctx, target->id, suffix)) return false;
                     outboundTag = ctx.prerequisites.routing.outboundMap.at(target->id);
+                    ctx.result->liveProfiles[target->id] << QObject::tr("listener \"%1\"").arg(name);
                 }
                 ctx.prerequisites.routing.listeners << RoutingDeps::ListenerRoute{listener->Tag(), outboundTag, listener->id};
             }
@@ -359,6 +360,7 @@ namespace Configs {
             if (proxyPathUsesXray(ctx, ctx.ent)) ctx.proxyUsesXray = true;
             for (const auto &item: *neededOutbounds) {
                 if (!addAuxOutbound(ctx, item, suffix)) return;
+                if (item >= 0) ctx.result->liveProfiles[item] << QObject::tr("routing rules");
             }
 
             if (ctx.policy.listeners && !resolveListeners(ctx, suffix)) return;
@@ -436,6 +438,7 @@ namespace Configs {
                     }
                     preReqs.routing.auxEndpointGroups << auxGroup;
                     preReqs.routing.outboundMap[endpointID] = hopTag(tags::auxEndpointPrefix, auxSuffix);
+                    ctx.result->liveProfiles[endpointID] << QObject::tr("routing profile endpoint");
                     auxSuffix += static_cast<int>(hopIDs.size());
                 }
                 if (!routeChain->isRaw) {

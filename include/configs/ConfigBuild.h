@@ -63,6 +63,8 @@ namespace Configs
         QHash<QString, QString> outboundNames;
         // Every profile the config was built from, chain hops and route members included.
         QSet<int> involvedProfiles;
+        // The profiles besides the started one that got an outbound of their own: id -> what sends traffic there.
+        QMap<int, QStringList> liveProfiles;
         // The routing profile it was built with; -1 for a custom full config.
         int routeId = -1;
         // The Xray sidecar's outbound resolution, read under the build's routing profile; empty without Xray.

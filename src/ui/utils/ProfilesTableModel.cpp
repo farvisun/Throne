@@ -1,4 +1,5 @@
 #include "include/ui/utils/ProfilesTableModel.h"
+#include "include/global/RunningProfiles.hpp"
 #include "include/global/Configs.hpp"
 #include "include/database/entities/Profile.h"
 #include "include/configs/common/Outbound.h"
@@ -159,6 +160,10 @@ QVariant ProfilesTableModel::data(const QModelIndex &index, int role) const {
         }
     }
     if (role == Qt::ToolTipRole) {
+        if (index.column() == ColName && !isRunning) {
+            if (const auto users = Configs::RunningLiveUsers(profile->id); !users.isEmpty())
+                return tr("Connected too: carries the traffic of %1").arg(users.join(QStringLiteral(", ")));
+        }
         if (index.column() == ColType && profile->outbound && profile->outbound->invalid)
             return QCoreApplication::translate("Validation", "Unsupported profile type \"%1\".").arg(profile->type);
         if (index.column() == ColType && Configs::dataManager->settingsRepo->show_config_security && profile->outbound) {
@@ -184,6 +189,7 @@ QVariant ProfilesTableModel::data(const QModelIndex &index, int role) const {
             if (color.isValid()) return color;
         }
         if (isRunning && linkColor.isValid()) return linkColor;
+        if (index.column() == ColName && isLiveRow(index.row())) return tokens.accent;
         return {};
     }
     if (role == Qt::BackgroundRole) {
@@ -400,6 +406,11 @@ bool ProfilesTableModel::isStartedRow(int sourceRow) const {
         && m_profileIds[sourceRow] == Engine::Lifecycle::ResumeTargetId();
 }
 
+bool ProfilesTableModel::isLiveRow(int sourceRow) const {
+    if (sourceRow < 0 || sourceRow >= m_profileIds.size() || isStartedRow(sourceRow)) return false;
+    return !Configs::RunningLiveUsers(m_profileIds[sourceRow]).isEmpty();
+}
+
 bool ProfilesTableModel::endsPinnedBlock(const QModelIndex &index) {
     if (!index.data(PinnedRole).toBool()) return false;
     const QModelIndex next = index.siblingAtRow(index.row() + 1);
@@ -410,6 +421,9 @@ QString ProfilesTableModel::rowLabel(int sourceRow, int displayRow) const {
     if (sourceRow < 0 || sourceRow >= m_profileIds.size()) return {};
     if (isStartedRow(sourceRow)) {
         return QStringLiteral("✓");
+    }
+    if (isLiveRow(sourceRow)) {
+        return QStringLiteral("●");
     }
     return QString::number(displayRow + 1) + QStringLiteral("  ");
 }

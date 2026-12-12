@@ -14,6 +14,7 @@ namespace Configs {
         QMutex runningProfilesMu;
         QSet<int> runningProfiles;
         RunningRouteRules runningRouteRules;
+        QMap<int, QStringList> runningLiveProfiles;
         std::atomic<int> runningRoute{-1};
         thread_local int buildRoute = -1;
     }
@@ -33,7 +34,26 @@ namespace Configs {
         QMutexLocker lk(&runningProfilesMu);
         runningProfiles.clear();
         runningRouteRules = {};
+        runningLiveProfiles.clear();
         runningRoute = -1;
+    }
+
+    void SetRunningLiveProfiles(const QMap<int, QStringList> &usedBy)
+    {
+        QMutexLocker lk(&runningProfilesMu);
+        runningLiveProfiles = usedBy;
+    }
+
+    QMap<int, QStringList> RunningLiveProfiles()
+    {
+        QMutexLocker lk(&runningProfilesMu);
+        return runningLiveProfiles;
+    }
+
+    QStringList RunningLiveUsers(int profileID)
+    {
+        QMutexLocker lk(&runningProfilesMu);
+        return runningLiveProfiles.value(profileID);
     }
 
     bool RunningUsesProfile(int profileID)

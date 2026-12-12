@@ -404,6 +404,9 @@ private:
     void refresh_startstop_button();
     void refresh_window_title();
     void refresh_tray_tooltip();
+
+    // One line per profile the running config carries besides startedId, with what uses it.
+    QStringList liveConnectionLines(int startedId) const;
     void refresh_pin_action();
     void refresh_action_states();
 
