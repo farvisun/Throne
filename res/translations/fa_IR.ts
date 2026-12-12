@@ -5038,6 +5038,10 @@ Error: %2</source>
         <source>Traffic resets on %1</source>
         <translation>بازنشانی ترافیک در %1</translation>
     </message>
+    <message>
+        <source>Listeners</source>
+        <translation>شنونده‌ها</translation>
+    </message>
 </context>
 <context>
     <name>ProfilesTableFilterHeader</name>
@@ -5252,6 +5256,38 @@ Error: %2</source>
     <message>
         <source>SOCKS profiles that use the network gateway have no fixed server address to replace</source>
         <translation>نمایه‌های SOCKS که از درگاه شبکه استفاده می‌کنند نشانی سرور ثابتی برای جایگزینی ندارند</translation>
+    </message>
+    <message>
+        <source>the main mixed inbound</source>
+        <translation>ورودی mixed اصلی</translation>
+    </message>
+    <message>
+        <source>the core DNS inbound</source>
+        <translation>ورودی DNS هسته</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; has no valid port</source>
+        <translation>شنونده «%1» پورت معتبری ندارد</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; uses port %2, which %3 already uses</source>
+        <translation>شنونده «%1» از پورت %2 استفاده می‌کند که %3 از قبل آن را گرفته است</translation>
+    </message>
+    <message>
+        <source>listener &quot;%1&quot;</source>
+        <translation>شنونده «%1»</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; is skipped: the profile it goes through no longer exists. Pick another one in Listeners.</source>
+        <translation>شنونده «%1» نادیده گرفته شد: پروفایلی که ترافیکش از آن رد می‌شود دیگر وجود ندارد. در «شنونده‌ها» پروفایل دیگری انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; targets %2, which uses an extra core or is a custom full config; such a profile can only be started</source>
+        <translation>مقصد شنونده «%1» پروفایل %2 است که از هسته اضافی استفاده می‌کند یا کانفیگ کامل سفارشی است؛ چنین پروفایلی فقط قابل اجرا است</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
+        <translation>مقصد شنونده «%1» یک انتخابگر خودکار است که فعلاً فقط قابل اجرا است</translation>
     </message>
 </context>
 <context>
@@ -7808,6 +7844,14 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Route Lookup</source>
         <translation>جستجوی مسیر</translation>
     </message>
+    <message>
+        <source>Listener copy of %1</source>
+        <translation>کپی شنونده از %1</translation>
+    </message>
+    <message>
+        <source>Listener %1 default (Throne)</source>
+        <translation>پیش‌فرض شنونده %1 (Throne)</translation>
+    </message>
 </context>
 <context>
     <name>DialogCompoundTest</name>
@@ -9213,6 +9257,223 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>UDP streams per XUDP connection. 0: share the TCP mux; -1: a connection per flow.</source>
         <translation>تعداد جریان‌های UDP در هر اتصال XUDP. 0: استفادهٔ مشترک از mux با TCP؛ -1: یک اتصال برای هر جریان.</translation>
+    </message>
+</context>
+<context>
+    <name>ListenerService</name>
+    <message>
+        <source>Pick a port between 1 and 65535.</source>
+        <translation>پورتی بین ۱ تا ۶۵۵۳۵ انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>The listen address must be an IP address.</source>
+        <translation>آدرس شنود باید یک آدرس IP باشد.</translation>
+    </message>
+    <message>
+        <source>Set both a username and a password, or neither.</source>
+        <translation>یا هم نام کاربری و هم رمز عبور را وارد کنید، یا هیچ‌کدام را.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already the main mixed inbound&apos;s port.</source>
+        <translation>پورت %1 از قبل پورت ورودی mixed اصلی است.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already the core DNS inbound&apos;s port.</source>
+        <translation>پورت %1 از قبل پورت ورودی DNS هسته است.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by listener &quot;%2&quot;.</source>
+        <translation>پورت %1 از قبل توسط شنونده «%2» استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Pick the profile its traffic goes through.</source>
+        <translation>پروفایلی را که ترافیک از آن رد می‌شود انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>The profile it goes through no longer exists; pick another one.</source>
+        <translation>پروفایل انتخاب‌شده دیگر وجود ندارد؛ پروفایل دیگری انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>A profile that uses an extra core or is a full config cannot be a listener&apos;s target.</source>
+        <translation>پروفایلی که از هسته اضافی استفاده می‌کند یا کانفیگ کامل است نمی‌تواند مقصد شنونده باشد.</translation>
+    </message>
+    <message>
+        <source>An auto selector cannot be a listener&apos;s target yet.</source>
+        <translation>انتخابگر خودکار هنوز نمی‌تواند مقصد شنونده باشد.</translation>
+    </message>
+    <message>
+        <source>No listener given</source>
+        <translation>شنونده‌ای داده نشده</translation>
+    </message>
+    <message>
+        <source>Could not save the listener</source>
+        <translation>ذخیره شنونده ممکن نشد</translation>
+    </message>
+    <message>
+        <source>No such listener</source>
+        <translation>چنین شنونده‌ای وجود ندارد</translation>
+    </message>
+</context>
+<context>
+    <name>DialogListeners</name>
+    <message>
+        <source>Listeners</source>
+        <translation>شنونده‌ها</translation>
+    </message>
+    <message>
+        <source>Each listener is a local SOCKS and HTTP proxy port of its own. Routing rules still apply to its traffic; what they would send to the proxy, and everything they leave unmatched, goes through the listener&apos;s profile instead of the started one. Listeners run while Throne is connected.</source>
+        <translation>هر شنونده یک پورت پراکسی محلی SOCKS و HTTP جداگانه است. قوانین مسیریابی همچنان روی ترافیک آن اعمال می‌شوند؛ آنچه به پراکسی فرستاده می‌شد و هر چه با هیچ قانونی جور نشود، به‌جای پروفایل اجراشده از پروفایل شنونده رد می‌شود. شنونده‌ها وقتی Throne وصل است کار می‌کنند.</translation>
+    </message>
+    <message>
+        <source>No listeners yet</source>
+        <translation>هنوز شنونده‌ای ندارید</translation>
+    </message>
+    <message>
+        <source>Add one to open another proxy port, for example 8899, that goes through a profile you pick.</source>
+        <translation>یکی اضافه کنید تا پورت پراکسی دیگری (مثلاً 8899) باز شود که از پروفایل دلخواه شما رد می‌شود.</translation>
+    </message>
+    <message>
+        <source>Add listener</source>
+        <translation>افزودن شنونده</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>آدرس</translation>
+    </message>
+    <message>
+        <source>Goes through</source>
+        <translation>از طریق</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>ورود</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>تکثیر</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Copy proxy URL</source>
+        <translation>کپی آدرس پراکسی</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>انتقال به بالا</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>انتقال به پایین</translation>
+    </message>
+    <message>
+        <source>SOCKS5 URL</source>
+        <translation>آدرس SOCKS5</translation>
+    </message>
+    <message>
+        <source>HTTP URL</source>
+        <translation>آدرس HTTP</translation>
+    </message>
+    <message>
+        <source>Missing profile, pick another</source>
+        <translation>پروفایل پیدا نشد، دیگری را انتخاب کنید</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>ندارد</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1 (کپی)</translation>
+    </message>
+    <message>
+        <source>Delete listener</source>
+        <translation>حذف شنونده</translation>
+    </message>
+    <message>
+        <source>Delete listener &quot;%1&quot;?</source>
+        <translation>شنونده «%1» حذف شود؟</translation>
+    </message>
+</context>
+<context>
+    <name>DialogEditListener</name>
+    <message>
+        <source>Add listener</source>
+        <translation>افزودن شنونده</translation>
+    </message>
+    <message>
+        <source>Edit listener</source>
+        <translation>ویرایش شنونده</translation>
+    </message>
+    <message>
+        <source>Optional, for example Work</source>
+        <translation>اختیاری، مثلاً کار</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>This device only (127.0.0.1)</source>
+        <translation>فقط همین دستگاه (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network too (0.0.0.0)</source>
+        <translation>شبکه محلی هم (0.0.0.0)</translation>
+    </message>
+    <message>
+        <source>Listen on</source>
+        <translation>شنود روی</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>پورت</translation>
+    </message>
+    <message>
+        <source>Goes through</source>
+        <translation>از طریق</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>اختیاری</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>نام کاربری</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>رمز عبور</translation>
+    </message>
+    <message>
+        <source>Clients use it as a SOCKS4/5 or HTTP proxy; HTTPS sites work through HTTP CONNECT.</source>
+        <translation>برنامه‌ها از آن به‌عنوان پراکسی SOCKS4/5 یا HTTP استفاده می‌کنند؛ سایت‌های HTTPS از طریق HTTP CONNECT کار می‌کنند.</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>برای جستجوی پروفایل تایپ کنید</translation>
     </message>
 </context>
 </TS>

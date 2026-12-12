@@ -10078,6 +10078,10 @@ Error: %2</source>
         <source>Traffic resets on %1</source>
         <translation>Сброс трафика: %1</translation>
     </message>
+    <message>
+        <source>Listeners</source>
+        <translation>Слушатели</translation>
+    </message>
 </context>
 <context>
     <name>OtpItem</name>
@@ -11953,6 +11957,38 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>`scramble` is a patched OpenVPN obfuscation that the OpenVPN endpoint does not implement, so the server would refuse every connection.</source>
         <translation>`scramble` — обфускация из пропатченного OpenVPN, которую конечная точка OpenVPN не реализует, поэтому сервер отклонял бы каждое подключение.</translation>
+    </message>
+    <message>
+        <source>the main mixed inbound</source>
+        <translation>основной смешанный вход</translation>
+    </message>
+    <message>
+        <source>the core DNS inbound</source>
+        <translation>DNS-вход ядра</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; has no valid port</source>
+        <translation>У слушателя «%1» нет корректного порта</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; uses port %2, which %3 already uses</source>
+        <translation>Слушатель «%1» использует порт %2, который уже занят: %3</translation>
+    </message>
+    <message>
+        <source>listener &quot;%1&quot;</source>
+        <translation>слушатель «%1»</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; is skipped: the profile it goes through no longer exists. Pick another one in Listeners.</source>
+        <translation>Слушатель «%1» пропущен: профиль, через который он работает, больше не существует. Выберите другой в окне «Слушатели».</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; targets %2, which uses an extra core or is a custom full config; such a profile can only be started</source>
+        <translation>Слушатель «%1» направлен на %2, который использует дополнительное ядро или является полным пользовательским конфигом; такой профиль можно только запустить</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
+        <translation>Слушатель «%1» направлен на автовыбор, который пока можно только запустить</translation>
     </message>
 </context>
 <context>
@@ -17034,6 +17070,14 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Route Lookup</source>
         <translation>Поиск маршрута</translation>
     </message>
+    <message>
+        <source>Listener copy of %1</source>
+        <translation>Копия %1 для слушателя</translation>
+    </message>
+    <message>
+        <source>Listener %1 default (Throne)</source>
+        <translation>Слушатель %1 по умолчанию (Throne)</translation>
+    </message>
 </context>
 <context>
     <name>DialogCompoundTest</name>
@@ -18057,6 +18101,223 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Disable</source>
         <translation>Отключить</translation>
+    </message>
+</context>
+<context>
+    <name>ListenerService</name>
+    <message>
+        <source>Pick a port between 1 and 65535.</source>
+        <translation>Выберите порт от 1 до 65535.</translation>
+    </message>
+    <message>
+        <source>The listen address must be an IP address.</source>
+        <translation>Адрес прослушивания должен быть IP-адресом.</translation>
+    </message>
+    <message>
+        <source>Set both a username and a password, or neither.</source>
+        <translation>Укажите и имя пользователя, и пароль, или ни то ни другое.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already the main mixed inbound&apos;s port.</source>
+        <translation>Порт %1 уже используется основным смешанным входом.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already the core DNS inbound&apos;s port.</source>
+        <translation>Порт %1 уже используется DNS-входом ядра.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by listener &quot;%2&quot;.</source>
+        <translation>Порт %1 уже используется слушателем «%2».</translation>
+    </message>
+    <message>
+        <source>Pick the profile its traffic goes through.</source>
+        <translation>Выберите профиль, через который пойдёт трафик.</translation>
+    </message>
+    <message>
+        <source>The profile it goes through no longer exists; pick another one.</source>
+        <translation>Выбранный профиль больше не существует; выберите другой.</translation>
+    </message>
+    <message>
+        <source>A profile that uses an extra core or is a full config cannot be a listener&apos;s target.</source>
+        <translation>Профиль с дополнительным ядром или полным конфигом не может быть целью слушателя.</translation>
+    </message>
+    <message>
+        <source>An auto selector cannot be a listener&apos;s target yet.</source>
+        <translation>Автовыбор пока не может быть целью слушателя.</translation>
+    </message>
+    <message>
+        <source>No listener given</source>
+        <translation>Слушатель не указан</translation>
+    </message>
+    <message>
+        <source>Could not save the listener</source>
+        <translation>Не удалось сохранить слушателя</translation>
+    </message>
+    <message>
+        <source>No such listener</source>
+        <translation>Такого слушателя нет</translation>
+    </message>
+</context>
+<context>
+    <name>DialogListeners</name>
+    <message>
+        <source>Listeners</source>
+        <translation>Слушатели</translation>
+    </message>
+    <message>
+        <source>Each listener is a local SOCKS and HTTP proxy port of its own. Routing rules still apply to its traffic; what they would send to the proxy, and everything they leave unmatched, goes through the listener&apos;s profile instead of the started one. Listeners run while Throne is connected.</source>
+        <translation>Каждый слушатель — отдельный локальный SOCKS- и HTTP-прокси-порт. Правила маршрутизации по-прежнему действуют на его трафик; то, что они отправили бы в прокси, и всё, что не подошло ни под одно правило, идёт через профиль слушателя, а не через запущенный. Слушатели работают, пока Throne подключён.</translation>
+    </message>
+    <message>
+        <source>No listeners yet</source>
+        <translation>Слушателей пока нет</translation>
+    </message>
+    <message>
+        <source>Add one to open another proxy port, for example 8899, that goes through a profile you pick.</source>
+        <translation>Добавьте слушателя, чтобы открыть ещё один прокси-порт, например 8899, работающий через выбранный профиль.</translation>
+    </message>
+    <message>
+        <source>Add listener</source>
+        <translation>Добавить слушателя</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Вкл.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>Goes through</source>
+        <translation>Через</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Вход</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Дублировать</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Copy proxy URL</source>
+        <translation>Копировать адрес прокси</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Вверх</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Вниз</translation>
+    </message>
+    <message>
+        <source>SOCKS5 URL</source>
+        <translation>Адрес SOCKS5</translation>
+    </message>
+    <message>
+        <source>HTTP URL</source>
+        <translation>Адрес HTTP</translation>
+    </message>
+    <message>
+        <source>Missing profile, pick another</source>
+        <translation>Профиль не найден, выберите другой</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1 (копия)</translation>
+    </message>
+    <message>
+        <source>Delete listener</source>
+        <translation>Удалить слушателя</translation>
+    </message>
+    <message>
+        <source>Delete listener &quot;%1&quot;?</source>
+        <translation>Удалить слушателя «%1»?</translation>
+    </message>
+</context>
+<context>
+    <name>DialogEditListener</name>
+    <message>
+        <source>Add listener</source>
+        <translation>Добавить слушателя</translation>
+    </message>
+    <message>
+        <source>Edit listener</source>
+        <translation>Изменить слушателя</translation>
+    </message>
+    <message>
+        <source>Optional, for example Work</source>
+        <translation>Необязательно, например Работа</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включён</translation>
+    </message>
+    <message>
+        <source>This device only (127.0.0.1)</source>
+        <translation>Только это устройство (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network too (0.0.0.0)</source>
+        <translation>И локальная сеть (0.0.0.0)</translation>
+    </message>
+    <message>
+        <source>Listen on</source>
+        <translation>Слушать на</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Порт</translation>
+    </message>
+    <message>
+        <source>Goes through</source>
+        <translation>Через</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Необязательно</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>Имя пользователя</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Пароль</translation>
+    </message>
+    <message>
+        <source>Clients use it as a SOCKS4/5 or HTTP proxy; HTTPS sites work through HTTP CONNECT.</source>
+        <translation>Клиенты используют его как SOCKS4/5- или HTTP-прокси; сайты HTTPS работают через HTTP CONNECT.</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>Введите для поиска профиля</translation>
     </message>
 </context>
 </TS>

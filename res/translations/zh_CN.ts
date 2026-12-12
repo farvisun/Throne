@@ -9990,6 +9990,10 @@ Error: %2</source>
         <source>Traffic resets on %1</source>
         <translation>流量将于 %1 重置</translation>
     </message>
+    <message>
+        <source>Listeners</source>
+        <translation>监听器</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -11916,6 +11920,38 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     <message>
         <source>`scramble` is a patched OpenVPN obfuscation that the OpenVPN endpoint does not implement, so the server would refuse every connection.</source>
         <translation>`scramble` 是一种打过补丁的 OpenVPN 才有的混淆，OpenVPN 端点并未实现它，因此服务器会拒绝每个连接。</translation>
+    </message>
+    <message>
+        <source>the main mixed inbound</source>
+        <translation>主混合入站</translation>
+    </message>
+    <message>
+        <source>the core DNS inbound</source>
+        <translation>核心 DNS 入站</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; has no valid port</source>
+        <translation>监听器“%1”没有有效端口</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; uses port %2, which %3 already uses</source>
+        <translation>监听器“%1”使用的端口 %2 已被%3占用</translation>
+    </message>
+    <message>
+        <source>listener &quot;%1&quot;</source>
+        <translation>监听器“%1”</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; is skipped: the profile it goes through no longer exists. Pick another one in Listeners.</source>
+        <translation>已跳过监听器“%1”：其出口配置已不存在。请在“监听器”中另选一个。</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; targets %2, which uses an extra core or is a custom full config; such a profile can only be started</source>
+        <translation>监听器“%1”的目标 %2 使用额外核心或为自定义完整配置；此类配置只能直接启动</translation>
+    </message>
+    <message>
+        <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
+        <translation>监听器“%1”的目标是自动选择器，目前只能直接启动</translation>
     </message>
 </context>
 <context>
@@ -16778,6 +16814,14 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Route Lookup</source>
         <translation>路由查询</translation>
     </message>
+    <message>
+        <source>Listener copy of %1</source>
+        <translation>%1 的监听器副本</translation>
+    </message>
+    <message>
+        <source>Listener %1 default (Throne)</source>
+        <translation>监听器 %1 默认（Throne）</translation>
+    </message>
 </context>
 <context>
     <name>DialogCompoundTest</name>
@@ -17905,6 +17949,223 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>unsupported protocol version</source>
         <translation>不支持的协议版本</translation>
+    </message>
+</context>
+<context>
+    <name>ListenerService</name>
+    <message>
+        <source>Pick a port between 1 and 65535.</source>
+        <translation>请选择 1 到 65535 之间的端口。</translation>
+    </message>
+    <message>
+        <source>The listen address must be an IP address.</source>
+        <translation>监听地址必须是 IP 地址。</translation>
+    </message>
+    <message>
+        <source>Set both a username and a password, or neither.</source>
+        <translation>用户名和密码要么都填写，要么都不填。</translation>
+    </message>
+    <message>
+        <source>Port %1 is already the main mixed inbound&apos;s port.</source>
+        <translation>端口 %1 已是主混合入站的端口。</translation>
+    </message>
+    <message>
+        <source>Port %1 is already the core DNS inbound&apos;s port.</source>
+        <translation>端口 %1 已是核心 DNS 入站的端口。</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by listener &quot;%2&quot;.</source>
+        <translation>端口 %1 已被监听器“%2”使用。</translation>
+    </message>
+    <message>
+        <source>Pick the profile its traffic goes through.</source>
+        <translation>请选择流量经由的配置。</translation>
+    </message>
+    <message>
+        <source>The profile it goes through no longer exists; pick another one.</source>
+        <translation>所选配置已不存在，请另选一个。</translation>
+    </message>
+    <message>
+        <source>A profile that uses an extra core or is a full config cannot be a listener&apos;s target.</source>
+        <translation>使用额外核心或完整配置的配置不能作为监听器的目标。</translation>
+    </message>
+    <message>
+        <source>An auto selector cannot be a listener&apos;s target yet.</source>
+        <translation>自动选择器暂时不能作为监听器的目标。</translation>
+    </message>
+    <message>
+        <source>No listener given</source>
+        <translation>未提供监听器</translation>
+    </message>
+    <message>
+        <source>Could not save the listener</source>
+        <translation>无法保存监听器</translation>
+    </message>
+    <message>
+        <source>No such listener</source>
+        <translation>没有该监听器</translation>
+    </message>
+</context>
+<context>
+    <name>DialogListeners</name>
+    <message>
+        <source>Listeners</source>
+        <translation>监听器</translation>
+    </message>
+    <message>
+        <source>Each listener is a local SOCKS and HTTP proxy port of its own. Routing rules still apply to its traffic; what they would send to the proxy, and everything they leave unmatched, goes through the listener&apos;s profile instead of the started one. Listeners run while Throne is connected.</source>
+        <translation>每个监听器都是一个独立的本地 SOCKS 和 HTTP 代理端口。路由规则仍作用于其流量；原本发往代理的流量以及未匹配任何规则的流量，会经由监听器的配置而不是已启动的配置发出。监听器在 Throne 连接时运行。</translation>
+    </message>
+    <message>
+        <source>No listeners yet</source>
+        <translation>还没有监听器</translation>
+    </message>
+    <message>
+        <source>Add one to open another proxy port, for example 8899, that goes through a profile you pick.</source>
+        <translation>添加一个即可再开一个代理端口（例如 8899），流量经由你选择的配置。</translation>
+    </message>
+    <message>
+        <source>Add listener</source>
+        <translation>添加监听器</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>Goes through</source>
+        <translation>经由</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>登录</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>复制一份</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Copy proxy URL</source>
+        <translation>复制代理地址</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>SOCKS5 URL</source>
+        <translation>SOCKS5 地址</translation>
+    </message>
+    <message>
+        <source>HTTP URL</source>
+        <translation>HTTP 地址</translation>
+    </message>
+    <message>
+        <source>Missing profile, pick another</source>
+        <translation>配置缺失，请另选</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>Delete listener</source>
+        <translation>删除监听器</translation>
+    </message>
+    <message>
+        <source>Delete listener &quot;%1&quot;?</source>
+        <translation>删除监听器“%1”？</translation>
+    </message>
+</context>
+<context>
+    <name>DialogEditListener</name>
+    <message>
+        <source>Add listener</source>
+        <translation>添加监听器</translation>
+    </message>
+    <message>
+        <source>Edit listener</source>
+        <translation>编辑监听器</translation>
+    </message>
+    <message>
+        <source>Optional, for example Work</source>
+        <translation>可选，例如 工作</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>This device only (127.0.0.1)</source>
+        <translation>仅本机（127.0.0.1）</translation>
+    </message>
+    <message>
+        <source>Local network too (0.0.0.0)</source>
+        <translation>也允许局域网（0.0.0.0）</translation>
+    </message>
+    <message>
+        <source>Listen on</source>
+        <translation>监听地址</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>端口</translation>
+    </message>
+    <message>
+        <source>Goes through</source>
+        <translation>经由</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>可选</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>Clients use it as a SOCKS4/5 or HTTP proxy; HTTPS sites work through HTTP CONNECT.</source>
+        <translation>客户端可将其用作 SOCKS4/5 或 HTTP 代理；HTTPS 网站通过 HTTP CONNECT 访问。</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>输入以搜索配置</translation>
     </message>
 </context>
 </TS>
