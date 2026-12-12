@@ -145,6 +145,8 @@ namespace UiSnapshot {
             });
         });
         at += 6000;
+        captureDialog(mainWindow, "on_menu_failover_triggered", QStringLiteral("failover"), at);
+        at += 2000;
         captureDialog(mainWindow, "on_menu_manage_scenes_triggered", QStringLiteral("scenes"), at);
         at += 2000;
         QTimer::singleShot(at, mainWindow, [mainWindow] {
@@ -193,6 +195,8 @@ namespace UiSnapshot {
             });
             at += 2000;
         }
+        // THRONE_UI_SNAPSHOT_HOLD=<s>: stays up that long before quitting, for checks of what runs (the failover watchdog).
+        at += qMax(0, qEnvironmentVariableIntValue("THRONE_UI_SNAPSHOT_HOLD")) * 1000;
         QTimer::singleShot(at, mainWindow, [mainWindow] {
             QMetaObject::invokeMethod(mainWindow, "on_menu_exit_triggered", Qt::QueuedConnection);
         });
