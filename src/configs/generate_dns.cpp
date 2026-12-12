@@ -73,6 +73,19 @@ namespace Configs {
 
     namespace {
 
+        // The started profile is a direct outbound with no dial settings and no group hops: "proxy" leaves directly.
+        bool proxyIsPlainDirect(const BuildContext &ctx) {
+            if (ctx.ent == nullptr || ctx.ent->type != QLatin1String("direct") || ctx.ent->outbound == nullptr) return false;
+            if (const auto group = dataManager->groupsRepo->GetGroup(ctx.ent->gid);
+                group != nullptr && (group->front_proxy_id >= 0 || group->landing_proxy_id >= 0)) {
+                return false;
+            }
+            auto object = ctx.ent->outbound->Build().object;
+            object.remove(QStringLiteral("type"));
+            object.remove(QStringLiteral("tag"));
+            return object.isEmpty();
+        }
+
         // The guard answers empty instead of falling through, which would hand the query to another server.
         // A role tag (dns-remote, dns-direct) -> its servers, lead first; the lead keeps the plain tag that resolvers pin.
         struct DnsRace {
@@ -343,7 +356,8 @@ namespace Configs {
                     }
                     remoteDnsObj["tag"] = remoteTags[i];
                     remoteDnsObj["domain_resolver"] = tags::dnsLocal;
-                    remoteDnsObj["detour"] = tags::proxy;
+                    // The core refuses a detour to an empty direct outbound; leaving it out dials directly all the same.
+                    if (!proxyIsPlainDirect(ctx)) remoteDnsObj["detour"] = tags::proxy;
                     servers += remoteDnsObj;
                 }
 
