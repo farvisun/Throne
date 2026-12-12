@@ -107,11 +107,6 @@ namespace {
         painter->restore();
     }
 
-    // QuickLists' strings, so their translations carry over.
-    QString ruleListEntryCount(qsizetype count) {
-        return count == 1 ? QCoreApplication::translate("QuickLists", "1 entry") : QCoreApplication::translate("QuickLists", "%1 entries").arg(count);
-    }
-
     QString ruleListEndpointSummary(const Configs::RouteProfile& profile, int endpointId) {
         if (const int owner = RouteEditor::InnerHopOwner(profile, endpointId); owner >= 0)
             return RouteRuleList::tr("Inner hop of %1, from the Endpoints tab").arg(RouteEditor::ProfileName(owner));
@@ -249,10 +244,8 @@ private:
                 bool anyOn = false;
                 for (int i = row.first; i < row.first + row.count; ++i) anyOn = anyOn || !rules.at(i)->disabled;
                 const RouteEditor::Then then = RouteEditor::ThenOfList(row.list);
-                look.title = RouteRuleList::tr("Quick list");
-                look.titleSuffix = QStringLiteral(" · ") + (entries.isEmpty() ? RouteRuleList::tr("empty") : ruleListEntryCount(entries.size()));
-                look.mutedTitle = true;
-                look.italicTitle = true;
+                // The summary line counts the entries, or says the list is empty.
+                look.title = RouteRuleList::tr("%1 list").arg(RouteEditor::ThenLabel(then));
                 look.summary = QuickLists::Summary(entries);
                 if (!anyOn) look.summary = RouteRuleList::tr("Off · %1").arg(look.summary);
                 look.pill = RouteEditor::ThenLabel(then);
@@ -361,6 +354,11 @@ namespace {
             }
 
             if (look.dimmed) painter->setOpacity(0.5);
+            // The leading edge carries the outcome's colour, so the list reads as a route at a glance.
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(RouteEditor::ColorsOf(look.tone).text);
+            painter->drawRoundedRect(QRectF(visual(QRect(content.left() + 1, content.top() + 5, 3, content.height() - 10))), 1.5, 1.5);
+
             const QFont pillFont = ruleListBoldSmallFont(option.font);
             const QFontMetrics pillMetrics(pillFont);
             QSize pill = RouteEditor::PillSize(pillMetrics, look.pill);
@@ -381,16 +379,28 @@ namespace {
             if (look.everythingElse) titleFont.setWeight(QFont::DemiBold);
             const QFontMetrics titleMetrics(titleFont);
             const int space = qMax(0, pillRect.left() - ruleListPillGap - x);
+            // Title over a muted summary line; a summary the title already shows is not repeated.
+            const bool twoLines = !look.summary.isEmpty() && look.summary != look.title;
+            const int lineGap = 1;
+            const int block = titleMetrics.height() + (twoLines ? lineGap + small.height() : 0);
+            const int top = content.top() + (content.height() - block) / 2;
+            const QRect titleRect(x, top, space, titleMetrics.height());
             const QString title = titleMetrics.elidedText(look.title, Qt::ElideRight, space);
             painter->setFont(titleFont);
             painter->setPen(look.mutedTitle ? tokens.muted : tokens.onSurface);
-            painter->drawText(visual(QRect(x, content.top(), space, content.height())), leftAlign, title);
+            painter->drawText(visual(titleRect), leftAlign, title);
             const int titleWidth = RouteEditor::TextWidth(titleMetrics, title);
             if (!look.titleSuffix.isEmpty() && title == look.title && titleWidth < space) {
-                const QRect suffix(x + titleWidth, content.top(), space - titleWidth, content.height());
+                const QRect suffix(x + titleWidth, titleRect.top(), space - titleWidth, titleRect.height());
                 painter->setFont(option.font);
                 painter->setPen(faint);
                 painter->drawText(visual(suffix), leftAlign, QFontMetrics(option.font).elidedText(look.titleSuffix, Qt::ElideRight, suffix.width()));
+            }
+            if (twoLines) {
+                const QRect summaryRect(x, titleRect.bottom() + 1 + lineGap, space, small.height());
+                painter->setFont(smallFont);
+                painter->setPen(tokens.muted);
+                painter->drawText(visual(summaryRect), leftAlign, small.elidedText(look.summary, Qt::ElideRight, space));
             }
             painter->restore();
         }
@@ -398,7 +408,8 @@ namespace {
         [[nodiscard]] QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex&) const override {
             const int pill = RouteEditor::PillSize(QFontMetrics(ruleListBoldSmallFont(option.font)), QString()).height();
             // No width: the list makes every row as wide as its viewport.
-            return {0, qMax(QFontMetrics(option.font).height(), pill) + 2 * ruleListVPad + 1};
+            const int lines = QFontMetrics(option.font).height() + 1 + QFontMetrics(ruleListSmallFont(option.font)).height();
+            return {0, qMax(lines, pill) + 2 * ruleListVPad + 4};
         }
 
         bool editorEvent(QEvent*, QAbstractItemModel*, const QStyleOptionViewItem&, const QModelIndex&) override {
