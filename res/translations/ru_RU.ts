@@ -391,6 +391,180 @@ Outbound: %4</translation>
     </message>
 </context>
 <context>
+    <name>DialogEditScene</name>
+    <message>
+        <source>Connection</source>
+        <translation>Подключение</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Отключиться</translation>
+    </message>
+    <message>
+        <source>Edit scene</source>
+        <translation>Изменить сцену</translation>
+    </message>
+    <message>
+        <source>For example Office or Home</source>
+        <translation>Например, Офис или Дом</translation>
+    </message>
+    <message>
+        <source>Give the scene a name.</source>
+        <translation>Дайте сцене имя.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Не менять</translation>
+    </message>
+    <message>
+        <source>Listeners</source>
+        <translation>Слушатели</translation>
+    </message>
+    <message>
+        <source>Listeners only</source>
+        <translation>Только слушатели</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <source>New scene</source>
+        <translation>Новая сцена</translation>
+    </message>
+    <message>
+        <source>No listeners yet: add them under Preferences › Listeners.</source>
+        <translation>Слушателей пока нет: добавьте их в Настройки › Слушатели.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Вкл.</translation>
+    </message>
+    <message>
+        <source>Only the listeners&apos; traffic goes through a proxy; everything else leaves directly.</source>
+        <translation>Через прокси идёт только трафик слушателей; всё остальное — напрямую.</translation>
+    </message>
+    <message>
+        <source>Pick the profile it starts.</source>
+        <translation>Выберите профиль, который она запускает.</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Профиль</translation>
+    </message>
+    <message>
+        <source>Routing profile</source>
+        <translation>Профиль маршрутизации</translation>
+    </message>
+    <message>
+        <source>Set which listeners are on</source>
+        <translation>Задать включённых слушателей</translation>
+    </message>
+    <message>
+        <source>Start a profile</source>
+        <translation>Запустить профиль</translation>
+    </message>
+    <message>
+        <source>System proxy</source>
+        <translation>Системный прокси</translation>
+    </message>
+    <message>
+        <source>Tun</source>
+        <translation>Tun</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>Введите для поиска профилей</translation>
+    </message>
+</context>
+<context>
+    <name>DialogScenes</name>
+    <message>
+        <source>%1 (applied last)</source>
+        <translation>%1 (применена последней)</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1 (копия)</translation>
+    </message>
+    <message>
+        <source>A new scene with the running profile, routing profile, Tun, system proxy and listeners as they are now.</source>
+        <translation>Новая сцена с текущими профилем, профилем маршрутизации, Tun, системным прокси и слушателями.</translation>
+    </message>
+    <message>
+        <source>A scene switches several things in one step: the profile that runs, the routing profile, Tun, the system proxy and which listeners are on. Apply one here, from the Scenes menu or the tray, or give it a hotkey.</source>
+        <translation>Сцена переключает сразу несколько вещей: запущенный профиль, профиль маршрутизации, Tun, системный прокси и включённых слушателей. Применяйте её здесь, из меню «Сцены» или трея, либо назначьте горячую клавишу.</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Применить</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Delete scene</source>
+        <translation>Удалить сцену</translation>
+    </message>
+    <message>
+        <source>Delete the scene &quot;%1&quot;?</source>
+        <translation>Удалить сцену «%1»?</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Дублировать</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Вниз</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Вверх</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <source>No scenes yet</source>
+        <translation>Сцен пока нет</translation>
+    </message>
+    <message>
+        <source>Save current setup</source>
+        <translation>Сохранить текущую настройку</translation>
+    </message>
+    <message>
+        <source>Scene not applied</source>
+        <translation>Сцена не применена</translation>
+    </message>
+    <message>
+        <source>Scenes</source>
+        <translation>Сцены</translation>
+    </message>
+    <message>
+        <source>Set things up the way you want them, for example at the office, then save that as a scene.</source>
+        <translation>Настройте всё как нужно, например в офисе, и сохраните это как сцену.</translation>
+    </message>
+    <message>
+        <source>What it does</source>
+        <translation>Что делает</translation>
+    </message>
+</context>
+<context>
     <name>DialogUpdate</name>
     <message>
         <source>Update (Pre-release)</source>
@@ -8319,6 +8493,117 @@ Close without saving?</source>
     </message>
 </context>
 <context>
+    <name>Engine::SceneService</name>
+    <message>
+        <source>&quot;Listeners only&quot; needs at least one listener on.</source>
+        <translation>Для «Только слушатели» нужен хотя бы один включённый слушатель.</translation>
+    </message>
+    <message>
+        <source>A listener it turns on no longer exists.</source>
+        <translation>Слушатель, которого она включает, больше не существует.</translation>
+    </message>
+    <message>
+        <source>Changes nothing</source>
+        <translation>Ничего не меняет</translation>
+    </message>
+    <message>
+        <source>Close Routing Settings before applying a scene that switches the routing profile.</source>
+        <translation>Закройте настройки маршрутизации, прежде чем применять сцену, меняющую профиль маршрутизации.</translation>
+    </message>
+    <message>
+        <source>Could not save the scene</source>
+        <translation>Не удалось сохранить сцену</translation>
+    </message>
+    <message>
+        <source>Disconnects</source>
+        <translation>Отключает</translation>
+    </message>
+    <message>
+        <source>Give the scene a name.</source>
+        <translation>Дайте сцене имя.</translation>
+    </message>
+    <message>
+        <source>Its routing profile no longer exists.</source>
+        <translation>Её профиль маршрутизации больше не существует.</translation>
+    </message>
+    <message>
+        <source>Listeners off</source>
+        <translation>Слушатели выкл.</translation>
+    </message>
+    <message>
+        <source>Listeners on: %1</source>
+        <translation>Включены слушатели: %1</translation>
+    </message>
+    <message>
+        <source>Listeners only</source>
+        <translation>Только слушатели</translation>
+    </message>
+    <message>
+        <source>No scene given</source>
+        <translation>Сцена не указана</translation>
+    </message>
+    <message>
+        <source>No such scene</source>
+        <translation>Такой сцены нет</translation>
+    </message>
+    <message>
+        <source>Routing: %1</source>
+        <translation>Маршрутизация: %1</translation>
+    </message>
+    <message>
+        <source>Starts %1</source>
+        <translation>Запускает %1</translation>
+    </message>
+    <message>
+        <source>System proxy off</source>
+        <translation>Системный прокси выкл.</translation>
+    </message>
+    <message>
+        <source>System proxy on</source>
+        <translation>Системный прокси вкл.</translation>
+    </message>
+    <message>
+        <source>The profile it starts no longer exists.</source>
+        <translation>Профиль, который она запускает, больше не существует.</translation>
+    </message>
+    <message>
+        <source>Throne is not ready yet</source>
+        <translation>Throne ещё не готов</translation>
+    </message>
+    <message>
+        <source>Tun off</source>
+        <translation>Tun выкл.</translation>
+    </message>
+    <message>
+        <source>Tun on</source>
+        <translation>Tun вкл.</translation>
+    </message>
+    <message>
+        <source>[Scene] Applied %1: %2</source>
+        <translation>[Сцена] Применена %1: %2</translation>
+    </message>
+    <message>
+        <source>[Scene] Listener %1 stays off: %2</source>
+        <translation>[Сцена] Слушатель %1 остаётся выключенным: %2</translation>
+    </message>
+    <message>
+        <source>[Scene] Tun could not be turned on; the rest of the scene still applies.</source>
+        <translation>[Сцена] Не удалось включить Tun; остальная часть сцены применяется.</translation>
+    </message>
+    <message>
+        <source>[Scene] Tun could not be turned off; the rest of the scene still applies.</source>
+        <translation>[Сцена] Не удалось выключить Tun; остальная часть сцены применяется.</translation>
+    </message>
+    <message>
+        <source>a missing profile</source>
+        <translation>отсутствующий профиль</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>отсутствует</translation>
+    </message>
+</context>
+<context>
     <name>GlobalHotkeys</name>
     <message>
         <source>Global hotkeys are not supported in this desktop session.</source>
@@ -10347,6 +10632,22 @@ Error: %2</source>
     <message>
         <source>Developer tools proxy</source>
         <translation>Прокси для инструментов разработчика</translation>
+    </message>
+    <message>
+        <source>Manage scenes…</source>
+        <translation>Управление сценами…</translation>
+    </message>
+    <message>
+        <source>Scene not applied</source>
+        <translation>Сцена не применена</translation>
+    </message>
+    <message>
+        <source>Scenes</source>
+        <translation>Сцены</translation>
+    </message>
+    <message>
+        <source>[Scene] Not applied: %1</source>
+        <translation>[Сцена] Не применена: %1</translation>
     </message>
 </context>
 <context>

@@ -3006,6 +3006,97 @@ Included: %2</source>
     </message>
 </context>
 <context>
+    <name>DialogEditScene</name>
+    <message>
+        <source>Connection</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>断开连接</translation>
+    </message>
+    <message>
+        <source>Edit scene</source>
+        <translation>编辑场景</translation>
+    </message>
+    <message>
+        <source>For example Office or Home</source>
+        <translation>例如 办公室 或 家</translation>
+    </message>
+    <message>
+        <source>Give the scene a name.</source>
+        <translation>请为场景命名。</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>保持不变</translation>
+    </message>
+    <message>
+        <source>Listeners</source>
+        <translation>监听器</translation>
+    </message>
+    <message>
+        <source>Listeners only</source>
+        <translation>仅监听器</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>New scene</source>
+        <translation>新建场景</translation>
+    </message>
+    <message>
+        <source>No listeners yet: add them under Preferences › Listeners.</source>
+        <translation>还没有监听器：请在 首选项 › 监听器 中添加。</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>开启</translation>
+    </message>
+    <message>
+        <source>Only the listeners&apos; traffic goes through a proxy; everything else leaves directly.</source>
+        <translation>只有监听器的流量走代理；其余流量直连。</translation>
+    </message>
+    <message>
+        <source>Pick the profile it starts.</source>
+        <translation>请选择它要启动的配置。</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>配置</translation>
+    </message>
+    <message>
+        <source>Routing profile</source>
+        <translation>路由配置</translation>
+    </message>
+    <message>
+        <source>Set which listeners are on</source>
+        <translation>设置开启哪些监听器</translation>
+    </message>
+    <message>
+        <source>Start a profile</source>
+        <translation>启动一个配置</translation>
+    </message>
+    <message>
+        <source>System proxy</source>
+        <translation>系统代理</translation>
+    </message>
+    <message>
+        <source>Tun</source>
+        <translation>Tun</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>输入以搜索配置</translation>
+    </message>
+</context>
+<context>
     <name>DialogEndpointDetails</name>
     <message>
         <source>Endpoint Details</source>
@@ -4693,6 +4784,89 @@ Close without saving?</source>
     <message>
         <source>%1 - Find resolvers</source>
         <translation>%1 - 查找解析器</translation>
+    </message>
+</context>
+<context>
+    <name>DialogScenes</name>
+    <message>
+        <source>%1 (applied last)</source>
+        <translation>%1（最近应用）</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>A new scene with the running profile, routing profile, Tun, system proxy and listeners as they are now.</source>
+        <translation>以当前运行的配置、路由配置、Tun、系统代理和监听器状态新建场景。</translation>
+    </message>
+    <message>
+        <source>A scene switches several things in one step: the profile that runs, the routing profile, Tun, the system proxy and which listeners are on. Apply one here, from the Scenes menu or the tray, or give it a hotkey.</source>
+        <translation>场景一步切换多项设置：运行的配置、路由配置、Tun、系统代理以及开启的监听器。可在此处、场景菜单或托盘中应用，也可以为其设置快捷键。</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Delete scene</source>
+        <translation>删除场景</translation>
+    </message>
+    <message>
+        <source>Delete the scene &quot;%1&quot;?</source>
+        <translation>删除场景“%1”？</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>No scenes yet</source>
+        <translation>还没有场景</translation>
+    </message>
+    <message>
+        <source>Save current setup</source>
+        <translation>保存当前设置</translation>
+    </message>
+    <message>
+        <source>Scene not applied</source>
+        <translation>场景未应用</translation>
+    </message>
+    <message>
+        <source>Scenes</source>
+        <translation>场景</translation>
+    </message>
+    <message>
+        <source>Set things up the way you want them, for example at the office, then save that as a scene.</source>
+        <translation>按需要设置好（例如在办公室时），然后保存为场景。</translation>
+    </message>
+    <message>
+        <source>What it does</source>
+        <translation>作用</translation>
     </message>
 </context>
 <context>
@@ -8239,6 +8413,117 @@ Close without saving?</source>
     </message>
 </context>
 <context>
+    <name>Engine::SceneService</name>
+    <message>
+        <source>&quot;Listeners only&quot; needs at least one listener on.</source>
+        <translation>“仅监听器”至少需要开启一个监听器。</translation>
+    </message>
+    <message>
+        <source>A listener it turns on no longer exists.</source>
+        <translation>它要开启的监听器已不存在。</translation>
+    </message>
+    <message>
+        <source>Changes nothing</source>
+        <translation>不做任何更改</translation>
+    </message>
+    <message>
+        <source>Close Routing Settings before applying a scene that switches the routing profile.</source>
+        <translation>应用切换路由配置的场景前，请先关闭路由设置。</translation>
+    </message>
+    <message>
+        <source>Could not save the scene</source>
+        <translation>无法保存场景</translation>
+    </message>
+    <message>
+        <source>Disconnects</source>
+        <translation>断开连接</translation>
+    </message>
+    <message>
+        <source>Give the scene a name.</source>
+        <translation>请为场景命名。</translation>
+    </message>
+    <message>
+        <source>Its routing profile no longer exists.</source>
+        <translation>它的路由配置已不存在。</translation>
+    </message>
+    <message>
+        <source>Listeners off</source>
+        <translation>关闭监听器</translation>
+    </message>
+    <message>
+        <source>Listeners on: %1</source>
+        <translation>开启监听器：%1</translation>
+    </message>
+    <message>
+        <source>Listeners only</source>
+        <translation>仅监听器</translation>
+    </message>
+    <message>
+        <source>No scene given</source>
+        <translation>未提供场景</translation>
+    </message>
+    <message>
+        <source>No such scene</source>
+        <translation>没有该场景</translation>
+    </message>
+    <message>
+        <source>Routing: %1</source>
+        <translation>路由：%1</translation>
+    </message>
+    <message>
+        <source>Starts %1</source>
+        <translation>启动 %1</translation>
+    </message>
+    <message>
+        <source>System proxy off</source>
+        <translation>系统代理关闭</translation>
+    </message>
+    <message>
+        <source>System proxy on</source>
+        <translation>系统代理开启</translation>
+    </message>
+    <message>
+        <source>The profile it starts no longer exists.</source>
+        <translation>它要启动的配置已不存在。</translation>
+    </message>
+    <message>
+        <source>Throne is not ready yet</source>
+        <translation>Throne 尚未就绪</translation>
+    </message>
+    <message>
+        <source>Tun off</source>
+        <translation>Tun 关闭</translation>
+    </message>
+    <message>
+        <source>Tun on</source>
+        <translation>Tun 开启</translation>
+    </message>
+    <message>
+        <source>[Scene] Applied %1: %2</source>
+        <translation>[场景] 已应用 %1：%2</translation>
+    </message>
+    <message>
+        <source>[Scene] Listener %1 stays off: %2</source>
+        <translation>[场景] 监听器 %1 保持关闭：%2</translation>
+    </message>
+    <message>
+        <source>[Scene] Tun could not be turned on; the rest of the scene still applies.</source>
+        <translation>[场景] 无法开启 Tun；场景的其余部分仍会应用。</translation>
+    </message>
+    <message>
+        <source>[Scene] Tun could not be turned off; the rest of the scene still applies.</source>
+        <translation>[场景] 无法关闭 Tun；场景的其余部分仍会应用。</translation>
+    </message>
+    <message>
+        <source>a missing profile</source>
+        <translation>缺失的配置</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>缺失</translation>
+    </message>
+</context>
+<context>
     <name>GlobalHotkeys</name>
     <message>
         <source>This key can&apos;t be used in a global hotkey.</source>
@@ -10259,6 +10544,22 @@ Error: %2</source>
     <message>
         <source>Developer tools proxy</source>
         <translation>开发工具代理</translation>
+    </message>
+    <message>
+        <source>Manage scenes…</source>
+        <translation>管理场景…</translation>
+    </message>
+    <message>
+        <source>Scene not applied</source>
+        <translation>场景未应用</translation>
+    </message>
+    <message>
+        <source>Scenes</source>
+        <translation>场景</translation>
+    </message>
+    <message>
+        <source>[Scene] Not applied: %1</source>
+        <translation>[场景] 未应用：%1</translation>
     </message>
 </context>
 <context>

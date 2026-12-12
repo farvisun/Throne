@@ -361,6 +361,97 @@
     </message>
 </context>
 <context>
+    <name>DialogEditScene</name>
+    <message>
+        <source>Connection</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>قطع اتصال</translation>
+    </message>
+    <message>
+        <source>Edit scene</source>
+        <translation>ویرایش صحنه</translation>
+    </message>
+    <message>
+        <source>For example Office or Home</source>
+        <translation>مثلاً دفتر یا خانه</translation>
+    </message>
+    <message>
+        <source>Give the scene a name.</source>
+        <translation>برای صحنه یک نام بگذارید.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>بدون تغییر</translation>
+    </message>
+    <message>
+        <source>Listeners</source>
+        <translation>شنونده‌ها</translation>
+    </message>
+    <message>
+        <source>Listeners only</source>
+        <translation>فقط شنونده‌ها</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>New scene</source>
+        <translation>صحنهٔ جدید</translation>
+    </message>
+    <message>
+        <source>No listeners yet: add them under Preferences › Listeners.</source>
+        <translation>هنوز شنونده‌ای نیست: از تنظیمات › شنونده‌ها اضافه کنید.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Only the listeners&apos; traffic goes through a proxy; everything else leaves directly.</source>
+        <translation>فقط ترافیک شنونده‌ها از پراکسی می‌گذرد؛ بقیه مستقیم می‌رود.</translation>
+    </message>
+    <message>
+        <source>Pick the profile it starts.</source>
+        <translation>نمایه‌ای را که اجرا می‌کند انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>نمایه</translation>
+    </message>
+    <message>
+        <source>Routing profile</source>
+        <translation>نمایهٔ مسیریابی</translation>
+    </message>
+    <message>
+        <source>Set which listeners are on</source>
+        <translation>تعیین شنونده‌های روشن</translation>
+    </message>
+    <message>
+        <source>Start a profile</source>
+        <translation>اجرای یک نمایه</translation>
+    </message>
+    <message>
+        <source>System proxy</source>
+        <translation>پراکسی سیستم</translation>
+    </message>
+    <message>
+        <source>Tun</source>
+        <translation>Tun</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>برای جستجوی نمایه‌ها بنویسید</translation>
+    </message>
+</context>
+<context>
     <name>DialogIpLists</name>
     <message>
         <source>IP Lists</source>
@@ -543,6 +634,89 @@
     </message>
 </context>
 <context>
+    <name>DialogScenes</name>
+    <message>
+        <source>%1 (applied last)</source>
+        <translation>%1 (آخرین اعمال‌شده)</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1 (رونوشت)</translation>
+    </message>
+    <message>
+        <source>A new scene with the running profile, routing profile, Tun, system proxy and listeners as they are now.</source>
+        <translation>صحنه‌ای جدید با نمایهٔ در حال اجرا، نمایهٔ مسیریابی، Tun، پراکسی سیستم و شنونده‌ها به همان شکل فعلی.</translation>
+    </message>
+    <message>
+        <source>A scene switches several things in one step: the profile that runs, the routing profile, Tun, the system proxy and which listeners are on. Apply one here, from the Scenes menu or the tray, or give it a hotkey.</source>
+        <translation>یک صحنه چند چیز را با یک قدم عوض می‌کند: نمایهٔ در حال اجرا، نمایهٔ مسیریابی، Tun، پراکسی سیستم و شنونده‌های روشن. آن را از همین‌جا، منوی صحنه‌ها یا سینی سیستم اعمال کنید، یا برایش کلید میانبر بگذارید.</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>اعمال</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Delete scene</source>
+        <translation>حذف صحنه</translation>
+    </message>
+    <message>
+        <source>Delete the scene &quot;%1&quot;?</source>
+        <translation>صحنهٔ «%1» حذف شود؟</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>رونوشت</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>پایین‌تر</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>بالاتر</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>No scenes yet</source>
+        <translation>هنوز صحنه‌ای نیست</translation>
+    </message>
+    <message>
+        <source>Save current setup</source>
+        <translation>ذخیرهٔ وضعیت فعلی</translation>
+    </message>
+    <message>
+        <source>Scene not applied</source>
+        <translation>صحنه اعمال نشد</translation>
+    </message>
+    <message>
+        <source>Scenes</source>
+        <translation>صحنه‌ها</translation>
+    </message>
+    <message>
+        <source>Set things up the way you want them, for example at the office, then save that as a scene.</source>
+        <translation>همه‌چیز را همان‌طور که می‌خواهید تنظیم کنید، مثلاً در دفتر، سپس آن را به‌عنوان یک صحنه ذخیره کنید.</translation>
+    </message>
+    <message>
+        <source>What it does</source>
+        <translation>چه می‌کند</translation>
+    </message>
+</context>
+<context>
     <name>DialogWarpFinder</name>
     <message>
         <source>Find WARP endpoint</source>
@@ -688,6 +862,117 @@
     <message>
         <source>Default</source>
         <translation>پیش‌فرض</translation>
+    </message>
+</context>
+<context>
+    <name>Engine::SceneService</name>
+    <message>
+        <source>&quot;Listeners only&quot; needs at least one listener on.</source>
+        <translation>«فقط شنونده‌ها» دست‌کم یک شنوندهٔ روشن لازم دارد.</translation>
+    </message>
+    <message>
+        <source>A listener it turns on no longer exists.</source>
+        <translation>شنونده‌ای که روشن می‌کند دیگر وجود ندارد.</translation>
+    </message>
+    <message>
+        <source>Changes nothing</source>
+        <translation>چیزی را تغییر نمی‌دهد</translation>
+    </message>
+    <message>
+        <source>Close Routing Settings before applying a scene that switches the routing profile.</source>
+        <translation>پیش از اعمال صحنه‌ای که نمایهٔ مسیریابی را عوض می‌کند، تنظیمات مسیریابی را ببندید.</translation>
+    </message>
+    <message>
+        <source>Could not save the scene</source>
+        <translation>ذخیرهٔ صحنه ممکن نشد</translation>
+    </message>
+    <message>
+        <source>Disconnects</source>
+        <translation>اتصال را قطع می‌کند</translation>
+    </message>
+    <message>
+        <source>Give the scene a name.</source>
+        <translation>برای صحنه یک نام بگذارید.</translation>
+    </message>
+    <message>
+        <source>Its routing profile no longer exists.</source>
+        <translation>نمایهٔ مسیریابی آن دیگر وجود ندارد.</translation>
+    </message>
+    <message>
+        <source>Listeners off</source>
+        <translation>شنونده‌ها خاموش</translation>
+    </message>
+    <message>
+        <source>Listeners on: %1</source>
+        <translation>شنونده‌های روشن: %1</translation>
+    </message>
+    <message>
+        <source>Listeners only</source>
+        <translation>فقط شنونده‌ها</translation>
+    </message>
+    <message>
+        <source>No scene given</source>
+        <translation>صحنه‌ای داده نشده</translation>
+    </message>
+    <message>
+        <source>No such scene</source>
+        <translation>چنین صحنه‌ای نیست</translation>
+    </message>
+    <message>
+        <source>Routing: %1</source>
+        <translation>مسیریابی: %1</translation>
+    </message>
+    <message>
+        <source>Starts %1</source>
+        <translation>اجرای %1</translation>
+    </message>
+    <message>
+        <source>System proxy off</source>
+        <translation>پراکسی سیستم خاموش</translation>
+    </message>
+    <message>
+        <source>System proxy on</source>
+        <translation>پراکسی سیستم روشن</translation>
+    </message>
+    <message>
+        <source>The profile it starts no longer exists.</source>
+        <translation>نمایه‌ای که اجرا می‌کند دیگر وجود ندارد.</translation>
+    </message>
+    <message>
+        <source>Throne is not ready yet</source>
+        <translation>Throne هنوز آماده نیست</translation>
+    </message>
+    <message>
+        <source>Tun off</source>
+        <translation>Tun خاموش</translation>
+    </message>
+    <message>
+        <source>Tun on</source>
+        <translation>Tun روشن</translation>
+    </message>
+    <message>
+        <source>[Scene] Applied %1: %2</source>
+        <translation>[صحنه] %1 اعمال شد: %2</translation>
+    </message>
+    <message>
+        <source>[Scene] Listener %1 stays off: %2</source>
+        <translation>[صحنه] شنوندهٔ %1 خاموش می‌ماند: %2</translation>
+    </message>
+    <message>
+        <source>[Scene] Tun could not be turned on; the rest of the scene still applies.</source>
+        <translation>[صحنه] Tun روشن نشد؛ بقیهٔ صحنه همچنان اعمال می‌شود.</translation>
+    </message>
+    <message>
+        <source>[Scene] Tun could not be turned off; the rest of the scene still applies.</source>
+        <translation>[صحنه] Tun خاموش نشد؛ بقیهٔ صحنه همچنان اعمال می‌شود.</translation>
+    </message>
+    <message>
+        <source>a missing profile</source>
+        <translation>نمایه‌ای ناموجود</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ناموجود</translation>
     </message>
 </context>
 <context>
@@ -5242,6 +5527,22 @@ Error: %2</source>
     <message>
         <source>Developer tools proxy</source>
         <translation>پراکسی ابزارهای توسعه</translation>
+    </message>
+    <message>
+        <source>Manage scenes…</source>
+        <translation>مدیریت صحنه‌ها…</translation>
+    </message>
+    <message>
+        <source>Scene not applied</source>
+        <translation>صحنه اعمال نشد</translation>
+    </message>
+    <message>
+        <source>Scenes</source>
+        <translation>صحنه‌ها</translation>
+    </message>
+    <message>
+        <source>[Scene] Not applied: %1</source>
+        <translation>[صحنه] اعمال نشد: %1</translation>
     </message>
 </context>
 <context>
