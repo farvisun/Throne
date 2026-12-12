@@ -347,6 +347,8 @@ jobs:
         if: contains( matrix.platform, 'macos' )
         with:
           version: ${{ matrix.qt_version }}
+          # Optional for the build: the traffic dashboard draws its charts with it when present.
+          modules: qtcharts
           setup-python: true
           cache: true
           cache-key-prefix: QtCache-${{ matrix.dest_suffix }}

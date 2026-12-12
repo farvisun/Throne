@@ -506,6 +506,8 @@ set(PROJECT_SOURCES
         include/ui/stats/dialog_traffic_stats.h
         include/ui/stats/dialog_traffic_stats.ui
         src/ui/stats/TrafficChartWidget.cpp
+        include/ui/stats/TrafficDashboard.h
+        src/ui/stats/TrafficDashboard.cpp
         include/ui/stats/TrafficChartWidget.h
 
         src/ui/stats/RuntimeStatsWidget.cpp
@@ -986,5 +988,14 @@ target_link_libraries(Throne PRIVATE
         ${NKR_EXTERNAL_TARGETS}
         ${PLATFORM_LIBRARIES}
 )
+
+# Optional: the traffic history dashboard draws its charts with Qt Charts when the Qt build ships it, and falls back to
+# the built-in bar chart otherwise.
+find_package(Qt6 QUIET COMPONENTS Charts)
+if (Qt6Charts_FOUND)
+    target_link_libraries(Throne PRIVATE Qt6::Charts)
+    target_compile_definitions(Throne PRIVATE THRONE_HAS_QTCHARTS=1)
+    message(STATUS "Qt Charts found: traffic dashboard charts enabled")
+endif ()
 
 qt_finalize_executable(Throne)
