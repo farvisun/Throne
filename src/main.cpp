@@ -31,6 +31,7 @@
 #include "include/sys/Process.hpp"
 #include "include/sys/ServiceManager.hpp"
 #include "include/ui/app/GuiStartup.h"
+#include "include/ui/app/UiSnapshot.h"
 #include "include/ui/mainwindow.h"
 #include "include/stats/traffic/TrafficStatsManager.hpp"
 #include "include/api/RPC.h"
@@ -199,8 +200,10 @@ int main(int argc, char* argv[]) {
 
     Configs_sys::SetIsolatedChildren(true);
     Engine::EngineHost::create();
+    UiSnapshot::Prepare();
     auto *window = UI_InitMainWindow();
     Engine::host()->init(window, window);
+    UiSnapshot::Schedule(window);
     GuiStartup::WarnAboutHeadless();
 
     Configs::dataManager->RunDeferredMaintenance();
