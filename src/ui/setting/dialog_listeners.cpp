@@ -28,6 +28,7 @@
 #include "include/engine/EngineEvents.h"
 #include "include/engine/EngineHost.h"
 #include "include/engine/services/ListenerService.h"
+#include "include/ui/setting/ThemeManager.hpp"
 
 namespace {
     enum Column { ColEnabled, ColName, ColAddress, ColTarget, ColAuth, ColCount };
@@ -55,7 +56,7 @@ namespace {
 DialogListeners::DialogListeners(QWidget *parent) : QDialog(parent) {
     setWindowTitle(tr("Listeners"));
     setAttribute(Qt::WA_DeleteOnClose, false);
-    resize(760, 420);
+    resize(820, 460);
 
     auto *layout = new QVBoxLayout(this);
 
@@ -64,7 +65,12 @@ DialogListeners::DialogListeners(QWidget *parent) : QDialog(parent) {
                                 "through the listener's profile instead of the started one. Listeners run while Throne is connected."),
                              this);
     intro->setWordWrap(true);
+    // Secondary text: the table below is what the dialog is about.
+    auto introPalette = intro->palette();
+    introPalette.setColor(QPalette::WindowText, themeManager()->tokens.muted);
+    intro->setPalette(introPalette);
     layout->addWidget(intro);
+    layout->addSpacing(4);
 
     stack = new QStackedWidget(this);
 
@@ -94,13 +100,20 @@ DialogListeners::DialogListeners(QWidget *parent) : QDialog(parent) {
     table->setSelectionMode(QAbstractItemView::SingleSelection);
     table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table->verticalHeader()->setVisible(false);
+    table->verticalHeader()->setDefaultSectionSize(table->fontMetrics().height() + 12);
+    table->horizontalHeader()->setDefaultAlignment(Qt::AlignLeading | Qt::AlignVCenter);
+    table->setShowGrid(false);
+    table->setAlternatingRowColors(true);
     table->horizontalHeader()->setSectionResizeMode(ColEnabled, QHeaderView::ResizeToContents);
     table->horizontalHeader()->setSectionResizeMode(ColName, QHeaderView::Stretch);
     table->horizontalHeader()->setSectionResizeMode(ColAddress, QHeaderView::ResizeToContents);
     table->horizontalHeader()->setSectionResizeMode(ColTarget, QHeaderView::Stretch);
     table->horizontalHeader()->setSectionResizeMode(ColAuth, QHeaderView::ResizeToContents);
     stack->addWidget(table);
-    layout->addWidget(stack, 1);
+    // The list with its actions in a column beside it, as in the system's own list editors.
+    auto *content = new QHBoxLayout();
+    content->addWidget(stack, 1);
+    layout->addLayout(content, 1);
 
     connect(table, &QTableWidget::itemSelectionChanged, this, &DialogListeners::updateButtons);
     connect(table, &QTableWidget::cellDoubleClicked, this, [this](int, int column) {
@@ -113,7 +126,7 @@ DialogListeners::DialogListeners(QWidget *parent) : QDialog(parent) {
         setEnabled(listeners[row], item->checkState() == Qt::Checked);
     });
 
-    auto *buttons = new QHBoxLayout();
+    auto *buttons = new QVBoxLayout();
     auto *addButton = new QPushButton(tr("Add"), this);
     editButton = new QPushButton(tr("Edit"), this);
     duplicateButton = new QPushButton(tr("Duplicate"), this);
@@ -121,9 +134,13 @@ DialogListeners::DialogListeners(QWidget *parent) : QDialog(parent) {
     copyButton = new QPushButton(tr("Copy proxy URL"), this);
     upButton = new QPushButton(tr("Move up"), this);
     downButton = new QPushButton(tr("Move down"), this);
-    for (auto *button : {addButton, editButton, duplicateButton, deleteButton, copyButton, upButton, downButton}) buttons->addWidget(button);
+    for (auto *button : {addButton, editButton, duplicateButton, deleteButton}) buttons->addWidget(button);
+    buttons->addSpacing(12);
+    buttons->addWidget(copyButton);
     buttons->addStretch();
-    layout->addLayout(buttons);
+    buttons->addWidget(upButton);
+    buttons->addWidget(downButton);
+    content->addLayout(buttons);
 
     auto *copyMenu = new QMenu(copyButton);
     copyMenu->addAction(tr("SOCKS5 URL"), this, [this] {
@@ -174,7 +191,12 @@ void DialogListeners::reload() {
         auto *targetItem = new QTableWidgetItem(target.isEmpty() ? tr("Missing profile, pick another") : target);
         if (target.isEmpty()) targetItem->setForeground(palette().color(QPalette::PlaceholderText));
         table->setItem(row, ColTarget, targetItem);
-        table->setItem(row, ColAuth, new QTableWidgetItem(listener->HasAuth() ? listener->username : tr("None")));
+        auto *auth = new QTableWidgetItem(listener->HasAuth() ? listener->username : QStringLiteral("\u2014"));
+        if (!listener->HasAuth()) {
+            auth->setForeground(themeManager()->tokens.muted);
+            auth->setToolTip(tr("No login: anyone who can reach the port can use it."));
+        }
+        table->setItem(row, ColAuth, auth);
         if (keep != nullptr && keep->id == listener->id) selectRow = row;
     }
     filling = false;
