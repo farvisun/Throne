@@ -4,10 +4,15 @@
 #include <QHash>
 #include <QInputDialog>
 #include <QJsonArray>
+#include <QComboBox>
+#include <QLabel>
+#include <QTimer>
 
 #include "include/database/DatabaseManager.h"
 #include "include/database/OtpProfilesRepo.h"
+#include "include/database/entities/OtpProfile.h"
 #include "include/global/OtpPlaceholder.hpp"
+#include "include/ui/setting/ThemeManager.hpp"
 #include "include/global/Utils.hpp"
 #include "include/ui/utils/ValidationForm.h"
 #include "include/ui/widget/json/JsonEditorDialog.h"
@@ -327,6 +332,136 @@ EditOpenVPN::EditOpenVPN(QWidget *parent) : QWidget(parent), ui(new Ui::EditOpen
     connect(ui->control_wrap_key, &QPushButton::clicked, this,
             [=, this] { editPem(ui->control_wrap_key, tr("Control Channel Wrap Key"), CACHE.controlWrapKey); });
     connect(ui->advanced_button, &QPushButton::clicked, this, &EditOpenVPN::editAdvanced);
+    setupOtpMode();
+}
+
+void EditOpenVPN::setupOtpMode() {
+    using Configs::OtpPasswordMode;
+    otpMode = new QComboBox(this);
+    const auto add = [this](const QString &text, OtpPasswordMode mode, const QString &tip) {
+        otpMode->addItem(text, static_cast<int>(mode));
+        otpMode->setItemData(otpMode->count() - 1, tip, Qt::ToolTipRole);
+    };
+    add(tr("Password, then code"), OtpPasswordMode::PasswordThenCode,
+        tr("The code is typed right after the password, as one password: secret123456."));
+    add(tr("Code, then password"), OtpPasswordMode::CodeThenPassword,
+        tr("The code comes first, then the password: 123456secret."));
+    add(tr("Code only"), OtpPasswordMode::CodeOnly, tr("The password is just the current code."));
+    add(tr("Separate prompt"), OtpPasswordMode::Prompt,
+        tr("The password is sent alone and the server asks for the code next (static or dynamic challenge)."));
+    add(tr("Custom"), OtpPasswordMode::Custom, tr("Edit the password with %1 where the code goes.").arg(Configs::kOtpPlaceholder));
+    otpMode->setToolTip(tr("How your server expects the one-time code. Not sure? Most servers take it after the password; "
+                           "a .ovpn with static-challenge wants the separate prompt."));
+
+    otpPreview = new QLabel(this);
+    otpPreview->setTextFormat(Qt::PlainText);
+    otpPreview->setWordWrap(true);
+
+    int row = -1;
+    QFormLayout::ItemRole role;
+    ui->basic_layout->getWidgetPosition(ui->otp_profile, &row, &role);
+    auto *modeLabel = new QLabel(tr("Code sent"), this);
+    modeLabel->setBuddy(otpMode);
+    ui->basic_layout->insertRow(row + 1, modeLabel, otpMode);
+    ui->basic_layout->insertRow(row + 2, QString(), otpPreview);
+
+    otpPreviewTimer = new QTimer(this);
+    otpPreviewTimer->setInterval(1000);
+    connect(otpPreviewTimer, &QTimer::timeout, this, &EditOpenVPN::refreshOtpPreview);
+    connect(otpMode, &QComboBox::currentIndexChanged, this, &EditOpenVPN::onOtpModeChanged);
+    connect(ui->password, &QLineEdit::textChanged, this, &EditOpenVPN::refreshOtpPreview);
+    connect(ui->static_challenge, &QLineEdit::textChanged, this, &EditOpenVPN::refreshOtpPreview);
+}
+
+bool EditOpenVPN::otpBound() const {
+    return ui->otp_profile->currentData().toInt() >= 0;
+}
+
+Configs::OtpPasswordMode EditOpenVPN::selectedOtpMode() const {
+    return static_cast<Configs::OtpPasswordMode>(otpMode->currentData().toInt());
+}
+
+void EditOpenVPN::onOtpBindingChanged() {
+    const bool bound = otpBound();
+    if (bound && !shownOtpBound) {
+        // The box held the raw password; read it the way it would be stored.
+        const auto split = Configs::SplitOtpPassword(ui->password->text(), ui->username->text());
+        const auto mode = split.mode == Configs::OtpPasswordMode::Prompt ? Configs::DefaultOtpPasswordMode(ui->static_challenge->text())
+                                                                         : split.mode;
+        shownOtpMode = mode;
+        const QSignalBlocker blocker(otpMode);
+        otpMode->setCurrentIndex(otpMode->findData(static_cast<int>(mode)));
+        ui->password->setText(split.password);
+    } else if (!bound && shownOtpBound) {
+        // Unbound, the box is the stored password again.
+        ui->password->setText(Configs::ComposeOtpPassword(shownOtpMode == Configs::OtpPasswordMode::Custom
+                                                              ? Configs::OtpPasswordMode::Custom
+                                                              : Configs::OtpPasswordMode::Prompt,
+                                                          ui->password->text()));
+    }
+    shownOtpBound = bound;
+    ui->basic_layout->setRowVisible(otpMode, bound);
+    ui->basic_layout->setRowVisible(otpPreview, bound);
+    onOtpModeChanged();
+}
+
+void EditOpenVPN::onOtpModeChanged() {
+    using Configs::OtpPasswordMode;
+    const bool bound = otpBound();
+    const auto mode = bound ? selectedOtpMode() : OtpPasswordMode::Custom;
+    if (bound && mode != shownOtpMode) {
+        // Carry the password over: what was stored for the old mode, without the placeholder unless the new one is raw.
+        // Code only keeps the typed password aside (unsent), so switching back does not lose it.
+        QString text = shownOtpMode == OtpPasswordMode::CodeOnly ? ui->password->text()
+                                                                 : Configs::ComposeOtpPassword(shownOtpMode, ui->password->text());
+        if (shownOtpMode == OtpPasswordMode::CodeOnly && mode == OtpPasswordMode::Custom) text = Configs::ComposeOtpPassword(OtpPasswordMode::CodeOnly, text);
+        if (mode != OtpPasswordMode::Custom) text.remove(QString::fromLatin1(Configs::kOtpPlaceholder));
+        ui->password->setText(text);
+        shownOtpMode = mode;
+    }
+    ui->password->setEnabled(!bound || mode != OtpPasswordMode::CodeOnly);
+    if (!bound || mode == OtpPasswordMode::Custom) {
+        ui->password->setPlaceholderText(tr("%1 is replaced at connect time").arg(Configs::kOtpPlaceholder));
+    } else if (mode == OtpPasswordMode::CodeOnly) {
+        ui->password->setPlaceholderText(tr("Only the code is sent"));
+    } else {
+        ui->password->setPlaceholderText(tr("Your password, without the code"));
+    }
+    if (bound) otpPreviewTimer->start();
+    else otpPreviewTimer->stop();
+    refreshOtpPreview();
+    revalidateInput();
+}
+
+void EditOpenVPN::refreshOtpPreview() {
+    using Configs::OtpPasswordMode;
+    if (otpPreview == nullptr || !otpBound()) return;
+    const auto otp = Configs::dataManager->otpProfilesRepo->GetOtpProfile(ui->otp_profile->currentData().toInt());
+    const QString code = otp != nullptr && otp->Validate().isEmpty() ? otp->CurrentCode() : QStringLiteral("------");
+    const QString typed = ui->password->text();
+    const QString masked = typed.isEmpty() ? tr("(no password)") : QString(qMin<qsizetype>(typed.size(), 8), QChar(0x2022));
+    QString text;
+    switch (selectedOtpMode()) {
+        // Isolated left to right: the sample shows the order the characters are sent in, in an RTL UI too.
+        case OtpPasswordMode::PasswordThenCode:
+            text = tr("Sent as: %1").arg(QChar(0x2066) + masked + QStringLiteral(" + ") + code + QChar(0x2069));
+            break;
+        case OtpPasswordMode::CodeThenPassword:
+            text = tr("Sent as: %1").arg(QChar(0x2066) + code + QStringLiteral(" + ") + masked + QChar(0x2069));
+            break;
+        case OtpPasswordMode::CodeOnly: text = tr("Sent as: %1").arg(code); break;
+        case OtpPasswordMode::Prompt: text = tr("The password goes alone; %1 answers the server's code prompt.").arg(code); break;
+        case OtpPasswordMode::Custom: text = tr("Sent as typed, %1 becoming %2.").arg(Configs::kOtpPlaceholder, code); break;
+    }
+    const auto mode = selectedOtpMode();
+    const bool challengeMismatch = !ui->static_challenge->text().trimmed().isEmpty() && mode != OtpPasswordMode::Prompt &&
+                                   mode != OtpPasswordMode::Custom;
+    if (challengeMismatch) text += QStringLiteral("\n") + tr("This server asks for the code separately (Static Challenge is set): choose \"Separate prompt\".");
+    const auto &tokens = themeManager()->tokens;
+    auto palette = otpPreview->palette();
+    palette.setColor(QPalette::WindowText, challengeMismatch ? tokens.warning : tokens.muted);
+    otpPreview->setPalette(palette);
+    otpPreview->setText(text);
 }
 
 EditOpenVPN::~EditOpenVPN() {
@@ -395,7 +530,13 @@ void EditOpenVPN::onStart(std::shared_ptr<Configs::Profile> _ent) {
         ui->otp_profile->addItem(otp->DisplayName(), otp->id);
     }
     auto otpIndex = ui->otp_profile->findData(outbound->otp_profile_id);
-    ui->otp_profile->setCurrentIndex(otpIndex < 0 ? 0 : otpIndex);
+    {
+        const QSignalBlocker blocker(ui->otp_profile);
+        ui->otp_profile->setCurrentIndex(otpIndex < 0 ? 0 : otpIndex);
+    }
+    shownOtpBound = false;
+    onOtpBindingChanged();
+    connect(ui->otp_profile, &QComboBox::currentIndexChanged, this, &EditOpenVPN::onOtpBindingChanged, Qt::UniqueConnection);
 
     ui->control_wrap_type->setCurrentText(outbound->tls->control_wrap->type);
     ui->control_wrap_direction->setCurrentText(outbound->tls->control_wrap->direction);
@@ -414,7 +555,7 @@ bool EditOpenVPN::onEnd() {
 void EditOpenVPN::saveInto(Configs::openvpn &outbound) const {
     outbound.network = ui->network->currentText().trimmed();
     outbound.username = ui->username->text().trimmed();
-    outbound.password = ui->password->text();
+    outbound.password = otpBound() ? Configs::ComposeOtpPassword(selectedOtpMode(), ui->password->text()) : ui->password->text();
     outbound.static_challenge = ui->static_challenge->text();
     outbound.static_challenge_echo = ui->static_challenge_echo->isChecked();
     outbound.mtu = ui->mtu->text().trimmed().toInt();

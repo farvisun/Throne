@@ -114,6 +114,8 @@ set(PROJECT_SOURCES
         src/global/OTP.cpp
         include/global/OtpPlaceholder.hpp
         src/global/OtpPlaceholder.cpp
+        include/global/OtpPasswordMode.hpp
+        src/global/OtpPasswordMode.cpp
         include/global/VpnCredentialOverride.hpp
         src/global/VpnCredentialOverride.cpp
         include/global/RunningProfiles.hpp

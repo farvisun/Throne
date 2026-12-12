@@ -2,8 +2,13 @@
 
 #include <QPointer>
 #include <QWidget>
+#include "include/global/OtpPasswordMode.hpp"
 #include "profile_editor.h"
 #include "ui_edit_openvpn.h"
+
+class QComboBox;
+class QLabel;
+class QTimer;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -42,6 +47,14 @@ private:
 
     std::shared_ptr<Configs::openvpn> withInput() const;
 
+    // The OTP code's place in the login: shown while an OTP entry is bound, the password box then holds the password alone.
+    void setupOtpMode();
+    void onOtpBindingChanged();
+    void onOtpModeChanged();
+    void refreshOtpPreview();
+    [[nodiscard]] bool otpBound() const;
+    [[nodiscard]] Configs::OtpPasswordMode selectedOtpMode() const;
+
     // The Advanced editor and the PEM boxes change what the rules see without a focus-out.
     void revalidateInput();
 
@@ -49,6 +62,13 @@ private:
     std::shared_ptr<Configs::Profile> ent;
     QPointer<Validation::Form> form;
     QList<QWidget *> checkedWidgets;
+
+    QComboBox *otpMode = nullptr;
+    QLabel *otpPreview = nullptr;
+    QTimer *otpPreviewTimer = nullptr;
+    // The mode the password box was last written for, so a mode switch can carry the text over.
+    Configs::OtpPasswordMode shownOtpMode = Configs::OtpPasswordMode::Custom;
+    bool shownOtpBound = false;
 
     struct {
         QStringList certificate;
