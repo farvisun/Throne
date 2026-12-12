@@ -207,12 +207,28 @@ namespace Configs {
 
         QList<int> unwrapChain(int entID);
 
+        bool addAuxOutboundAs(BuildContext &ctx, int item, int built, int &suffix);
+
         // Builds profile `item` into the config as its own tagged outbound chain, as a route rule naming it needs; the tag
         // goes into outboundMap. Shared by route rule targets and listener targets; false with ctx.error set when it cannot be.
         bool addAuxOutbound(BuildContext &ctx, int item, int &suffix) {
             auto &preReqs = ctx.prerequisites;
             if (item < 0 || preReqs.routing.outboundMap.contains(item)) return true;
-            auto neededEnt = getProfile(item);
+            // The failover watchdog may have put a backup in place of a target that is down: built from it, still keyed by item.
+            const int built = FailoverSubstitute(item);
+            if (built != item) {
+                if (getProfile(built) == nullptr) return addAuxOutboundAs(ctx, item, item, suffix);
+                const auto original = getProfile(item);
+                ctx.result->liveProfiles[built] << QObject::tr("backup for %1")
+                                                       .arg(original != nullptr && original->outbound != nullptr ? original->outbound->DisplayTypeAndName()
+                                                                                                                 : QString::number(item));
+            }
+            return addAuxOutboundAs(ctx, item, built, suffix);
+        }
+
+        bool addAuxOutboundAs(BuildContext &ctx, int item, int built, int &suffix) {
+            auto &preReqs = ctx.prerequisites;
+            auto neededEnt = getProfile(built);
             if (neededEnt == nullptr) {
                 ctx.error = "The routing profile is referencing outbounds that no longer exist, consider revising your settings";
                 return false;
@@ -254,7 +270,7 @@ namespace Configs {
                 hopIDs = {chain->list.rbegin(), chain->list.rend()};
             } else {
                 if (usesXrayCore(neededEnt)) ctx.proxyUsesXray = true;
-                hopIDs = {item};
+                hopIDs = {built};
             }
             // Wrapped in its own group's landing/front, as when the profile is started on its own.
             if (const auto group = dataManager->groupsRepo->GetGroup(neededEnt->gid); group != nullptr) {
@@ -342,7 +358,9 @@ namespace Configs {
                         continue;
                     }
                     outboundTag = ctx.prerequisites.routing.outboundMap.at(target->id);
-                    ctx.result->liveProfiles[target->id] << QObject::tr("listener \"%1\"").arg(name);
+                    // A failed-over target's traffic goes through its backup, so the backup is what is live.
+                    ctx.result->liveProfiles[FailoverSubstitute(target->id)] << QObject::tr("listener \"%1\"").arg(name);
+                    ctx.result->liveTags[target->id] = outboundTag;
                 }
                 ctx.prerequisites.routing.listeners << RoutingDeps::ListenerRoute{listener->Tag(), outboundTag, listener->id};
             }
@@ -381,7 +399,10 @@ namespace Configs {
             if (proxyPathUsesXray(ctx, ctx.ent)) ctx.proxyUsesXray = true;
             for (const auto &item: *neededOutbounds) {
                 if (!addAuxOutbound(ctx, item, suffix)) return;
-                if (item >= 0) ctx.result->liveProfiles[item] << QObject::tr("routing rules");
+                if (item >= 0) {
+                    ctx.result->liveProfiles[FailoverSubstitute(item)] << QObject::tr("routing rules");
+                    ctx.result->liveTags[item] = preReqs.routing.outboundMap.at(item);
+                }
             }
 
             if (ctx.policy.listeners && !resolveListeners(ctx, suffix)) return;

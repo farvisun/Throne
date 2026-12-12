@@ -43,6 +43,7 @@
 #include "include/ui/group/dialog_manage_groups.h"
 #include "include/ui/setting/dialog_dev_proxy.h"
 #include "include/ui/setting/dialog_scenes.h"
+#include "include/ui/setting/dialog_failover.h"
 #include "include/database/ScenesRepo.h"
 #include "include/engine/services/SceneService.h"
 #include "include/ui/setting/dialog_basic_settings.h"
@@ -170,6 +171,10 @@ void MainWindow::refreshSceneActions(bool initial) {
     if (!ui->menu_scenes->actions().isEmpty()) ui->menu_scenes->addSeparator();
     ui->menu_scenes->addAction(ui->menu_manage_scenes);
     if (!initial) loadShortcuts();
+}
+
+void MainWindow::on_menu_failover_triggered() {
+    USE_DIALOG(DialogFailover)
 }
 
 void MainWindow::on_menu_listeners_triggered() {

@@ -645,6 +645,7 @@
     <addaction name="menu_basic_settings"/>
     <addaction name="menu_routing_settings"/>
     <addaction name="menu_listeners"/>
+    <addaction name="menu_failover"/>
     <addaction name="menu_vpn_settings"/>
     <addaction name="menu_preset_settings"/>
     <addaction name="menu_integration_settings"/>
@@ -1049,6 +1050,11 @@
   <action name="menu_otp_manager">
    <property name="text">
     <string>OTP Manager</string>
+   </property>
+  </action>
+  <action name="menu_failover">
+   <property name="text">
+    <string>Failover</string>
    </property>
   </action>
   <action name="menu_manage_scenes">

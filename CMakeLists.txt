@@ -449,6 +449,8 @@ set(PROJECT_SOURCES
         src/ui/setting/dialog_dev_proxy.cpp
         include/ui/setting/dialog_scenes.h
         src/ui/setting/dialog_scenes.cpp
+        include/ui/setting/dialog_failover.h
+        src/ui/setting/dialog_failover.cpp
         include/ui/setting/dialog_listeners.h
         include/ui/setting/dialog_manage_routes.h
         include/ui/setting/dialog_manage_routes.ui
@@ -743,6 +745,8 @@ set(PROJECT_SOURCES
         src/database/ListenersRepo.cpp
         include/database/ScenesRepo.h
         src/database/ScenesRepo.cpp
+        include/database/FailoverRepo.h
+        src/database/FailoverRepo.cpp
         include/database/entities/Scene.h
 
         include/database/DatabaseManager.h
@@ -865,6 +869,8 @@ set(ENGINE_SOURCES
         include/engine/tests/ServiceChecks.h
         src/engine/tests/ServiceChecks.cpp
         include/engine/autoselector/AutoSelectorController.h
+        include/engine/failover/FailoverController.h
+        src/engine/failover/FailoverController.cpp
         src/engine/autoselector/AutoSelectorController.cpp
         include/engine/connection/ConnectionManager.h
         src/engine/connection/ConnectionManager.cpp

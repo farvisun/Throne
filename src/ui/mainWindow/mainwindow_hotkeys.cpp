@@ -187,6 +187,7 @@ void MainWindow::setActionsData()
     ui->menu_listeners->setData(QString("m67"));
     ui->menu_dev_proxy->setData(QString("m68"));
     ui->menu_manage_scenes->setData(QString("m69"));
+    ui->menu_failover->setData(QString("m70"));
 }
 
 QList<QAction*> MainWindow::getActionsForShortcut()

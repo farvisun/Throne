@@ -3,6 +3,7 @@
 #include "include/database/IpScansRepo.h"
 #include "include/database/ListenersRepo.h"
 #include "include/database/ScenesRepo.h"
+#include "include/database/FailoverRepo.h"
 #include "include/database/MarkersRepo.h"
 #include "include/database/OtpProfilesRepo.h"
 #include "include/database/ProfilesRepo.h"
@@ -147,6 +148,7 @@ namespace Configs {
         markersRepo = std::make_unique<MarkersRepo>(db);
         listenersRepo = std::make_unique<ListenersRepo>(db);
         scenesRepo = std::make_unique<ScenesRepo>(db);
+        failoverRepo = std::make_unique<FailoverRepo>(db);
         ipListsRepo = std::make_unique<IpListsRepo>(scanDb);
         ipScansRepo = std::make_unique<IpScansRepo>(scanDb);
         ipScansRepo->NormalizeInterrupted();

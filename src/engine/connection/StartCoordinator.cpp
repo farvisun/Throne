@@ -330,6 +330,7 @@ namespace Engine {
             }
             // Before beginRun: the traffic graph names a live outbound's line after what uses it.
             Configs::SetRunningLiveProfiles(result->liveProfiles);
+            Configs::SetRunningLiveTags(result->liveTags);
             m_stats->beginRun(result->chainGroups);
             m_autoSelector->noteBuilt(ent, result->autoSelectors);
 

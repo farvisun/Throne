@@ -27,6 +27,19 @@ namespace Configs
     // Empty when profileID is not live, or is only the started profile.
     QStringList RunningLiveUsers(int profileID);
 
+    // The outbound tag each of those live profiles got in the running config (a listener's or a routing rule's target).
+    void SetRunningLiveTags(const QMap<int, QString> &tags);
+
+    QMap<int, QString> RunningLiveTags();
+
+    // Failover: a listener or rule target that is down is built from its backup instead. Any thread.
+    void SetFailoverSubstitutes(const QHash<int, int> &originalToBackup);
+
+    QHash<int, int> FailoverSubstitutes();
+
+    // The backup built in profileID's place, or profileID itself.
+    int FailoverSubstitute(int profileID);
+
     // The routing profile the running config was built with; -1 when none (stopped, or a custom full config).
     void SetRunningRoute(int routeId);
 

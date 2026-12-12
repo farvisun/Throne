@@ -16,6 +16,7 @@ namespace RemoteApi {
 
 namespace Engine {
     class AutoSelectorController;
+    class FailoverController;
     class ConnectionManager;
     class CoreSupervisor;
     class EnginePolicy;
@@ -77,6 +78,8 @@ namespace Engine {
         TestRunner *tests() const { return m_tests.get(); }
 
         AutoSelectorController *autoSelector() const { return m_autoSelector.get(); }
+
+        FailoverController *failover() const { return m_failover.get(); }
 
         VpnAuthController *vpnAuth() const { return m_vpnAuth; }
 
@@ -169,6 +172,7 @@ namespace Engine {
         std::unique_ptr<TestRunner> m_tests;
         // After m_tests, so it is destroyed first.
         std::unique_ptr<AutoSelectorController> m_autoSelector;
+        std::unique_ptr<FailoverController> m_failover;
         ExitController *m_exit = nullptr;
         RemoteApi::Router *m_router = nullptr;
         bool m_initialized = false;

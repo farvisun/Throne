@@ -15,6 +15,8 @@ namespace Configs {
         QSet<int> runningProfiles;
         RunningRouteRules runningRouteRules;
         QMap<int, QStringList> runningLiveProfiles;
+        QMap<int, QString> runningLiveTags;
+        QHash<int, int> failoverSubstitutes;
         std::atomic<int> runningRoute{-1};
         thread_local int buildRoute = -1;
     }
@@ -35,6 +37,7 @@ namespace Configs {
         runningProfiles.clear();
         runningRouteRules = {};
         runningLiveProfiles.clear();
+        runningLiveTags.clear();
         runningRoute = -1;
     }
 
@@ -54,6 +57,36 @@ namespace Configs {
     {
         QMutexLocker lk(&runningProfilesMu);
         return runningLiveProfiles.value(profileID);
+    }
+
+    void SetRunningLiveTags(const QMap<int, QString> &tags)
+    {
+        QMutexLocker lk(&runningProfilesMu);
+        runningLiveTags = tags;
+    }
+
+    QMap<int, QString> RunningLiveTags()
+    {
+        QMutexLocker lk(&runningProfilesMu);
+        return runningLiveTags;
+    }
+
+    void SetFailoverSubstitutes(const QHash<int, int> &originalToBackup)
+    {
+        QMutexLocker lk(&runningProfilesMu);
+        failoverSubstitutes = originalToBackup;
+    }
+
+    QHash<int, int> FailoverSubstitutes()
+    {
+        QMutexLocker lk(&runningProfilesMu);
+        return failoverSubstitutes;
+    }
+
+    int FailoverSubstitute(int profileID)
+    {
+        QMutexLocker lk(&runningProfilesMu);
+        return failoverSubstitutes.value(profileID, profileID);
     }
 
     bool RunningUsesProfile(int profileID)

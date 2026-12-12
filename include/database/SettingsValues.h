@@ -36,6 +36,12 @@ namespace Configs {
         bool disable_tray = false;
         int test_concurrent = 10;
         int current_group = 0;
+        // Failover watchdog: every interval the live outbounds of profiles with backups are tested; after fail_count failures
+        // in a row the first working backup takes over, and the profile is put back once it stayed healthy for recover_s.
+        bool failover_enabled = false;
+        int failover_interval_s = 30;
+        int failover_fail_count = 3;
+        int failover_recover_s = 300;
         // The scene applied last, shown checked in the Scenes menus; -1 for none.
         int active_scene_id = -1;
         QString mux_protocol = "smux";

@@ -191,6 +191,8 @@ private slots:
 
     void on_menu_manage_scenes_triggered();
 
+    void on_menu_failover_triggered();
+
     void on_menu_listeners_triggered();
 
     void on_menu_integration_settings_triggered();

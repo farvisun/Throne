@@ -19,6 +19,7 @@
 #include "include/engine/ThreadCheck.h"
 #include "include/engine/app/ExitController.h"
 #include "include/engine/autoselector/AutoSelectorController.h"
+#include "include/engine/failover/FailoverController.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/connection/EngineState.h"
 #include "include/engine/headless/HeadlessPolicy.h"
@@ -197,6 +198,7 @@ namespace Engine {
         Lifecycle::SetStopHandler({});
         Lifecycle::SetStateHooks({});
         delete m_router;
+        m_failover.reset();
         m_autoSelector.reset();
         m_tests.reset();
         delete m_exit;
@@ -247,6 +249,7 @@ namespace Engine {
         m_tests = std::make_unique<TestRunner>(policy(), m_observer.get(), [c = m_connection] { return c->runningSnapshot(); });
         m_autoSelector = std::make_unique<AutoSelectorController>(this, m_tests.get());
         m_connection->attach(m_tests.get(), m_autoSelector.get(), m_vpnAuth);
+        m_failover = std::make_unique<FailoverController>(this, m_tests.get());
         // In this order: the traffic and connection loops spawn before the selector monitor, as before.
         connect(m_coreSupervisor, &CoreSupervisor::rpcConnected, m_stats, &StatsService::startLoops);
         connect(m_coreSupervisor, &CoreSupervisor::rpcConnected, m_autoSelector.get(), &AutoSelectorController::startMonitorLoop);
