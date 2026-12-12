@@ -13,6 +13,7 @@
 #include "include/ui/utils/ItemViewFit.h"
 
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QFrame>
 #include <QHBoxLayout>
@@ -40,11 +41,11 @@ namespace {
 
     QString profileDisplayName(int profileId, const QHash<int, Configs::ConfigMetaRow>& meta) {
         if (const auto it = meta.constFind(profileId); it != meta.constEnd() && !it->name.isEmpty()) return it->name;
-        if (profileId == Stats::DIRECT_STAT_PROFILE_ID) return QObject::tr("Direct");
+        if (profileId == Stats::DIRECT_STAT_PROFILE_ID) return QCoreApplication::translate("DialogTrafficStats", "Direct");
         if (const auto prof = Configs::dataManager->profilesRepo->GetProfile(profileId)) return prof->name;
         if (const auto exit = Configs::ExitOfProfileID(profileId); exit != Configs::ExitThrough::Server)
-            return QObject::tr("%1 exit").arg(Configs::ExitName(exit));
-        return QObject::tr("Profile #%1 (deleted)").arg(profileId);
+            return QCoreApplication::translate("DialogTrafficStats", "%1 exit").arg(Configs::ExitName(exit));
+        return QCoreApplication::translate("DialogTrafficStats", "Profile #%1 (deleted)").arg(profileId);
     }
 
     // The top keys by total, then one empty-named "Other" for the rest when there is a rest.

@@ -4725,6 +4725,26 @@ Close without saving?</source>
         <source>%1 exit</source>
         <translation>Выход %1</translation>
     </message>
+    <message>
+        <source>%1% of the traffic</source>
+        <translation>%1% трафика</translation>
+    </message>
+    <message>
+        <source>Busiest</source>
+        <translation>Пик</translation>
+    </message>
+    <message>
+        <source>Downloaded</source>
+        <translation>Загружено</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Лидер</translation>
+    </message>
+    <message>
+        <source>Uploaded</source>
+        <translation>Отправлено</translation>
+    </message>
 </context>
 <context>
     <name>DialogVPNSettings</name>
@@ -12353,6 +12373,85 @@ Throne продолжает попытки в фоне; перезапуск Thr
     </message>
 </context>
 <context>
+    <name>RouteFlowMap</name>
+    <message>
+        <source>%1 list</source>
+        <translation>Список «%1»</translation>
+    </message>
+    <message>
+        <source>%1 rules</source>
+        <translation>Правил: %1</translation>
+    </message>
+    <message>
+        <source>%1, then on</source>
+        <translation>%1, затем дальше</translation>
+    </message>
+    <message>
+        <source>+%1 more</source>
+        <translation>ещё %1</translation>
+    </message>
+    <message>
+        <source>1 rule</source>
+        <translation>1 правило</translation>
+    </message>
+    <message>
+        <source>Comes in</source>
+        <translation>Вход</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>Эндпоинт</translation>
+    </message>
+    <message>
+        <source>Every app&apos;s traffic, caught by the TUN interface.</source>
+        <translation>Трафик всех приложений, перехваченный интерфейсом TUN.</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>Остальной трафик</translation>
+    </message>
+    <message>
+        <source>Goes out</source>
+        <translation>Выход</translation>
+    </message>
+    <message>
+        <source>Listener on %1:%2. Rules that say Proxy send its traffic to %3 instead.</source>
+        <translation>Слушатель на %1:%2. Правила «Прокси» отправляют его трафик в %3.</translation>
+    </message>
+    <message>
+        <source>Main port</source>
+        <translation>Основной порт</translation>
+    </message>
+    <message>
+        <source>Rules, first match wins</source>
+        <translation>Правила, срабатывает первое совпадение</translation>
+    </message>
+    <message>
+        <source>SOCKS and HTTP on port %1, and the system proxy when it is on.</source>
+        <translation>SOCKS и HTTP на порту %1, а также системный прокси, когда он включён.</translation>
+    </message>
+    <message>
+        <source>TUN</source>
+        <translation>TUN</translation>
+    </message>
+    <message>
+        <source>The default route, set as Final Exit above.</source>
+        <translation>Маршрут по умолчанию, задаётся выше в поле «Конечный выход».</translation>
+    </message>
+    <message>
+        <source>The started profile.</source>
+        <translation>Запущенный профиль.</translation>
+    </message>
+    <message>
+        <source>The started profile; a listener&apos;s traffic goes to the listener&apos;s own profile.</source>
+        <translation>Запущенный профиль; трафик слушателя идёт в его собственный профиль.</translation>
+    </message>
+    <message>
+        <source>all apps</source>
+        <translation>все приложения</translation>
+    </message>
+</context>
+<context>
     <name>RouteItem</name>
     <message>
         <source>Routing Profile</source>
@@ -13572,6 +13671,13 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>No traffic recorded for this period</source>
         <translation>Нет данных о трафике за этот период</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficDashboard</name>
+    <message>
+        <source>Other</source>
+        <translation>Другое</translation>
     </message>
 </context>
 <context>
@@ -17881,14 +17987,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Маршрут по умолчанию. Всегда последний, задается над списком.</translation>
     </message>
     <message>
-        <source>Quick list</source>
-        <translation>Быстрый список</translation>
-    </message>
-    <message>
-        <source>empty</source>
-        <translation>пусто</translation>
-    </message>
-    <message>
         <source>Off · %1</source>
         <translation>Выкл. · %1</translation>
     </message>
@@ -17903,6 +18001,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Rules</source>
         <translation>Правила</translation>
+    </message>
+    <message>
+        <source>%1 list</source>
+        <translation>Список «%1»</translation>
     </message>
 </context>
 <context>
@@ -18079,10 +18181,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Фильтр по имени, домену или приложению</translation>
     </message>
     <message>
-        <source>Select a rule to edit it.</source>
-        <translation>Выберите правило, чтобы изменить его.</translation>
-    </message>
-    <message>
         <source>Rule %1 &quot;%2&quot;</source>
         <translation>Правило %1 «%2»</translation>
     </message>
@@ -18145,6 +18243,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Disable</source>
         <translation>Отключить</translation>
+    </message>
+    <message>
+        <source>Select a rule, in the list or the map, to edit it.</source>
+        <translation>Выберите правило в списке или на схеме, чтобы изменить его.</translation>
     </message>
 </context>
 <context>

@@ -8,6 +8,7 @@
 #include <QBarSet>
 #include <QChart>
 #include <QChartView>
+#include <QCoreApplication>
 #include <QCursor>
 #include <QGraphicsLayout>
 #include <QLegendMarker>
@@ -99,7 +100,7 @@ namespace TrafficDashboard {
         const bool lastIsOther = stacks.size() > 1 && stacks.last().name.isEmpty();
         for (int i = 0; i < stacks.size(); ++i) {
             const auto &stack = stacks[i];
-            auto *set = new QBarSet(stack.name.isEmpty() ? QObject::tr("Other") : stack.name);
+            auto *set = new QBarSet(stack.name.isEmpty() ? QCoreApplication::translate("TrafficDashboard", "Other") : stack.name);
             const QColor colour = colourAt(i, static_cast<int>(stacks.size()), lastIsOther);
             set->setColor(colour);
             set->setBorderColor(colour);
@@ -179,7 +180,7 @@ namespace TrafficDashboard {
         for (int i = 0; i < slices.size(); ++i) {
             const auto &slice = slices[i];
             if (slice.bytes <= 0) continue;
-            const QString name = slice.name.isEmpty() ? QObject::tr("Other") : slice.name;
+            const QString name = slice.name.isEmpty() ? QCoreApplication::translate("TrafficDashboard", "Other") : slice.name;
             auto *pie = series->append(name, static_cast<double>(slice.bytes));
             const QColor colour = colourAt(i, static_cast<int>(slices.size()), lastIsOther);
             pie->setColor(colour);

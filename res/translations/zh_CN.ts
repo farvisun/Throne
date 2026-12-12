@@ -4647,6 +4647,26 @@ Close without saving?</source>
         <source>%1 exit</source>
         <translation>%1 出口</translation>
     </message>
+    <message>
+        <source>%1% of the traffic</source>
+        <translation>占流量的 %1%</translation>
+    </message>
+    <message>
+        <source>Busiest</source>
+        <translation>最繁忙</translation>
+    </message>
+    <message>
+        <source>Downloaded</source>
+        <translation>已下载</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>最多</translation>
+    </message>
+    <message>
+        <source>Uploaded</source>
+        <translation>已上传</translation>
+    </message>
 </context>
 <context>
     <name>DialogUpdate</name>
@@ -12291,6 +12311,85 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     </message>
 </context>
 <context>
+    <name>RouteFlowMap</name>
+    <message>
+        <source>%1 list</source>
+        <translation>%1 列表</translation>
+    </message>
+    <message>
+        <source>%1 rules</source>
+        <translation>%1 条规则</translation>
+    </message>
+    <message>
+        <source>%1, then on</source>
+        <translation>%1，然后继续</translation>
+    </message>
+    <message>
+        <source>+%1 more</source>
+        <translation>还有 %1 条</translation>
+    </message>
+    <message>
+        <source>1 rule</source>
+        <translation>1 条规则</translation>
+    </message>
+    <message>
+        <source>Comes in</source>
+        <translation>流入</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>端点</translation>
+    </message>
+    <message>
+        <source>Every app&apos;s traffic, caught by the TUN interface.</source>
+        <translation>由 TUN 接口捕获的所有应用流量。</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>其它情况</translation>
+    </message>
+    <message>
+        <source>Goes out</source>
+        <translation>流出</translation>
+    </message>
+    <message>
+        <source>Listener on %1:%2. Rules that say Proxy send its traffic to %3 instead.</source>
+        <translation>监听 %1:%2。规则为“代理”时，其流量改发往 %3。</translation>
+    </message>
+    <message>
+        <source>Main port</source>
+        <translation>主端口</translation>
+    </message>
+    <message>
+        <source>Rules, first match wins</source>
+        <translation>规则，首个匹配生效</translation>
+    </message>
+    <message>
+        <source>SOCKS and HTTP on port %1, and the system proxy when it is on.</source>
+        <translation>端口 %1 上的 SOCKS 和 HTTP，以及开启时的系统代理。</translation>
+    </message>
+    <message>
+        <source>TUN</source>
+        <translation>TUN</translation>
+    </message>
+    <message>
+        <source>The default route, set as Final Exit above.</source>
+        <translation>默认路由，在上方的“最终出口”中设置。</translation>
+    </message>
+    <message>
+        <source>The started profile.</source>
+        <translation>已启动的配置档。</translation>
+    </message>
+    <message>
+        <source>The started profile; a listener&apos;s traffic goes to the listener&apos;s own profile.</source>
+        <translation>已启动的配置档；监听器的流量发往该监听器自己的配置档。</translation>
+    </message>
+    <message>
+        <source>all apps</source>
+        <translation>所有应用</translation>
+    </message>
+</context>
+<context>
     <name>RouteItem</name>
     <message>
         <source>Routing Profile</source>
@@ -13472,6 +13571,13 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Upload</source>
         <translation>上传(↑)</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficDashboard</name>
+    <message>
+        <source>Other</source>
+        <translation>其它</translation>
     </message>
 </context>
 <context>
@@ -17615,14 +17721,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>默认路由。总是最后一个，设置在列表之上。</translation>
     </message>
     <message>
-        <source>Quick list</source>
-        <translation>快速列表</translation>
-    </message>
-    <message>
-        <source>empty</source>
-        <translation>空</translation>
-    </message>
-    <message>
         <source>Off · %1</source>
         <translation>关闭 · %1</translation>
     </message>
@@ -17637,6 +17735,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Rules</source>
         <translation>规则</translation>
+    </message>
+    <message>
+        <source>%1 list</source>
+        <translation>%1 列表</translation>
     </message>
 </context>
 <context>
@@ -17811,10 +17913,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>按名称、域名或应用筛选</translation>
     </message>
     <message>
-        <source>Select a rule to edit it.</source>
-        <translation>选择一条规则进行编辑。</translation>
-    </message>
-    <message>
         <source>Rule %1 &quot;%2&quot;</source>
         <translation>规则 %1 &quot;%2&quot;</translation>
     </message>
@@ -17875,6 +17973,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Disable</source>
         <translation>禁用</translation>
+    </message>
+    <message>
+        <source>Select a rule, in the list or the map, to edit it.</source>
+        <translation>在列表或图中选择一条规则进行编辑。</translation>
     </message>
 </context>
 <context>

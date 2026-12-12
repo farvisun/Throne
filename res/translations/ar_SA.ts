@@ -17769,14 +17769,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>المسار الافتراضي. يأتي دائمًا في الأخير، ويُضبط أعلى القائمة.</translation>
     </message>
     <message>
-        <source>Quick list</source>
-        <translation>قائمة سريعة</translation>
-    </message>
-    <message>
-        <source>empty</source>
-        <translation>فارغ</translation>
-    </message>
-    <message>
         <source>Off · %1</source>
         <translation>معطّل · %1</translation>
     </message>
@@ -17968,10 +17960,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Filter by name, domain or app</source>
         <translation>تصفية حسب الاسم أو النطاق أو التطبيق</translation>
-    </message>
-    <message>
-        <source>Select a rule to edit it.</source>
-        <translation>حدّد قاعدة لتعديلها.</translation>
     </message>
     <message>
         <source>Rule %1 &quot;%2&quot;</source>

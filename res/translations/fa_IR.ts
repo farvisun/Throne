@@ -2884,6 +2884,26 @@ Close without saving?</source>
         <source>%1 exit</source>
         <translation>خروجی %1</translation>
     </message>
+    <message>
+        <source>%1% of the traffic</source>
+        <translation>%1٪ از ترافیک</translation>
+    </message>
+    <message>
+        <source>Busiest</source>
+        <translation>پرترافیک‌ترین</translation>
+    </message>
+    <message>
+        <source>Downloaded</source>
+        <translation>دانلودشده</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>بیشترین</translation>
+    </message>
+    <message>
+        <source>Uploaded</source>
+        <translation>آپلودشده</translation>
+    </message>
 </context>
 <context>
     <name>DialogVPNSettings</name>
@@ -5472,6 +5492,85 @@ Error: %2</source>
     </message>
 </context>
 <context>
+    <name>RouteFlowMap</name>
+    <message>
+        <source>%1 list</source>
+        <translation>فهرست %1</translation>
+    </message>
+    <message>
+        <source>%1 rules</source>
+        <translation>%1 قانون</translation>
+    </message>
+    <message>
+        <source>%1, then on</source>
+        <translation>%1، سپس ادامه</translation>
+    </message>
+    <message>
+        <source>+%1 more</source>
+        <translation>+%1 مورد دیگر</translation>
+    </message>
+    <message>
+        <source>1 rule</source>
+        <translation>1 قانون</translation>
+    </message>
+    <message>
+        <source>Comes in</source>
+        <translation>ورودی</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>نقطهٔ پایانی</translation>
+    </message>
+    <message>
+        <source>Every app&apos;s traffic, caught by the TUN interface.</source>
+        <translation>ترافیک همهٔ برنامه‌ها که رابط TUN می‌گیرد.</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>بقیهٔ ترافیک</translation>
+    </message>
+    <message>
+        <source>Goes out</source>
+        <translation>خروجی</translation>
+    </message>
+    <message>
+        <source>Listener on %1:%2. Rules that say Proxy send its traffic to %3 instead.</source>
+        <translation>شنونده روی %1:%2. قوانینی که «پروکسی» می‌گویند، ترافیک آن را به %3 می‌فرستند.</translation>
+    </message>
+    <message>
+        <source>Main port</source>
+        <translation>پورت اصلی</translation>
+    </message>
+    <message>
+        <source>Rules, first match wins</source>
+        <translation>قوانین، اولین تطابق اعمال می‌شود</translation>
+    </message>
+    <message>
+        <source>SOCKS and HTTP on port %1, and the system proxy when it is on.</source>
+        <translation>SOCKS و HTTP روی پورت %1، و پروکسی سیستم وقتی روشن است.</translation>
+    </message>
+    <message>
+        <source>TUN</source>
+        <translation>TUN</translation>
+    </message>
+    <message>
+        <source>The default route, set as Final Exit above.</source>
+        <translation>مسیر پیش‌فرض، که بالا در «خروجی نهایی» تنظیم می‌شود.</translation>
+    </message>
+    <message>
+        <source>The started profile.</source>
+        <translation>نمایهٔ اجراشده.</translation>
+    </message>
+    <message>
+        <source>The started profile; a listener&apos;s traffic goes to the listener&apos;s own profile.</source>
+        <translation>نمایهٔ اجراشده؛ ترافیک هر شنونده به نمایهٔ خود آن شنونده می‌رود.</translation>
+    </message>
+    <message>
+        <source>all apps</source>
+        <translation>همهٔ برنامه‌ها</translation>
+    </message>
+</context>
+<context>
     <name>RouteItem</name>
     <message>
         <source>Routing Profile</source>
@@ -6383,6 +6482,13 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Traffic resets on %1</source>
         <translation>بازنشانی ترافیک در %1</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficDashboard</name>
+    <message>
+        <source>Other</source>
+        <translation>سایر</translation>
     </message>
 </context>
 <context>
@@ -8914,14 +9020,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>مسیر پیش‌فرض. همیشه آخر است و بالای فهرست تنظیم می‌شود.</translation>
     </message>
     <message>
-        <source>Quick list</source>
-        <translation>فهرست سریع</translation>
-    </message>
-    <message>
-        <source>empty</source>
-        <translation>خالی</translation>
-    </message>
-    <message>
         <source>Off · %1</source>
         <translation>خاموش · %1</translation>
     </message>
@@ -8936,6 +9034,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Rules</source>
         <translation>قوانین</translation>
+    </message>
+    <message>
+        <source>%1 list</source>
+        <translation>فهرست %1</translation>
     </message>
 </context>
 <context>
@@ -9110,10 +9212,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>فیلتر بر اساس نام، دامنه یا برنامه</translation>
     </message>
     <message>
-        <source>Select a rule to edit it.</source>
-        <translation>برای ویرایش، یک قانون انتخاب کنید.</translation>
-    </message>
-    <message>
         <source>Rule %1 &quot;%2&quot;</source>
         <translation>قانون %1 «%2»</translation>
     </message>
@@ -9174,6 +9272,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Disable</source>
         <translation>غیرفعال کردن</translation>
+    </message>
+    <message>
+        <source>Select a rule, in the list or the map, to edit it.</source>
+        <translation>برای ویرایش، یک قانون را در فهرست یا نقشه انتخاب کنید.</translation>
     </message>
 </context>
 <context>
