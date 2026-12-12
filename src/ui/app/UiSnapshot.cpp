@@ -1,15 +1,20 @@
 #include "include/ui/app/UiSnapshot.h"
 
+#include <QAction>
 #include <QApplication>
 #include <QDialog>
 #include <QDir>
 #include <QMetaObject>
 #include <QStyleHints>
+#include <QTabWidget>
 #include <QTimer>
 #include <QWidget>
 
 #include "include/database/DatabaseManager.h"
 #include "include/database/ListenersRepo.h"
+#include "include/database/RoutesRepo.h"
+#include "include/database/SettingsRepo.h"
+#include "include/ui/setting/RouteItem.h"
 #include "include/ui/setting/dialog_listeners.h"
 
 namespace UiSnapshot {
@@ -56,10 +61,54 @@ namespace UiSnapshot {
         const auto size = qEnvironmentVariable("THRONE_UI_SNAPSHOT_SIZE").split(QLatin1Char('x'));
         if (size.size() == 2) mainWindow->resize(size[0].toInt(), size[1].toInt());
         mainWindow->show();
-        QTimer::singleShot(3500, mainWindow, [mainWindow] { save(mainWindow, QStringLiteral("main")); });
-        captureDialog(mainWindow, "on_menu_listeners_triggered", QStringLiteral("listeners"), 4500);
-        captureDialog(mainWindow, "on_menu_basic_settings_triggered", QStringLiteral("settings"), 6500);
-        QTimer::singleShot(8000, mainWindow, [mainWindow] {
+        // THRONE_UI_SNAPSHOT_DELAY: seconds to wait first, e.g. for a remembered profile to connect and carry traffic.
+        const int base = qMax(3500, qEnvironmentVariableIntValue("THRONE_UI_SNAPSHOT_DELAY") * 1000);
+        int at = base;
+        QTimer::singleShot(at, mainWindow, [mainWindow] { save(mainWindow, QStringLiteral("main")); });
+        // The bottom pane's pages, each on the main window.
+        const QList<QPair<int, QString>> pages = {{0, QStringLiteral("main-logs")}, {2, QStringLiteral("main-graph")},
+                                                  {3, QStringLiteral("main-runtime")}, {1, QString()}};
+        for (const auto &[index, name] : pages) {
+            at += 900;
+            QTimer::singleShot(at, mainWindow, [mainWindow, index, name] {
+                if (auto *tabs = mainWindow->findChild<QTabWidget *>(QStringLiteral("stats_widget"))) tabs->setCurrentIndex(index);
+                if (!name.isEmpty()) QTimer::singleShot(700, mainWindow, [mainWindow, name] { save(mainWindow, name); });
+            });
+        }
+        at += 1200;
+        captureDialog(mainWindow, "on_menu_listeners_triggered", QStringLiteral("listeners"), at);
+        at += 2000;
+        captureDialog(mainWindow, "on_menu_basic_settings_triggered", QStringLiteral("settings"), at);
+        at += 2000;
+        captureDialog(mainWindow, "on_menu_routing_settings_triggered", QStringLiteral("routes"), at);
+        at += 2000;
+        QTimer::singleShot(at, mainWindow, [mainWindow] {
+            const auto route = Configs::dataManager->routesRepo->GetRouteProfile(Configs::dataManager->settingsRepo->current_route_id);
+            if (route == nullptr || route->isRaw) return;
+            auto *editor = new RouteItem(mainWindow, route);
+            editor->setAttribute(Qt::WA_DeleteOnClose);
+            editor->show();
+            QTimer::singleShot(1200, editor, [editor] {
+                save(editor, QStringLiteral("route-editor"));
+                editor->reject();
+            });
+        });
+        at += 2500;
+        QTimer::singleShot(at, mainWindow, [mainWindow] {
+            if (auto *action = mainWindow->findChild<QAction *>(QStringLiteral("actionTraffic_Stats"))) {
+                QTimer::singleShot(1500, mainWindow, [] {
+                    for (auto *top : QApplication::topLevelWidgets()) {
+                        auto *dialog = qobject_cast<QDialog *>(top);
+                        if (dialog == nullptr || !dialog->isVisible()) continue;
+                        save(dialog, QStringLiteral("traffic-stats"));
+                        dialog->reject();
+                    }
+                });
+                action->trigger();
+            }
+        });
+        at += 3000;
+        QTimer::singleShot(at, mainWindow, [mainWindow] {
             const auto listeners = Configs::dataManager->listenersRepo->GetAllListeners();
             auto *dialog = new DialogEditListener(mainWindow, listeners.isEmpty() ? std::make_shared<Configs::Listener>() : listeners.first());
             dialog->setAttribute(Qt::WA_DeleteOnClose);
@@ -69,7 +118,8 @@ namespace UiSnapshot {
                 dialog->reject();
             });
         });
-        QTimer::singleShot(9500, mainWindow, [mainWindow] {
+        at += 1500;
+        QTimer::singleShot(at, mainWindow, [mainWindow] {
             QMetaObject::invokeMethod(mainWindow, "on_menu_exit_triggered", Qt::QueuedConnection);
         });
     }
