@@ -622,6 +622,13 @@
     <addaction name="actionAdd_profile_from_File"/>
     <addaction name="menu_scan_qr"/>
     <addaction name="separator"/>
+    <widget class="QMenu" name="menu_scenes">
+     <property name="title">
+      <string>Scenes</string>
+     </property>
+    </widget>
+    <addaction name="menu_scenes"/>
+    <addaction name="separator"/>
     <addaction name="actionStart_with_system"/>
     <addaction name="actionRemember_last_proxy"/>
     <addaction name="actionAllow_LAN"/>
@@ -1042,6 +1049,11 @@
   <action name="menu_otp_manager">
    <property name="text">
     <string>OTP Manager</string>
+   </property>
+  </action>
+  <action name="menu_manage_scenes">
+   <property name="text">
+    <string>Manage scenes…</string>
    </property>
   </action>
   <action name="menu_dev_proxy">

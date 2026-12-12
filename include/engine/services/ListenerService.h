@@ -30,6 +30,9 @@ namespace Engine::ListenerService {
     // name, else created in the current group.
     inline constexpr auto kListenersOnlyProfileName = "Direct (listeners only)";
 
+    // Main thread. That direct profile's id, creating it when missing.
+    std::optional<ServiceError> ListenersOnlyProfile(int *profileId);
+
     // Main thread. Starts the listeners without a proxy profile of their own, through that direct profile; refused while
     // something runs or no listener is enabled. *profileId gets the profile started.
     std::optional<ServiceError> StartListenersOnly(int *profileId = nullptr);

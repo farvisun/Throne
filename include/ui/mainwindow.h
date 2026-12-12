@@ -189,6 +189,8 @@ private slots:
 
     void on_menu_dev_proxy_triggered();
 
+    void on_menu_manage_scenes_triggered();
+
     void on_menu_listeners_triggered();
 
     void on_menu_integration_settings_triggered();
@@ -272,6 +274,9 @@ private:
     void setupTrayMenu();
     // DBusMenu may never send aboutToShow, so state changes call this instead.
     void refreshTrayMenu();
+
+    // Rebuilds the Scenes menu's actions (ids "s<scene id>") and, unless initial, rebinds the hotkeys to them.
+    void refreshSceneActions(bool initial = false);
     QThreadPool *parallelCoreCallPool = new QThreadPool(this);
     // Engine::host()'s objects, in mainwindow_engine_control.cpp.
     Engine::ConnectionManager *connection() const;

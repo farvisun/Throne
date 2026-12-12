@@ -15,6 +15,7 @@ namespace Configs {
     class TrafficStatsRepo;
     class MarkersRepo;
     class ListenersRepo;
+    class ScenesRepo;
 
     void initDB(const std::string& dbPath);
 
@@ -43,6 +44,7 @@ namespace Configs {
         std::unique_ptr<TrafficStatsRepo> trafficStatsRepo;
         std::unique_ptr<MarkersRepo> markersRepo;
         std::unique_ptr<ListenersRepo> listenersRepo;
+        std::unique_ptr<ScenesRepo> scenesRepo;
         std::unique_ptr<IpListsRepo> ipListsRepo;
         std::unique_ptr<IpScansRepo> ipScansRepo;
 

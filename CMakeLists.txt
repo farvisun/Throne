@@ -447,6 +447,8 @@ set(PROJECT_SOURCES
         src/ui/setting/dialog_listeners.cpp
         include/ui/setting/dialog_dev_proxy.h
         src/ui/setting/dialog_dev_proxy.cpp
+        include/ui/setting/dialog_scenes.h
+        src/ui/setting/dialog_scenes.cpp
         include/ui/setting/dialog_listeners.h
         include/ui/setting/dialog_manage_routes.h
         include/ui/setting/dialog_manage_routes.ui
@@ -739,6 +741,9 @@ set(PROJECT_SOURCES
         src/database/TrafficStatsRepo.cpp
         src/database/MarkersRepo.cpp
         src/database/ListenersRepo.cpp
+        include/database/ScenesRepo.h
+        src/database/ScenesRepo.cpp
+        include/database/entities/Scene.h
 
         include/database/DatabaseManager.h
         src/database/DatabaseManager.cpp
@@ -850,6 +855,8 @@ set(ENGINE_SOURCES
         src/engine/services/RouteService.cpp
         include/engine/services/ListenerService.h
         src/engine/services/ListenerService.cpp
+        include/engine/services/SceneService.h
+        src/engine/services/SceneService.cpp
         include/engine/services/WarpService.h
         src/engine/services/WarpService.cpp
         include/engine/tests/TestObserver.h

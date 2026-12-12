@@ -14,7 +14,8 @@ namespace {
         const QVariant data = action->data();
         if (data.typeId() != QMetaType::QString) return {};
         const QString id = data.toString();
-        if (id.size() < 2 || id[0] != QLatin1Char('m')) return {};
+        // "m<n>" for the fixed menu actions, "s<n>" for scenes.
+        if (id.size() < 2 || (id[0] != QLatin1Char('m') && id[0] != QLatin1Char('s'))) return {};
         for (qsizetype i = 1; i < id.size(); ++i) {
             if (id[i] < QLatin1Char('0') || id[i] > QLatin1Char('9')) return {};
         }
@@ -185,6 +186,7 @@ void MainWindow::setActionsData()
     ui->actionCompound_Test_Group->setData(QString("m66"));
     ui->menu_listeners->setData(QString("m67"));
     ui->menu_dev_proxy->setData(QString("m68"));
+    ui->menu_manage_scenes->setData(QString("m69"));
 }
 
 QList<QAction*> MainWindow::getActionsForShortcut()

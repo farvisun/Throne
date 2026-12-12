@@ -103,6 +103,15 @@ namespace Engine::ListenerService {
         if (Configs::dataManager->listenersRepo->GetEnabledListeners().isEmpty()) {
             return ServiceError{409, QStringLiteral("no_listeners"), QCoreApplication::translate("ListenerService", "Turn on a listener first.")};
         }
+        int id = -1;
+        if (auto error = ListenersOnlyProfile(&id)) return error;
+        if (profileId != nullptr) *profileId = id;
+        engine->start(StartRequest{id, true, engine->nextStartSerial()});
+        return std::nullopt;
+    }
+
+    std::optional<ServiceError> ListenersOnlyProfile(int *profileId) {
+        ENGINE_CHECK_MAIN_THREAD();
         auto profile = Configs::dataManager->profilesRepo->GetProfileByName(QString::fromLatin1(kListenersOnlyProfileName));
         if (profile != nullptr && (profile->type != QLatin1String("direct") ||
                                    Configs::dataManager->groupsRepo->GetGroup(profile->gid) == nullptr)) {
@@ -123,7 +132,6 @@ namespace Engine::ListenerService {
             if (auto error = ProfileService::Add(profile, gid)) return error;
         }
         if (profileId != nullptr) *profileId = profile->id;
-        engine->start(StartRequest{profile->id, true, engine->nextStartSerial()});
         return std::nullopt;
     }
 

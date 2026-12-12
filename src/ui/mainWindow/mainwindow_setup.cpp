@@ -227,6 +227,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     setupCommandPalette();
     setActionsData();
+    refreshSceneActions(true);
     loadShortcuts();
 
     if (!Configs::dataManager->settingsRepo->mainWindowGeometry.isEmpty()) {
@@ -343,6 +344,12 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->menuRouting_Menu->installEventFilter(this);
     ui->toolButton_testing->setMenu(ui->menuTesting);
     ui->toolButton_tools->setMenu(ui->menuTools);
+    connect(ui->menu_scenes, &QMenu::aboutToShow, this, [this] {
+        const QString active = QStringLiteral("s%1").arg(Configs::dataManager->settingsRepo->active_scene_id);
+        for (auto *action : ui->menu_scenes->actions()) {
+            if (action->isCheckable()) action->setChecked(action->data().toString() == active);
+        }
+    });
     connect(ui->menu_terminal_proxy, &QMenu::aboutToShow, this,
             [this] { FillTerminalProxyMenu(ui->menu_terminal_proxy, ProxyEndpoints::Available()); });
     ui->toolButton_program->installEventFilter(this);

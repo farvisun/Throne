@@ -36,6 +36,8 @@ namespace Configs {
         bool disable_tray = false;
         int test_concurrent = 10;
         int current_group = 0;
+        // The scene applied last, shown checked in the Scenes menus; -1 for none.
+        int active_scene_id = -1;
         QString mux_protocol = "smux";
         bool mux_padding = false;
         // "max_streams" pools by mux_concurrency streams per connection, "max_connections" by the two below.

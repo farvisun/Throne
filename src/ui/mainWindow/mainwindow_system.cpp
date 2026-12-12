@@ -42,6 +42,9 @@
 #include "include/ui/app/dialog_update.h"
 #include "include/ui/group/dialog_manage_groups.h"
 #include "include/ui/setting/dialog_dev_proxy.h"
+#include "include/ui/setting/dialog_scenes.h"
+#include "include/database/ScenesRepo.h"
+#include "include/engine/services/SceneService.h"
 #include "include/ui/setting/dialog_basic_settings.h"
 #include "include/ui/setting/dialog_integration.h"
 #include "include/ui/setting/dialog_manage_routes.h"
@@ -124,6 +127,49 @@ void MainWindow::on_menu_otp_manager_triggered() {
 
 void MainWindow::on_menu_dev_proxy_triggered() {
     (new DialogDevProxy(this))->show();
+}
+
+void MainWindow::on_menu_manage_scenes_triggered() {
+    if (dialog_is_using) return;
+    setDialogInUse(true);
+    auto *dialog = new DialogScenes(this);
+    connect(dialog, &DialogScenes::scenesChanged, this, [this] { refreshSceneActions(); });
+    connect(dialog, &QDialog::finished, this, [=, this] {
+        dialog->deleteLater();
+        setDialogInUse(false);
+    });
+    dialog->show();
+}
+
+void MainWindow::refreshSceneActions(bool initial) {
+    for (auto *action : ui->menu_scenes->actions()) {
+        if (action != ui->menu_manage_scenes) {
+            ui->menu_scenes->removeAction(action);
+            if (action->parent() == this) action->deleteLater();
+        }
+    }
+    ui->menu_scenes->removeAction(ui->menu_manage_scenes);
+    const int active = Configs::dataManager->settingsRepo->active_scene_id;
+    for (const auto &scene : Configs::dataManager->scenesRepo->GetAllScenes()) {
+        // Owned by the window, so the hotkey and command palette lookups find it.
+        auto *action = new QAction(QString(scene->name).replace(QLatin1Char('&'), QStringLiteral("&&")), this);
+        action->setData(scene->ActionId());
+        action->setCheckable(true);
+        action->setChecked(scene->id == active);
+        action->setToolTip(Engine::SceneService::Summary(*scene));
+        const int id = scene->id;
+        connect(action, &QAction::triggered, this, [this, id] {
+            if (const auto error = Engine::SceneService::Apply(id)) {
+                MW_show_log(tr("[Scene] Not applied: %1").arg(error->message));
+                QMessageBox::warning(this, tr("Scene not applied"), error->message);
+            }
+            refreshSceneActions();
+        });
+        ui->menu_scenes->addAction(action);
+    }
+    if (!ui->menu_scenes->actions().isEmpty()) ui->menu_scenes->addSeparator();
+    ui->menu_scenes->addAction(ui->menu_manage_scenes);
+    if (!initial) loadShortcuts();
 }
 
 void MainWindow::on_menu_listeners_triggered() {

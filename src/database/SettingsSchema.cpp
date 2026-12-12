@@ -62,6 +62,7 @@ namespace Configs::SettingsSchema {
                 // 0 runs the core's own maximum.
                 {"test_concurrent", &SettingsValues::test_concurrent, Portable, NoEffect, IntRange{0, 499}},
                 {"current_group", &SettingsValues::current_group},
+                {"active_scene_id", &SettingsValues::active_scene_id},
                 {"mux_protocol", &SettingsValues::mux_protocol, Portable, RestartProfile},
                 {"mux_padding", &SettingsValues::mux_padding, Portable, RestartProfile},
                 {"mux_mode", &SettingsValues::mux_mode, Portable, RestartProfile},
