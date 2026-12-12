@@ -147,6 +147,57 @@ Outbound: %4</source>
     </message>
 </context>
 <context>
+    <name>DevToolProxy</name>
+    <message>
+        <source>%1 is not valid JSON; left unchanged.</source>
+        <translation>%1 不是有效的 JSON；未作更改。</translation>
+    </message>
+    <message>
+        <source>Could not read the current settings.</source>
+        <translation>无法读取当前设置。</translation>
+    </message>
+    <message>
+        <source>Could not write %1.</source>
+        <translation>无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Nothing to restore.</source>
+        <translation>没有可恢复的内容。</translation>
+    </message>
+    <message>
+        <source>Timed out.</source>
+        <translation>超时。</translation>
+    </message>
+    <message>
+        <source>git config --global http.proxy and https.proxy</source>
+        <translation>git config --global 的 http.proxy 和 https.proxy</translation>
+    </message>
+    <message>
+        <source>git config failed.</source>
+        <translation>git config 失败。</translation>
+    </message>
+    <message>
+        <source>npm config failed.</source>
+        <translation>npm config 失败。</translation>
+    </message>
+    <message>
+        <source>npm config proxy and https-proxy; Yarn 1 reads them too</source>
+        <translation>npm config 的 proxy 和 https-proxy；Yarn 1 也会读取</translation>
+    </message>
+    <message>
+        <source>pip config --user global.proxy</source>
+        <translation>pip config --user 的 global.proxy</translation>
+    </message>
+    <message>
+        <source>pip config failed.</source>
+        <translation>pip config 失败。</translation>
+    </message>
+    <message>
+        <source>proxies.default in ~/.docker/config.json, for containers; image pulls use Docker Desktop&apos;s own proxy setting</source>
+        <translation>~/.docker/config.json 中的 proxies.default，用于容器；拉取镜像使用 Docker Desktop 自己的代理设置</translation>
+    </message>
+</context>
+<context>
     <name>DiagnosticsTab</name>
     <message>
         <source>Performance Profile</source>
@@ -1508,6 +1559,89 @@ Included: %2</source>
     <message>
         <source>TLS engine</source>
         <translation>TLS 引擎</translation>
+    </message>
+</context>
+<context>
+    <name>DialogDevProxy</name>
+    <message>
+        <source> · Undo restores the earlier setting</source>
+        <translation> · 撤销可恢复之前的设置</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Applying…</source>
+        <translation>正在应用…</translation>
+    </message>
+    <message>
+        <source>Check the tools to change first.</source>
+        <translation>请先勾选要更改的工具。</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>正在检查…</translation>
+    </message>
+    <message>
+        <source>Clear proxy variables</source>
+        <translation>清除代理变量</translation>
+    </message>
+    <message>
+        <source>Developer tools proxy</source>
+        <translation>开发工具代理</translation>
+    </message>
+    <message>
+        <source>Done. New terminals and builds use the proxy.</source>
+        <translation>完成。新的终端和构建将使用该代理。</translation>
+    </message>
+    <message>
+        <source>No port: the main port is off and no listener is enabled</source>
+        <translation>没有端口：主端口已关闭，且没有启用的监听器</translation>
+    </message>
+    <message>
+        <source>No proxy</source>
+        <translation>无代理</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>未找到</translation>
+    </message>
+    <message>
+        <source>Other proxy: %1</source>
+        <translation>其他代理：%1</translation>
+    </message>
+    <message>
+        <source>Point developer tools at a Throne port. The settings they had are saved first, so Undo puts them back.</source>
+        <translation>让开发工具使用 Throne 的端口。原有设置会先保存，撤销即可恢复。</translation>
+    </message>
+    <message>
+        <source>Point the checked tools at the selected port.</source>
+        <translation>让勾选的工具使用所选端口。</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>代理</translation>
+    </message>
+    <message>
+        <source>Put back what the checked tools had before Apply.</source>
+        <translation>恢复勾选工具在应用之前的设置。</translation>
+    </message>
+    <message>
+        <source>Restored.</source>
+        <translation>已恢复。</translation>
+    </message>
+    <message>
+        <source>Restoring…</source>
+        <translation>正在恢复…</translation>
+    </message>
+    <message>
+        <source>Throne · %1</source>
+        <translation>Throne · %1</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>撤销</translation>
     </message>
 </context>
 <context>
@@ -10118,6 +10252,14 @@ Error: %2</source>
         <source>[VPN] %1 rejected the sign-in; restarting the profile with a new one-time code (%2/%3).</source>
         <translation>[VPN] %1 拒绝了登录；正在用新的一次性验证码重启配置档（%2/%3）。</translation>
     </message>
+    <message>
+        <source>Copy proxy for terminal</source>
+        <translation>复制终端代理设置</translation>
+    </message>
+    <message>
+        <source>Developer tools proxy</source>
+        <translation>开发工具代理</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -10269,6 +10411,13 @@ Error: %2</source>
     <message>
         <source>Connected too: carries the traffic of %1</source>
         <translation>同时连接：承载 %1 的流量</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEndpoints</name>
+    <message>
+        <source>Main port</source>
+        <translation>主端口</translation>
     </message>
 </context>
 <context>
@@ -18361,6 +18510,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>No login: anyone who can reach the port can use it.</source>
         <translation>无需登录：任何能访问此端口的人都可以使用它。</translation>
+    </message>
+    <message>
+        <source>For a terminal</source>
+        <translation>用于终端</translation>
     </message>
 </context>
 <context>

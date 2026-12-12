@@ -56,6 +56,140 @@
     </message>
 </context>
 <context>
+    <name>DevToolProxy</name>
+    <message>
+        <source>%1 is not valid JSON; left unchanged.</source>
+        <translation>⁦%1⁩ یک JSON معتبر نیست؛ تغییری داده نشد.</translation>
+    </message>
+    <message>
+        <source>Could not read the current settings.</source>
+        <translation>خواندن تنظیمات فعلی ممکن نشد.</translation>
+    </message>
+    <message>
+        <source>Could not write %1.</source>
+        <translation>نوشتن ⁦%1⁩ ممکن نشد.</translation>
+    </message>
+    <message>
+        <source>Nothing to restore.</source>
+        <translation>چیزی برای بازگرداندن نیست.</translation>
+    </message>
+    <message>
+        <source>Timed out.</source>
+        <translation>زمان تمام شد.</translation>
+    </message>
+    <message>
+        <source>git config --global http.proxy and https.proxy</source>
+        <translation>کلیدهای ⁦http.proxy⁩ و ⁦https.proxy⁩ در ⁦git config --global⁩</translation>
+    </message>
+    <message>
+        <source>git config failed.</source>
+        <translation>git config ناموفق بود.</translation>
+    </message>
+    <message>
+        <source>npm config failed.</source>
+        <translation>npm config ناموفق بود.</translation>
+    </message>
+    <message>
+        <source>npm config proxy and https-proxy; Yarn 1 reads them too</source>
+        <translation>کلیدهای ⁦proxy⁩ و ⁦https-proxy⁩ در ⁦npm config⁩؛ ⁦Yarn 1⁩ هم آن‌ها را می‌خواند</translation>
+    </message>
+    <message>
+        <source>pip config --user global.proxy</source>
+        <translation>کلید ⁦global.proxy⁩ در ⁦pip config --user⁩</translation>
+    </message>
+    <message>
+        <source>pip config failed.</source>
+        <translation>pip config ناموفق بود.</translation>
+    </message>
+    <message>
+        <source>proxies.default in ~/.docker/config.json, for containers; image pulls use Docker Desktop&apos;s own proxy setting</source>
+        <translation>⁦proxies.default⁩ در فایل ⁦config.json⁩ داکر، برای کانتینرها؛ دریافت ایمیج‌ها از تنظیم پراکسی ⁦Docker Desktop⁩ استفاده می‌کند</translation>
+    </message>
+</context>
+<context>
+    <name>DialogDevProxy</name>
+    <message>
+        <source> · Undo restores the earlier setting</source>
+        <translation> · «بازگردانی» تنظیم قبلی را برمی‌گرداند</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>اعمال</translation>
+    </message>
+    <message>
+        <source>Applying…</source>
+        <translation>در حال اعمال…</translation>
+    </message>
+    <message>
+        <source>Check the tools to change first.</source>
+        <translation>اول ابزارهایی را که باید تغییر کنند علامت بزنید.</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>در حال بررسی…</translation>
+    </message>
+    <message>
+        <source>Clear proxy variables</source>
+        <translation>پاک کردن متغیرهای پراکسی</translation>
+    </message>
+    <message>
+        <source>Developer tools proxy</source>
+        <translation>پراکسی ابزارهای توسعه</translation>
+    </message>
+    <message>
+        <source>Done. New terminals and builds use the proxy.</source>
+        <translation>انجام شد. ترمینال‌ها و بیلدهای جدید از پراکسی استفاده می‌کنند.</translation>
+    </message>
+    <message>
+        <source>No port: the main port is off and no listener is enabled</source>
+        <translation>پورتی نیست: پورت اصلی خاموش است و هیچ شنونده‌ای فعال نیست</translation>
+    </message>
+    <message>
+        <source>No proxy</source>
+        <translation>بدون پراکسی</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>پیدا نشد</translation>
+    </message>
+    <message>
+        <source>Other proxy: %1</source>
+        <translation>پراکسی دیگر: %1</translation>
+    </message>
+    <message>
+        <source>Point developer tools at a Throne port. The settings they had are saved first, so Undo puts them back.</source>
+        <translation>ابزارهای توسعه را به یک پورت Throne وصل کنید. تنظیمات قبلی آن‌ها اول ذخیره می‌شود تا «بازگردانی» آن‌ها را برگرداند.</translation>
+    </message>
+    <message>
+        <source>Point the checked tools at the selected port.</source>
+        <translation>ابزارهای علامت‌خورده را به پورت انتخاب‌شده وصل کن.</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>پراکسی</translation>
+    </message>
+    <message>
+        <source>Put back what the checked tools had before Apply.</source>
+        <translation>تنظیمات ابزارهای علامت‌خورده را به پیش از «اعمال» برگردان.</translation>
+    </message>
+    <message>
+        <source>Restored.</source>
+        <translation>بازگردانی شد.</translation>
+    </message>
+    <message>
+        <source>Restoring…</source>
+        <translation>در حال بازگردانی…</translation>
+    </message>
+    <message>
+        <source>Throne · %1</source>
+        <translation>Throne · %1</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>بازگردانی</translation>
+    </message>
+</context>
+<context>
     <name>DialogEditIpList</name>
     <message>
         <source>Edit IP List</source>
@@ -635,6 +769,13 @@
     <message>
         <source>Last update failed: %1</source>
         <translation>آخرین به‌روزرسانی ناموفق بود: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEndpoints</name>
+    <message>
+        <source>Main port</source>
+        <translation>پورت اصلی</translation>
     </message>
 </context>
 <context>
@@ -5093,6 +5234,14 @@ Error: %2</source>
     <message>
         <source>[VPN] %1 rejected the sign-in; restarting the profile with a new one-time code (%2/%3).</source>
         <translation>[VPN] %1 ورود را رد کرد؛ نمایه با کد یک‌بارمصرف جدید دوباره راه‌اندازی می‌شود (%2/%3).</translation>
+    </message>
+    <message>
+        <source>Copy proxy for terminal</source>
+        <translation>کپی پراکسی برای ترمینال</translation>
+    </message>
+    <message>
+        <source>Developer tools proxy</source>
+        <translation>پراکسی ابزارهای توسعه</translation>
     </message>
 </context>
 <context>
@@ -9673,6 +9822,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>No login: anyone who can reach the port can use it.</source>
         <translation>بدون ورود: هر کسی که به این پورت دسترسی دارد می‌تواند از آن استفاده کند.</translation>
+    </message>
+    <message>
+        <source>For a terminal</source>
+        <translation>برای ترمینال</translation>
     </message>
 </context>
 <context>

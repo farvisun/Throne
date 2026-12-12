@@ -147,6 +147,57 @@ Outbound: %4</translation>
     </message>
 </context>
 <context>
+    <name>DevToolProxy</name>
+    <message>
+        <source>%1 is not valid JSON; left unchanged.</source>
+        <translation>%1 — некорректный JSON; оставлен без изменений.</translation>
+    </message>
+    <message>
+        <source>Could not read the current settings.</source>
+        <translation>Не удалось прочитать текущие настройки.</translation>
+    </message>
+    <message>
+        <source>Could not write %1.</source>
+        <translation>Не удалось записать %1.</translation>
+    </message>
+    <message>
+        <source>Nothing to restore.</source>
+        <translation>Нечего восстанавливать.</translation>
+    </message>
+    <message>
+        <source>Timed out.</source>
+        <translation>Время ожидания истекло.</translation>
+    </message>
+    <message>
+        <source>git config --global http.proxy and https.proxy</source>
+        <translation>git config --global: http.proxy и https.proxy</translation>
+    </message>
+    <message>
+        <source>git config failed.</source>
+        <translation>git config завершился с ошибкой.</translation>
+    </message>
+    <message>
+        <source>npm config failed.</source>
+        <translation>npm config завершился с ошибкой.</translation>
+    </message>
+    <message>
+        <source>npm config proxy and https-proxy; Yarn 1 reads them too</source>
+        <translation>npm config: proxy и https-proxy; Yarn 1 тоже их читает</translation>
+    </message>
+    <message>
+        <source>pip config --user global.proxy</source>
+        <translation>pip config --user: global.proxy</translation>
+    </message>
+    <message>
+        <source>pip config failed.</source>
+        <translation>pip config завершился с ошибкой.</translation>
+    </message>
+    <message>
+        <source>proxies.default in ~/.docker/config.json, for containers; image pulls use Docker Desktop&apos;s own proxy setting</source>
+        <translation>proxies.default в ~/.docker/config.json, для контейнеров; загрузка образов использует собственную настройку прокси Docker Desktop</translation>
+    </message>
+</context>
+<context>
     <name>DiagnosticsTab</name>
     <message>
         <source>Performance Profile</source>
@@ -254,6 +305,89 @@ Outbound: %4</translation>
     <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
+    </message>
+</context>
+<context>
+    <name>DialogDevProxy</name>
+    <message>
+        <source> · Undo restores the earlier setting</source>
+        <translation> · «Отменить» вернёт прежнюю настройку</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Применить</translation>
+    </message>
+    <message>
+        <source>Applying…</source>
+        <translation>Применение…</translation>
+    </message>
+    <message>
+        <source>Check the tools to change first.</source>
+        <translation>Сначала отметьте инструменты, которые нужно изменить.</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Проверка…</translation>
+    </message>
+    <message>
+        <source>Clear proxy variables</source>
+        <translation>Очистить переменные прокси</translation>
+    </message>
+    <message>
+        <source>Developer tools proxy</source>
+        <translation>Прокси для инструментов разработчика</translation>
+    </message>
+    <message>
+        <source>Done. New terminals and builds use the proxy.</source>
+        <translation>Готово. Новые терминалы и сборки используют прокси.</translation>
+    </message>
+    <message>
+        <source>No port: the main port is off and no listener is enabled</source>
+        <translation>Нет порта: основной порт выключен и нет включённых слушателей</translation>
+    </message>
+    <message>
+        <source>No proxy</source>
+        <translation>Без прокси</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Не найден</translation>
+    </message>
+    <message>
+        <source>Other proxy: %1</source>
+        <translation>Другой прокси: %1</translation>
+    </message>
+    <message>
+        <source>Point developer tools at a Throne port. The settings they had are saved first, so Undo puts them back.</source>
+        <translation>Направьте инструменты разработчика на порт Throne. Прежние настройки сохраняются, и «Отменить» вернёт их.</translation>
+    </message>
+    <message>
+        <source>Point the checked tools at the selected port.</source>
+        <translation>Направить отмеченные инструменты на выбранный порт.</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Прокси</translation>
+    </message>
+    <message>
+        <source>Put back what the checked tools had before Apply.</source>
+        <translation>Вернуть отмеченным инструментам настройки, бывшие до «Применить».</translation>
+    </message>
+    <message>
+        <source>Restored.</source>
+        <translation>Восстановлено.</translation>
+    </message>
+    <message>
+        <source>Restoring…</source>
+        <translation>Восстановление…</translation>
+    </message>
+    <message>
+        <source>Throne · %1</source>
+        <translation>Throne · %1</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Отменить</translation>
     </message>
 </context>
 <context>
@@ -10206,6 +10340,14 @@ Error: %2</source>
         <source>[VPN] %1 rejected the sign-in; restarting the profile with a new one-time code (%2/%3).</source>
         <translation>[VPN] %1 отклонил вход; профиль перезапускается с новым одноразовым кодом (%2/%3).</translation>
     </message>
+    <message>
+        <source>Copy proxy for terminal</source>
+        <translation>Копировать прокси для терминала</translation>
+    </message>
+    <message>
+        <source>Developer tools proxy</source>
+        <translation>Прокси для инструментов разработчика</translation>
+    </message>
 </context>
 <context>
     <name>OtpItem</name>
@@ -10298,6 +10440,13 @@ Error: %2</source>
     <message>
         <source>Connected too: carries the traffic of %1</source>
         <translation>Также подключён: несёт трафик %1</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEndpoints</name>
+    <message>
+        <source>Main port</source>
+        <translation>Основной порт</translation>
     </message>
 </context>
 <context>
@@ -18513,6 +18662,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>No login: anyone who can reach the port can use it.</source>
         <translation>Без входа: порт может использовать любой, кто до него достаёт.</translation>
+    </message>
+    <message>
+        <source>For a terminal</source>
+        <translation>Для терминала</translation>
     </message>
 </context>
 <context>
