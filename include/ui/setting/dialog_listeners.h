@@ -31,6 +31,7 @@ private:
     QPushButton *copyButton = nullptr;
     QPushButton *upButton = nullptr;
     QPushButton *downButton = nullptr;
+    QPushButton *startOnlyButton = nullptr;
 
     QList<std::shared_ptr<Configs::Listener>> listeners;
     bool filling = false;
@@ -38,6 +39,7 @@ private:
     void reload();
     [[nodiscard]] std::shared_ptr<Configs::Listener> selected() const;
     void updateButtons();
+    void startListenersOnly();
     void add();
     void edit(const std::shared_ptr<Configs::Listener> &listener);
     void duplicate();

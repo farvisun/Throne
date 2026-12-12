@@ -5,17 +5,31 @@
 
 #include "include/configs/outbounds/custom.h"
 #include "include/database/DatabaseManager.h"
+#include "include/database/GroupsRepo.h"
 #include "include/database/ListenersRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/engine/EngineEvents.h"
 #include "include/engine/EngineHost.h"
 #include "include/engine/ThreadCheck.h"
+#include "include/engine/connection/ConnectionManager.h"
+#include "include/engine/services/ProfileService.h"
 
 namespace Engine::ListenerService {
     namespace {
-        bool coreRunning() {
+        // A listener change applies at once: the running profile restarts with it, or, while a start or stop is still
+        // under way, the restart hint asks for it.
+        void applyToRunning() {
             auto *engine = host();
-            return engine != nullptr && engine->connectionState() != ConnectionState::Idle;
+            if (engine == nullptr || engine->connectionState() == ConnectionState::Idle) return;
+            engine->noteRestartNeeded(RestartReason::Settings);
+            if (engine->connectionState() == ConnectionState::Running) engine->connection()->applyPendingRestart();
+        }
+
+        // A copy of the stored listener, so a caller's edit of the shared object does not hide the old state.
+        std::shared_ptr<Configs::Listener> storedCopy(int id) {
+            if (id < 0) return nullptr;
+            const auto stored = Configs::dataManager->listenersRepo->GetListener(id);
+            return stored != nullptr ? std::make_shared<Configs::Listener>(*stored) : nullptr;
         }
     } // namespace
 
@@ -51,11 +65,14 @@ namespace Engine::ListenerService {
         if (const auto problem = Problem(*listener); !problem.isEmpty()) {
             return ServiceError{400, QStringLiteral("bad_request"), problem};
         }
+        // A listener off before and after changes nothing the core runs.
+        const auto before = storedCopy(listener->id);
+        const bool affectsRun = listener->enabled || (before != nullptr && before->enabled);
         auto saved = listener;
         const bool ok = saved->id < 0 ? Configs::dataManager->listenersRepo->AddListener(saved)
                                       : Configs::dataManager->listenersRepo->Save(saved);
         if (!ok) return ServiceError{500, QStringLiteral("internal"), QCoreApplication::translate("ListenerService", "Could not save the listener")};
-        if (coreRunning()) host()->noteRestartNeeded(RestartReason::Settings);
+        if (affectsRun) applyToRunning();
         EngineEvents::ListenersChanged();
         return std::nullopt;
     }
@@ -66,8 +83,43 @@ namespace Engine::ListenerService {
         if (listener == nullptr) return ServiceError{404, QStringLiteral("not_found"), QCoreApplication::translate("ListenerService", "No such listener")};
         const bool wasEnabled = listener->enabled;
         Configs::dataManager->listenersRepo->DeleteListener(listenerId);
-        if (wasEnabled && coreRunning()) host()->noteRestartNeeded(RestartReason::Settings);
+        if (wasEnabled) applyToRunning();
         EngineEvents::ListenersChanged();
+        return std::nullopt;
+    }
+
+    std::optional<ServiceError> StartListenersOnly(int *profileId) {
+        ENGINE_CHECK_MAIN_THREAD();
+        auto *engine = host();
+        if (engine == nullptr) return ServiceError{503, QStringLiteral("unavailable"), QCoreApplication::translate("ListenerService", "Throne is not ready yet")};
+        if (engine->connectionState() != ConnectionState::Idle) {
+            return ServiceError{409, QStringLiteral("busy"),
+                                QCoreApplication::translate("ListenerService", "A profile is already connected; the listeners run with it.")};
+        }
+        if (Configs::dataManager->listenersRepo->GetEnabledListeners().isEmpty()) {
+            return ServiceError{409, QStringLiteral("no_listeners"), QCoreApplication::translate("ListenerService", "Turn on a listener first.")};
+        }
+        auto profile = Configs::dataManager->profilesRepo->GetProfileByName(QString::fromLatin1(kListenersOnlyProfileName));
+        if (profile != nullptr && (profile->type != QLatin1String("direct") ||
+                                   Configs::dataManager->groupsRepo->GetGroup(profile->gid) == nullptr)) {
+            profile = nullptr;
+        }
+        if (profile == nullptr) {
+            int gid = Configs::dataManager->settingsRepo->current_group;
+            if (Configs::dataManager->groupsRepo->GetGroup(gid) == nullptr) {
+                const auto order = Configs::dataManager->groupsRepo->GetGroupsTabOrder();
+                if (order.isEmpty()) return ServiceError{409, QStringLiteral("no_group"), QCoreApplication::translate("ListenerService", "There is no group to add the direct profile to")};
+                gid = order.first();
+            }
+            profile = Configs::ProfilesRepo::NewProfile(QStringLiteral("direct"));
+            if (profile == nullptr || profile->outbound == nullptr) {
+                return ServiceError{500, QStringLiteral("internal"), QCoreApplication::translate("ListenerService", "Could not create the direct profile")};
+            }
+            profile->outbound->name = QString::fromLatin1(kListenersOnlyProfileName);
+            if (auto error = ProfileService::Add(profile, gid)) return error;
+        }
+        if (profileId != nullptr) *profileId = profile->id;
+        engine->start(StartRequest{profile->id, true, engine->nextStartSerial()});
         return std::nullopt;
     }
 

@@ -26,6 +26,7 @@
 #include "include/database/ListenersRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/engine/EngineEvents.h"
+#include "include/engine/EngineHost.h"
 #include "include/engine/services/ListenerService.h"
 
 namespace {
@@ -141,8 +142,14 @@ DialogListeners::DialogListeners(QWidget *parent) : QDialog(parent) {
     connect(downButton, &QPushButton::clicked, this, [this] { move(1); });
 
     auto *close = new QDialogButtonBox(QDialogButtonBox::Close, this);
+    startOnlyButton = close->addButton(tr("Start listeners only"), QDialogButtonBox::ActionRole);
+    startOnlyButton->setToolTip(tr("Runs the listeners without connecting a proxy profile: everything else, the main port "
+                                   "included, goes out directly through the \"%1\" profile.")
+                                    .arg(QString::fromLatin1(Engine::ListenerService::kListenersOnlyProfileName)));
+    connect(startOnlyButton, &QPushButton::clicked, this, &DialogListeners::startListenersOnly);
     connect(close, &QDialogButtonBox::rejected, this, &QDialog::reject);
     layout->addWidget(close);
+    if (auto *engine = Engine::host()) connect(engine, &Engine::EngineControl::connectionStateChanged, this, &DialogListeners::updateButtons);
 
     connect(Engine::EngineEvents::instance(), &Engine::EngineEvents::listenersChanged, this, &DialogListeners::reload);
     connect(Engine::EngineEvents::instance(), &Engine::EngineEvents::profilesRemoved, this, &DialogListeners::reload);
@@ -188,8 +195,17 @@ void DialogListeners::updateButtons() {
     const auto current = selected();
     const int row = current != nullptr ? static_cast<int>(listeners.indexOf(current)) : -1;
     for (auto *button : {editButton, duplicateButton, deleteButton, copyButton}) button->setEnabled(current != nullptr);
+    auto *engine = Engine::host();
+    const bool idle = engine != nullptr && engine->connectionState() == Engine::ConnectionState::Idle;
+    bool anyEnabled = false;
+    for (const auto &listener : listeners) anyEnabled = anyEnabled || listener->enabled;
+    if (startOnlyButton != nullptr) startOnlyButton->setEnabled(idle && anyEnabled);
     upButton->setEnabled(row > 0);
     downButton->setEnabled(row >= 0 && row < listeners.size() - 1);
+}
+
+void DialogListeners::startListenersOnly() {
+    if (const auto error = Engine::ListenerService::StartListenersOnly()) QMessageBox::warning(this, tr("Listeners"), error->message);
 }
 
 void DialogListeners::add() {
