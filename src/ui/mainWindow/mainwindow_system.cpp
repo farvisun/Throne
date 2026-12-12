@@ -41,6 +41,7 @@
 
 #include "include/ui/app/dialog_update.h"
 #include "include/ui/group/dialog_manage_groups.h"
+#include "include/ui/setting/dialog_dev_proxy.h"
 #include "include/ui/setting/dialog_basic_settings.h"
 #include "include/ui/setting/dialog_integration.h"
 #include "include/ui/setting/dialog_manage_routes.h"
@@ -119,6 +120,10 @@ void MainWindow::on_menu_preset_settings_triggered() {
 
 void MainWindow::on_menu_otp_manager_triggered() {
     USE_DIALOG(DialogOtpManager)
+}
+
+void MainWindow::on_menu_dev_proxy_triggered() {
+    (new DialogDevProxy(this))->show();
 }
 
 void MainWindow::on_menu_listeners_triggered() {

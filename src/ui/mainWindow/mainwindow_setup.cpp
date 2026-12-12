@@ -35,6 +35,7 @@
 #include "include/sys/UrlScheme.hpp"
 
 #include "include/ui/app/dialog_about.h"
+#include "include/ui/setting/dialog_dev_proxy.h"
 #include "include/ui/setting/ThemeManager.hpp"
 #include "include/ui/setting/Icon.hpp"
 #include "include/ui/setting/dialog_compound_test.h"
@@ -342,6 +343,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->menuRouting_Menu->installEventFilter(this);
     ui->toolButton_testing->setMenu(ui->menuTesting);
     ui->toolButton_tools->setMenu(ui->menuTools);
+    connect(ui->menu_terminal_proxy, &QMenu::aboutToShow, this,
+            [this] { FillTerminalProxyMenu(ui->menu_terminal_proxy, ProxyEndpoints::Available()); });
     ui->toolButton_program->installEventFilter(this);
 
     // Flat buttons that only frame on hover, as in a native toolbar. Each opens its menu on click, so no arrow is drawn: under

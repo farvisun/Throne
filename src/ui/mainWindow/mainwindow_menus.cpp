@@ -359,6 +359,8 @@ void MainWindow::setupTrayMenu() {
     auto *actOtpCodes = new QAction(tr("OTP codes"), trayMenu);
     connect(actOtpCodes, &QAction::triggered, this, [this]() { openTrayOtpCodes(); });
     trayMenu->addAction(actOtpCodes);
+    // The Tools submenu itself: it fills on show, so both places list the current ports.
+    trayMenu->addMenu(ui->menu_terminal_proxy);
     trayMenu->addAction(ui->actionShow_window);
     auto *preferencesMenu = trayMenu->addMenu(tr("Program"));
     preferencesMenu->addAction(ui->actionStart_with_system);

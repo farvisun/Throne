@@ -187,6 +187,8 @@ private slots:
 
     void on_menu_otp_manager_triggered();
 
+    void on_menu_dev_proxy_triggered();
+
     void on_menu_listeners_triggered();
 
     void on_menu_integration_settings_triggered();

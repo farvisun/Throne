@@ -1,5 +1,7 @@
 #include "include/ui/setting/dialog_listeners.h"
 
+#include "include/ui/setting/dialog_dev_proxy.h"
+
 #include <QApplication>
 #include <QCheckBox>
 #include <QClipboard>
@@ -148,6 +150,13 @@ DialogListeners::DialogListeners(QWidget *parent) : QDialog(parent) {
     });
     copyMenu->addAction(tr("HTTP URL"), this, [this] {
         if (const auto listener = selected()) QApplication::clipboard()->setText(listener->ProxyUrl(QStringLiteral("http")));
+    });
+    copyMenu->addSeparator();
+    auto *terminalMenu = copyMenu->addMenu(tr("For a terminal"));
+    connect(terminalMenu, &QMenu::aboutToShow, this, [this, terminalMenu] {
+        QList<ProxyEndpoints::Endpoint> chosen;
+        if (const auto listener = selected()) chosen << ProxyEndpoints::FromListener(*listener);
+        FillTerminalProxyMenu(terminalMenu, chosen);
     });
     copyButton->setMenu(copyMenu);
 

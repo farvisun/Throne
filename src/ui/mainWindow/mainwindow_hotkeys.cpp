@@ -184,6 +184,7 @@ void MainWindow::setActionsData()
     ui->actionCompound_Test_Selected->setData(QString("m65"));
     ui->actionCompound_Test_Group->setData(QString("m66"));
     ui->menu_listeners->setData(QString("m67"));
+    ui->menu_dev_proxy->setData(QString("m68"));
 }
 
 QList<QAction*> MainWindow::getActionsForShortcut()

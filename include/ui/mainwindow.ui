@@ -745,7 +745,15 @@
     <addaction name="menu_open_dashboard"/>
     <addaction name="actionSpeedtest_Current"/>
     <addaction name="separator"/>
+    <widget class="QMenu" name="menu_terminal_proxy">
+     <property name="title">
+      <string>Copy proxy for terminal</string>
+     </property>
+    </widget>
     <addaction name="menu_otp_manager"/>
+    <addaction name="separator"/>
+    <addaction name="menu_terminal_proxy"/>
+    <addaction name="menu_dev_proxy"/>
     <addaction name="separator"/>
     <addaction name="actionTraffic_Stats"/>
    </widget>
@@ -1034,6 +1042,11 @@
   <action name="menu_otp_manager">
    <property name="text">
     <string>OTP Manager</string>
+   </property>
+  </action>
+  <action name="menu_dev_proxy">
+   <property name="text">
+    <string>Developer tools proxy</string>
    </property>
   </action>
   <action name="actionRestart_Program">

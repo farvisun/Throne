@@ -116,6 +116,10 @@ set(PROJECT_SOURCES
         src/global/OtpPlaceholder.cpp
         include/global/OtpPasswordMode.hpp
         src/global/OtpPasswordMode.cpp
+        include/global/ProxyEndpoints.hpp
+        src/global/ProxyEndpoints.cpp
+        include/global/DevToolProxy.hpp
+        src/global/DevToolProxy.cpp
         include/global/VpnCredentialOverride.hpp
         src/global/VpnCredentialOverride.cpp
         include/global/RunningProfiles.hpp
@@ -441,6 +445,8 @@ set(PROJECT_SOURCES
 
         src/ui/setting/dialog_manage_routes.cpp
         src/ui/setting/dialog_listeners.cpp
+        include/ui/setting/dialog_dev_proxy.h
+        src/ui/setting/dialog_dev_proxy.cpp
         include/ui/setting/dialog_listeners.h
         include/ui/setting/dialog_manage_routes.h
         include/ui/setting/dialog_manage_routes.ui
