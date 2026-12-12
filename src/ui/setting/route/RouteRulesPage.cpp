@@ -1,5 +1,7 @@
 #include "include/ui/setting/route/RouteRulesPage.h"
 
+#include "include/ui/setting/route/RouteFlowMap.h"
+
 #include "include/ui/setting/route/RouteEditorCommon.h"
 #include "include/ui/setting/route/RouteEndpointPanel.h"
 #include "include/ui/setting/route/RouteQuickLists.h"
@@ -159,9 +161,14 @@ RouteRulesPage::RouteRulesPage(std::shared_ptr<Configs::RouteProfile> routeProfi
     detailLayout->addWidget(stack);
     placeholder = new QWidget(stack);
     auto* placeholderLayout = new QVBoxLayout(placeholder);
-    auto* placeholderText = rulesPageLabel(tr("Select a rule to edit it."), placeholder, true, 1.0);
+    placeholderLayout->setContentsMargins(0, 0, 0, 0);
+    placeholderLayout->setSpacing(8);
+    flowMap = new RouteFlowMap(profile, placeholder);
+    placeholderLayout->addWidget(flowMap);
+    auto* placeholderText = rulesPageLabel(tr("Select a rule, in the list or the map, to edit it."), placeholder, true, 1.0);
     placeholderText->setAlignment(Qt::AlignCenter);
     placeholderLayout->addWidget(placeholderText);
+    placeholderLayout->addStretch(1);
     ruleEditor = new RouteRuleEditor(stack);
     quickListEditor = new QuickListEditor(profile, stack);
     endpointPanel = new EndpointRulePanel(profile, stack);
@@ -190,6 +197,10 @@ RouteRulesPage::RouteRulesPage(std::shared_ptr<Configs::RouteProfile> routeProfi
     connect(list, &RouteRuleList::toggleRequested, this, [this](int row) { setRowDisabled(row, !rowDisabled(row)); });
     connect(list, &RouteRuleList::deleteRequested, this, [this] { deleteRow(list->selectedRow()); });
     connect(list, &RouteRuleList::menuRequested, this, &RouteRulesPage::showRowMenu);
+    connect(flowMap, &RouteFlowMap::rowClicked, this, [this](int row) {
+        if (!list->isRowShown(row)) filterEdit->clear();
+        list->setSelectedRow(row);
+    });
     connect(ruleEditor, &RouteRuleEditor::changed, this, [this] { rowEdited(rowOf(ruleEditor->rule())); });
     connect(quickListEditor, &QuickListEditor::changed, this, &RouteRulesPage::scheduleQuickListRebuild);
     connect(endpointPanel, &EndpointRulePanel::openEndpointsRequested, this, &RouteRulesPage::openEndpointsRequested);
@@ -206,6 +217,7 @@ void RouteRulesPage::reload() {
 
 void RouteRulesPage::setDefaultOutbound(int outboundID) {
     list->setDefaultOutbound(outboundID);
+    flowMap->setDefaultOutbound(outboundID);
 }
 
 void RouteRulesPage::selectRule(const std::shared_ptr<Configs::RouteRule>& rule) {
@@ -311,6 +323,7 @@ void RouteRulesPage::onRowSelected(int row) {
     selected = rule;
     if (rule == nullptr) {
         ruleEditor->setRule(nullptr);
+        flowMap->refresh();
         showPage(placeholder);
     } else {
         const RouteEditor::Row current = rows.at(row);

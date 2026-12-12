@@ -535,6 +535,8 @@ set(PROJECT_SOURCES
         src/ui/setting/route/RouteEditorWidgets.cpp
         include/ui/setting/route/RouteEditorWidgets.h
         src/ui/setting/route/RouteRulesPage.cpp
+        include/ui/setting/route/RouteFlowMap.h
+        src/ui/setting/route/RouteFlowMap.cpp
         include/ui/setting/route/RouteRulesPage.h
         src/ui/setting/route/RouteRuleList.cpp
         include/ui/setting/route/RouteRuleList.h

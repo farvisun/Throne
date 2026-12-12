@@ -15,6 +15,7 @@ class QStackedWidget;
 class QuickListEditor;
 class RouteRuleEditor;
 class RouteRuleList;
+class RouteFlowMap;
 
 // The Rules tab: every rule in the order sing-box checks them, with the selected row's editor beside the list.
 class RouteRulesPage : public QWidget {
@@ -90,6 +91,7 @@ private:
     QuickListEditor* quickListEditor = nullptr;
     EndpointRulePanel* endpointPanel = nullptr;
     QWidget* placeholder = nullptr;
+    RouteFlowMap* flowMap = nullptr;
     bool quickListRebuildQueued = false;
     std::shared_ptr<Configs::RouteRule> quickListEdited;
 };
