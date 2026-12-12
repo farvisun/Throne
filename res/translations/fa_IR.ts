@@ -5042,6 +5042,22 @@ Error: %2</source>
         <source>Listeners</source>
         <translation>شنونده‌ها</translation>
     </message>
+    <message>
+        <source>%1 (for %2)</source>
+        <translation>%1 (برای %2)</translation>
+    </message>
+    <message>
+        <source>Also connected %1, for %2</source>
+        <translation>%1 هم وصل شد، برای %2</translation>
+    </message>
+    <message>
+        <source>Also connected:</source>
+        <translation>همچنین وصل:</translation>
+    </message>
+    <message>
+        <source>Listeners:</source>
+        <translation>شنونده‌ها:</translation>
+    </message>
 </context>
 <context>
     <name>ProfilesTableFilterHeader</name>
@@ -5087,6 +5103,10 @@ Error: %2</source>
     <message>
         <source>The network was down during the test, so it says nothing about this profile.</source>
         <translation>هنگام تست شبکه قطع بود، پس نتیجه چیزی درباره این نمایه نمی‌گوید.</translation>
+    </message>
+    <message>
+        <source>Connected too: carries the traffic of %1</source>
+        <translation>همزمان وصل است: ترافیک %1 را می‌برد</translation>
     </message>
 </context>
 <context>
@@ -5288,6 +5308,14 @@ Error: %2</source>
     <message>
         <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
         <translation>مقصد شنونده «%1» یک انتخابگر خودکار است که فعلاً فقط قابل اجرا است</translation>
+    </message>
+    <message>
+        <source>routing profile endpoint</source>
+        <translation>نقطه پایانی پروفایل مسیریابی</translation>
+    </message>
+    <message>
+        <source>routing rules</source>
+        <translation>قوانین مسیریابی</translation>
     </message>
 </context>
 <context>
@@ -9313,6 +9341,26 @@ Remove that endpoint from this routing profile as well?</source>
         <source>No such listener</source>
         <translation>چنین شنونده‌ای وجود ندارد</translation>
     </message>
+    <message>
+        <source>A profile is already connected; the listeners run with it.</source>
+        <translation>یک پروفایل از قبل وصل است؛ شنونده‌ها همراه آن اجرا می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Could not create the direct profile</source>
+        <translation>ساخت پروفایل مستقیم ممکن نشد</translation>
+    </message>
+    <message>
+        <source>There is no group to add the direct profile to</source>
+        <translation>گروهی برای افزودن پروفایل مستقیم وجود ندارد</translation>
+    </message>
+    <message>
+        <source>Throne is not ready yet</source>
+        <translation>Throne هنوز آماده نیست</translation>
+    </message>
+    <message>
+        <source>Turn on a listener first.</source>
+        <translation>ابتدا یک شنونده را روشن کنید.</translation>
+    </message>
 </context>
 <context>
     <name>DialogListeners</name>
@@ -9411,6 +9459,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Delete listener &quot;%1&quot;?</source>
         <translation>شنونده «%1» حذف شود؟</translation>
+    </message>
+    <message>
+        <source>Start listeners only</source>
+        <translation>فقط شنونده‌ها را اجرا کن</translation>
+    </message>
+    <message>
+        <source>Runs the listeners without connecting a proxy profile: everything else, the main port included, goes out directly through the &quot;%1&quot; profile.</source>
+        <translation>شنونده‌ها را بدون وصل کردن پروفایل پراکسی اجرا می‌کند: بقیه ترافیک، از جمله پورت اصلی، مستقیم از طریق پروفایل «%1» خارج می‌شود.</translation>
     </message>
 </context>
 <context>

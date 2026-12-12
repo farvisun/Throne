@@ -10082,6 +10082,22 @@ Error: %2</source>
         <source>Listeners</source>
         <translation>Слушатели</translation>
     </message>
+    <message>
+        <source>%1 (for %2)</source>
+        <translation>%1 (для %2)</translation>
+    </message>
+    <message>
+        <source>Also connected %1, for %2</source>
+        <translation>Также подключён %1, для %2</translation>
+    </message>
+    <message>
+        <source>Also connected:</source>
+        <translation>Также подключены:</translation>
+    </message>
+    <message>
+        <source>Listeners:</source>
+        <translation>Слушатели:</translation>
+    </message>
 </context>
 <context>
     <name>OtpItem</name>
@@ -10170,6 +10186,10 @@ Error: %2</source>
     <message>
         <source>The network was down during the test, so it says nothing about this profile.</source>
         <translation>Во время теста сеть была недоступна, поэтому о профиле ничего не известно.</translation>
+    </message>
+    <message>
+        <source>Connected too: carries the traffic of %1</source>
+        <translation>Также подключён: несёт трафик %1</translation>
     </message>
 </context>
 <context>
@@ -11989,6 +12009,14 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
         <translation>Слушатель «%1» направлен на автовыбор, который пока можно только запустить</translation>
+    </message>
+    <message>
+        <source>routing profile endpoint</source>
+        <translation>конечная точка профиля маршрутизации</translation>
+    </message>
+    <message>
+        <source>routing rules</source>
+        <translation>правила маршрутизации</translation>
     </message>
 </context>
 <context>
@@ -18157,6 +18185,26 @@ Remove that endpoint from this routing profile as well?</source>
         <source>No such listener</source>
         <translation>Такого слушателя нет</translation>
     </message>
+    <message>
+        <source>A profile is already connected; the listeners run with it.</source>
+        <translation>Профиль уже подключён; слушатели работают вместе с ним.</translation>
+    </message>
+    <message>
+        <source>Could not create the direct profile</source>
+        <translation>Не удалось создать прямой профиль</translation>
+    </message>
+    <message>
+        <source>There is no group to add the direct profile to</source>
+        <translation>Нет группы, в которую можно добавить прямой профиль</translation>
+    </message>
+    <message>
+        <source>Throne is not ready yet</source>
+        <translation>Throne ещё не готов</translation>
+    </message>
+    <message>
+        <source>Turn on a listener first.</source>
+        <translation>Сначала включите слушателя.</translation>
+    </message>
 </context>
 <context>
     <name>DialogListeners</name>
@@ -18255,6 +18303,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Delete listener &quot;%1&quot;?</source>
         <translation>Удалить слушателя «%1»?</translation>
+    </message>
+    <message>
+        <source>Start listeners only</source>
+        <translation>Запустить только слушателей</translation>
+    </message>
+    <message>
+        <source>Runs the listeners without connecting a proxy profile: everything else, the main port included, goes out directly through the &quot;%1&quot; profile.</source>
+        <translation>Запускает слушателей без подключения прокси-профиля: остальной трафик, включая основной порт, идёт напрямую через профиль «%1».</translation>
     </message>
 </context>
 <context>

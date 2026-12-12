@@ -9994,6 +9994,22 @@ Error: %2</source>
         <source>Listeners</source>
         <translation>监听器</translation>
     </message>
+    <message>
+        <source>%1 (for %2)</source>
+        <translation>%1（用于 %2）</translation>
+    </message>
+    <message>
+        <source>Also connected %1, for %2</source>
+        <translation>同时连接 %1，用于 %2</translation>
+    </message>
+    <message>
+        <source>Also connected:</source>
+        <translation>同时连接：</translation>
+    </message>
+    <message>
+        <source>Listeners:</source>
+        <translation>监听器：</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -10141,6 +10157,10 @@ Error: %2</source>
     <message>
         <source>The network was down during the test, so it says nothing about this profile.</source>
         <translation>测试期间网络不可用，因此无法判断此配置档的状态。</translation>
+    </message>
+    <message>
+        <source>Connected too: carries the traffic of %1</source>
+        <translation>同时连接：承载 %1 的流量</translation>
     </message>
 </context>
 <context>
@@ -11952,6 +11972,14 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     <message>
         <source>Listener &quot;%1&quot; targets an auto selector, which can only be started for now</source>
         <translation>监听器“%1”的目标是自动选择器，目前只能直接启动</translation>
+    </message>
+    <message>
+        <source>routing profile endpoint</source>
+        <translation>路由配置端点</translation>
+    </message>
+    <message>
+        <source>routing rules</source>
+        <translation>路由规则</translation>
     </message>
 </context>
 <context>
@@ -18005,6 +18033,26 @@ Remove that endpoint from this routing profile as well?</source>
         <source>No such listener</source>
         <translation>没有该监听器</translation>
     </message>
+    <message>
+        <source>A profile is already connected; the listeners run with it.</source>
+        <translation>已有配置处于连接状态；监听器会随其运行。</translation>
+    </message>
+    <message>
+        <source>Could not create the direct profile</source>
+        <translation>无法创建直连配置</translation>
+    </message>
+    <message>
+        <source>There is no group to add the direct profile to</source>
+        <translation>没有可添加直连配置的分组</translation>
+    </message>
+    <message>
+        <source>Throne is not ready yet</source>
+        <translation>Throne 尚未就绪</translation>
+    </message>
+    <message>
+        <source>Turn on a listener first.</source>
+        <translation>请先启用一个监听器。</translation>
+    </message>
 </context>
 <context>
     <name>DialogListeners</name>
@@ -18103,6 +18151,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Delete listener &quot;%1&quot;?</source>
         <translation>删除监听器“%1”？</translation>
+    </message>
+    <message>
+        <source>Start listeners only</source>
+        <translation>仅启动监听器</translation>
+    </message>
+    <message>
+        <source>Runs the listeners without connecting a proxy profile: everything else, the main port included, goes out directly through the &quot;%1&quot; profile.</source>
+        <translation>不连接代理配置，仅运行监听器：其余流量（包括主端口）都通过“%1”配置直接发出。</translation>
     </message>
 </context>
 <context>
