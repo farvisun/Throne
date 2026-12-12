@@ -281,6 +281,21 @@ namespace Configs {
             return true;
         }
 
+        // An auto selector a listener goes through runs as a group of its own next to the started profile's. Its group may not
+        // wrap it in hops, which only the started profile's chain can build. Returns why it cannot run, empty when it runs.
+        QString addListenerSelector(BuildContext &ctx, const std::shared_ptr<Profile> &selectorEnt) {
+            auto &routing = ctx.prerequisites.routing;
+            if (routing.outboundMap.contains(selectorEnt->id)) return {};
+            if (!SelectorRunsUnwrapped(selectorEnt)) return QObject::tr("its group puts a front or landing proxy around the auto selector");
+            const auto plan = selectorPlan(ctx, selectorEnt);
+            if (!plan.error.isEmpty()) return plan.error;
+            if (proxyPathUsesXray(ctx, selectorEnt)) ctx.proxyUsesXray = true;
+            const QString tag = tags::listenerSelectorPrefix + QString::number(selectorEnt->id);
+            routing.outboundMap[selectorEnt->id] = tag;
+            routing.listenerSelectors << RoutingDeps::ListenerSelector{selectorEnt, tag};
+            return {};
+        }
+
         // Checks the enabled listeners and gives each target an outbound; the started profile's own target is "proxy".
         bool resolveListeners(BuildContext &ctx, int &suffix) {
             const auto listeners = dataManager->listenersRepo->GetEnabledListeners();
@@ -310,16 +325,22 @@ namespace Configs {
                 if (target->id == ctx.ent->id) {
                     outboundTag = tags::proxy;
                 } else {
+                    // Like a deleted target: the listener sits out, the started profile still connects.
+                    QString unusable;
                     if ((target->outbound != nullptr && target->outbound->IsExtraCore()) || isCustomFullConfig(target)) {
-                        ctx.error = QObject::tr("Listener \"%1\" targets %2, which uses an extra core or is a custom full config; such a profile can only be started")
-                                        .arg(name, target->outbound != nullptr ? target->outbound->DisplayTypeAndName() : QString::number(target->id));
+                        unusable = QObject::tr("it uses an extra core or is a custom full config");
+                    } else if (chainSelectorHop(target) != nullptr) {
+                        unusable = QObject::tr("it is a chain that holds an auto selector");
+                    } else if (target->type == "autoselector") {
+                        unusable = addListenerSelector(ctx, target);
+                    } else if (!addAuxOutbound(ctx, target->id, suffix)) {
                         return false;
                     }
-                    if (target->type == "autoselector" || chainSelectorHop(target) != nullptr) {
-                        ctx.error = QObject::tr("Listener \"%1\" targets an auto selector, which can only be started for now").arg(name);
-                        return false;
+                    if (!unusable.isEmpty()) {
+                        MW_show_log(QObject::tr("Listener \"%1\" is skipped: %2 can only be started, not used by a listener, because %3.")
+                                        .arg(name, target->outbound != nullptr ? target->outbound->DisplayTypeAndName() : QString::number(target->id), unusable));
+                        continue;
                     }
-                    if (!addAuxOutbound(ctx, target->id, suffix)) return false;
                     outboundTag = ctx.prerequisites.routing.outboundMap.at(target->id);
                     ctx.result->liveProfiles[target->id] << QObject::tr("listener \"%1\"").arg(name);
                 }

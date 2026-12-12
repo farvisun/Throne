@@ -103,6 +103,10 @@ namespace Configs
     // True when every group the selector tracks is gid: its members are then tested behind that group's front proxy too.
     bool SelectorDrawsOnlyFrom(const std::shared_ptr<Profile> &selectorEnt, int gid);
 
+    // True when the selector's group puts no hop around the selector as a whole: no landing proxy, and a front proxy only
+    // when the selector draws from that group alone (its members then carry the front themselves).
+    bool SelectorRunsUnwrapped(const std::shared_ptr<Profile> &selectorEnt);
+
     // A started selector whose members dial through fixed hops their own tests leave out, so a direct test says nothing about them.
     bool SelectorBehindHops(const std::shared_ptr<Profile> &ent);
 }

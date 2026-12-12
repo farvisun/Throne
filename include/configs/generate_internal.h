@@ -60,6 +60,8 @@ namespace Configs {
             constexpr auto testXrayFullPrefix = "xrayfull";
             constexpr auto bridgePrefix = "bridge";
             constexpr auto listenerPrefix = "listener-";
+            // A listener's auto selector group; its members are "<tag>-pool-<n>-<hop>".
+            constexpr auto listenerSelectorPrefix = "listener-selector-";
         }
 
         // -------------------------------------------------- prefixed selectors
@@ -123,6 +125,12 @@ namespace Configs {
                 int listenerID = -1;
             };
             QList<ListenerRoute> listeners;
+            // Auto selectors a listener goes through, each built as its own group under tag.
+            struct ListenerSelector {
+                std::shared_ptr<Profile> profile;
+                QString tag;
+            };
+            QList<ListenerSelector> listenerSelectors;
             // AdBlock is on and the route section defines its rule-set, so DNS rules may name it too.
             bool adblock = false;
         };

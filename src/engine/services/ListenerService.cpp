@@ -3,6 +3,7 @@
 #include <QCoreApplication>
 #include <QHostAddress>
 
+#include "include/configs/AutoSelectorPlan.h"
 #include "include/configs/outbounds/custom.h"
 #include "include/database/DatabaseManager.h"
 #include "include/database/GroupsRepo.h"
@@ -55,7 +56,10 @@ namespace Engine::ListenerService {
                                 target->Custom()->type == Configs::Custom::CustomFullConfig;
         if (target->outbound->IsExtraCore() || fullConfig)
             return QCoreApplication::translate("ListenerService", "A profile that uses an extra core or is a full config cannot be a listener's target.");
-        if (target->type == QLatin1String("autoselector")) return QCoreApplication::translate("ListenerService", "An auto selector cannot be a listener's target yet.");
+        if (target->type == QLatin1String("chain") && Configs::RunningSelectorOf(target) != nullptr)
+            return QCoreApplication::translate("ListenerService", "A chain that holds an auto selector cannot be a listener's target.");
+        if (target->type == QLatin1String("autoselector") && !Configs::SelectorRunsUnwrapped(target))
+            return QCoreApplication::translate("ListenerService", "This auto selector's group puts a front or landing proxy around it, so it can only be started.");
         return {};
     }
 

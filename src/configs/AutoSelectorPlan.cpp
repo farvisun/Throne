@@ -571,6 +571,15 @@ namespace Configs
         return std::all_of(selector->gids.cbegin(), selector->gids.cend(), [gid](int tracked) { return tracked == gid; });
     }
 
+    bool SelectorRunsUnwrapped(const std::shared_ptr<Profile> &selectorEnt)
+    {
+        if (selectorEnt == nullptr) return false;
+        const auto group = dataManager->groupsRepo->GetGroup(selectorEnt->gid);
+        if (group == nullptr) return true;
+        if (group->landing_proxy_id >= 0) return false;
+        return group->front_proxy_id < 0 || SelectorDrawsOnlyFrom(selectorEnt, group->id);
+    }
+
     bool SelectorBehindHops(const std::shared_ptr<Profile> &ent)
     {
         const auto selector = RunningSelectorOf(ent);

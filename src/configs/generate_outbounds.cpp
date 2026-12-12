@@ -112,6 +112,10 @@ namespace Configs {
             bool *headsResolveViaDns = nullptr;
             // The group whose landing (and, with an upstream, front) already wraps the whole selector.
             int outerGid = -1;
+            // Members are "<poolPrefix>-<n>-<hop>"; a second selector in the same config needs its own.
+            QString poolPrefix = tags::poolChainPrefix;
+            // Run beside the started profile (a listener's): the selector monitor and controller follow only the started one.
+            bool auxiliary = false;
         };
 
         QString buildAutoSelectorGroup(BuildContext &ctx, const std::shared_ptr<Profile> &selectorEnt, const SelectorGroupRequest &req)
@@ -207,7 +211,7 @@ namespace Configs {
 
                 auto out = buildOutboundChain(ctx, {
                     .hopIDs = hopIDs,
-                    .prefix = hopTag(tags::poolChainPrefix, idx),
+                    .prefix = hopTag(req.poolPrefix, idx),
                     .singToXrayPort = singToXrayPort,
                     .xrayToSingPort = xrayToSingPort,
                     .xrayFullConfigPort = xrayFullConfigPort,
@@ -313,7 +317,7 @@ namespace Configs {
             if (selector->passive)
                 groupObject["passive"] = QJsonObject{{"enabled", true}, {"site_memory", Int2String(autoSelector::kSiteMemoryMins) + "m"}};
             ctx.outbounds.append(groupObject);
-            ctx.result->autoSelectors.append(info);
+            if (!req.auxiliary) ctx.result->autoSelectors.append(info);
             return groupTag;
         }
 
@@ -517,6 +521,12 @@ namespace Configs {
                 }
                 if (out.traffic) ctx.result->chainGroups.append(*out.traffic);
                 routeSuffix += static_cast<int>(routeGroup.hopIDs.size());
+            }
+
+            for (const auto &[selectorEnt, tag] : ctx.prerequisites.routing.listenerSelectors) {
+                buildAutoSelectorGroup(ctx, selectorEnt, {.groupTag = tag, .poolPrefix = tag + "-" + tags::poolChainPrefix, .auxiliary = true});
+                if (!ctx.error.isEmpty()) return;
+                ctx.result->outboundNames.insert(tag, profileDisplayName(selectorEnt));
             }
 
             // preferred_by resolves an endpoint out of the endpoint manager, so nothing detours into these.
