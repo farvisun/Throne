@@ -1645,6 +1645,57 @@ Included: %2</source>
     </message>
 </context>
 <context>
+    <name>DialogEditBackups</name>
+    <message>
+        <source>A profile cannot be its own backup.</source>
+        <translation>配置不能作为自己的备用。</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Add at least one backup.</source>
+        <translation>请至少添加一个备用。</translation>
+    </message>
+    <message>
+        <source>Add backups</source>
+        <translation>添加备用</translation>
+    </message>
+    <message>
+        <source>Backups</source>
+        <translation>备用</translation>
+    </message>
+    <message>
+        <source>Edit backups</source>
+        <translation>编辑备用</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Pick the profile to watch.</source>
+        <translation>请选择要监视的配置。</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>配置</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>The first backup that passes its own test takes over; the others wait their turn.</source>
+        <translation>第一个通过自身测试的备用将接管；其余的按顺序等待。</translation>
+    </message>
+</context>
+<context>
     <name>DialogEditGroup</name>
     <message>
         <source>Edit Group</source>
@@ -3165,6 +3216,85 @@ Included: %2</source>
     <message>
         <source>No longer running</source>
         <translation>不再运行</translation>
+    </message>
+</context>
+<context>
+    <name>DialogFailover</name>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>%1 is down; %2 stands in for it.</source>
+        <translation>%1 已不可用；%2 正在替代它。</translation>
+    </message>
+    <message>
+        <source>(deleted profile)</source>
+        <translation>（已删除的配置）</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Add backups to a profile to watch it.</source>
+        <translation>为配置添加备用即可监视它。</translation>
+    </message>
+    <message>
+        <source>Backups</source>
+        <translation>备用</translation>
+    </message>
+    <message>
+        <source>Backups, in order</source>
+        <translation>备用（按顺序）</translation>
+    </message>
+    <message>
+        <source>Check every</source>
+        <translation>检查间隔</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Every watched profile is in use as configured.</source>
+        <translation>所有被监视的配置均按设置使用中。</translation>
+    </message>
+    <message>
+        <source>Failover</source>
+        <translation>故障转移</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>配置</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Switch after failed checks in a row</source>
+        <translation>连续检查失败次数后切换</translation>
+    </message>
+    <message>
+        <source>Switch back after it works for</source>
+        <translation>恢复正常多久后切回</translation>
+    </message>
+    <message>
+        <source>The watchdog is off.</source>
+        <translation>监视已关闭。</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>输入以搜索配置</translation>
+    </message>
+    <message>
+        <source>Watch connections and switch to a backup when one goes down</source>
+        <translation>监视连接，在其不可用时切换到备用</translation>
+    </message>
+    <message>
+        <source>When a profile that has backups stops working while connected, its first working backup takes over: the started profile is switched, a listener or routing rule goes through the backup. The profile is put back once it works again. A local network outage does not count.</source>
+        <translation>连接期间，若有备用的配置失效，第一个可用的备用会接管：已启动的配置会被切换，监听器或路由规则改走备用。配置恢复后会切回。本地网络中断不计入。</translation>
     </message>
 </context>
 <context>
@@ -8413,6 +8543,33 @@ Close without saving?</source>
     </message>
 </context>
 <context>
+    <name>Engine::FailoverController</name>
+    <message>
+        <source>%1 is down, using %2.</source>
+        <translation>%1 不可用，改用 %2。</translation>
+    </message>
+    <message>
+        <source>%1 works again; switching back to it.</source>
+        <translation>%1 已恢复，切回该配置。</translation>
+    </message>
+    <message>
+        <source>Failover</source>
+        <translation>故障转移</translation>
+    </message>
+    <message>
+        <source>[Failover] %1</source>
+        <translation>[故障转移] %1</translation>
+    </message>
+    <message>
+        <source>[Failover] %1 failed its check (%2/%3).</source>
+        <translation>[故障转移] %1 检查失败（%2/%3）。</translation>
+    </message>
+    <message>
+        <source>[Failover] %1 is down and no backup of %2 works; keeping it.</source>
+        <translation>[故障转移] %1 不可用，且 %2 的备用都不可用；保持不变。</translation>
+    </message>
+</context>
+<context>
     <name>Engine::SceneService</name>
     <message>
         <source>&quot;Listeners only&quot; needs at least one listener on.</source>
@@ -10561,6 +10718,10 @@ Error: %2</source>
         <source>[Scene] Not applied: %1</source>
         <translation>[场景] 未应用：%1</translation>
     </message>
+    <message>
+        <source>Failover</source>
+        <translation>故障转移</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -12546,6 +12707,10 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     <message>
         <source>its group puts a front or landing proxy around the auto selector</source>
         <translation>其分组为自动选择器加了前置或落地代理</translation>
+    </message>
+    <message>
+        <source>backup for %1</source>
+        <translation>%1 的备用</translation>
     </message>
 </context>
 <context>

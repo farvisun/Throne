@@ -391,6 +391,57 @@ Outbound: %4</translation>
     </message>
 </context>
 <context>
+    <name>DialogEditBackups</name>
+    <message>
+        <source>A profile cannot be its own backup.</source>
+        <translation>Профиль не может быть резервом самого себя.</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Add at least one backup.</source>
+        <translation>Добавьте хотя бы один резерв.</translation>
+    </message>
+    <message>
+        <source>Add backups</source>
+        <translation>Добавить резервы</translation>
+    </message>
+    <message>
+        <source>Backups</source>
+        <translation>Резервы</translation>
+    </message>
+    <message>
+        <source>Edit backups</source>
+        <translation>Изменить резервы</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Вниз</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Вверх</translation>
+    </message>
+    <message>
+        <source>Pick the profile to watch.</source>
+        <translation>Выберите профиль для наблюдения.</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Профиль</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Убрать</translation>
+    </message>
+    <message>
+        <source>The first backup that passes its own test takes over; the others wait their turn.</source>
+        <translation>Заменяет первый резерв, прошедший собственную проверку; остальные ждут своей очереди.</translation>
+    </message>
+</context>
+<context>
     <name>DialogEditScene</name>
     <message>
         <source>Connection</source>
@@ -479,6 +530,85 @@ Outbound: %4</translation>
     <message>
         <source>Type to search profiles</source>
         <translation>Введите для поиска профилей</translation>
+    </message>
+</context>
+<context>
+    <name>DialogFailover</name>
+    <message>
+        <source> s</source>
+        <translation> с</translation>
+    </message>
+    <message>
+        <source>%1 is down; %2 stands in for it.</source>
+        <translation>%1 недоступен; вместо него работает %2.</translation>
+    </message>
+    <message>
+        <source>(deleted profile)</source>
+        <translation>(удалённый профиль)</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Add backups to a profile to watch it.</source>
+        <translation>Добавьте профилю резервы, чтобы за ним следить.</translation>
+    </message>
+    <message>
+        <source>Backups</source>
+        <translation>Резервы</translation>
+    </message>
+    <message>
+        <source>Backups, in order</source>
+        <translation>Резервы, по порядку</translation>
+    </message>
+    <message>
+        <source>Check every</source>
+        <translation>Проверять каждые</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Every watched profile is in use as configured.</source>
+        <translation>Все наблюдаемые профили используются как настроено.</translation>
+    </message>
+    <message>
+        <source>Failover</source>
+        <translation>Резервирование</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Профиль</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Убрать</translation>
+    </message>
+    <message>
+        <source>Switch after failed checks in a row</source>
+        <translation>Переключать после неудачных проверок подряд</translation>
+    </message>
+    <message>
+        <source>Switch back after it works for</source>
+        <translation>Возвращать, когда работает в течение</translation>
+    </message>
+    <message>
+        <source>The watchdog is off.</source>
+        <translation>Наблюдение выключено.</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>Введите для поиска профилей</translation>
+    </message>
+    <message>
+        <source>Watch connections and switch to a backup when one goes down</source>
+        <translation>Следить за подключениями и переключаться на резерв при сбое</translation>
+    </message>
+    <message>
+        <source>When a profile that has backups stops working while connected, its first working backup takes over: the started profile is switched, a listener or routing rule goes through the backup. The profile is put back once it works again. A local network outage does not count.</source>
+        <translation>Если профиль с резервами перестаёт работать во время подключения, его заменяет первый рабочий резерв: запущенный профиль переключается, слушатель или правило маршрутизации идут через резерв. Когда профиль снова работает, он возвращается. Сбой локальной сети не учитывается.</translation>
     </message>
 </context>
 <context>
@@ -8493,6 +8623,33 @@ Close without saving?</source>
     </message>
 </context>
 <context>
+    <name>Engine::FailoverController</name>
+    <message>
+        <source>%1 is down, using %2.</source>
+        <translation>%1 недоступен, используется %2.</translation>
+    </message>
+    <message>
+        <source>%1 works again; switching back to it.</source>
+        <translation>%1 снова работает; переключение обратно.</translation>
+    </message>
+    <message>
+        <source>Failover</source>
+        <translation>Резервирование</translation>
+    </message>
+    <message>
+        <source>[Failover] %1</source>
+        <translation>[Резервирование] %1</translation>
+    </message>
+    <message>
+        <source>[Failover] %1 failed its check (%2/%3).</source>
+        <translation>[Резервирование] %1 не прошёл проверку (%2/%3).</translation>
+    </message>
+    <message>
+        <source>[Failover] %1 is down and no backup of %2 works; keeping it.</source>
+        <translation>[Резервирование] %1 недоступен, и ни один резерв %2 не работает; оставлен как есть.</translation>
+    </message>
+</context>
+<context>
     <name>Engine::SceneService</name>
     <message>
         <source>&quot;Listeners only&quot; needs at least one listener on.</source>
@@ -10649,6 +10806,10 @@ Error: %2</source>
         <source>[Scene] Not applied: %1</source>
         <translation>[Сцена] Не применена: %1</translation>
     </message>
+    <message>
+        <source>Failover</source>
+        <translation>Резервирование</translation>
+    </message>
 </context>
 <context>
     <name>OtpItem</name>
@@ -12583,6 +12744,10 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>its group puts a front or landing proxy around the auto selector</source>
         <translation>его группа оборачивает автоселектор во front- или landing-прокси</translation>
+    </message>
+    <message>
+        <source>backup for %1</source>
+        <translation>резерв для %1</translation>
     </message>
 </context>
 <context>

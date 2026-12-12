@@ -190,6 +190,57 @@
     </message>
 </context>
 <context>
+    <name>DialogEditBackups</name>
+    <message>
+        <source>A profile cannot be its own backup.</source>
+        <translation>یک نمایه نمی‌تواند پشتیبان خودش باشد.</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Add at least one backup.</source>
+        <translation>دست‌کم یک پشتیبان اضافه کنید.</translation>
+    </message>
+    <message>
+        <source>Add backups</source>
+        <translation>افزودن پشتیبان</translation>
+    </message>
+    <message>
+        <source>Backups</source>
+        <translation>پشتیبان‌ها</translation>
+    </message>
+    <message>
+        <source>Edit backups</source>
+        <translation>ویرایش پشتیبان‌ها</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>پایین‌تر</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>بالاتر</translation>
+    </message>
+    <message>
+        <source>Pick the profile to watch.</source>
+        <translation>نمایه‌ای را که باید پایش شود انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>نمایه</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>The first backup that passes its own test takes over; the others wait their turn.</source>
+        <translation>اولین پشتیبانی که آزمون خودش را بگذراند جایگزین می‌شود؛ بقیه منتظر نوبت می‌مانند.</translation>
+    </message>
+</context>
+<context>
     <name>DialogEditIpList</name>
     <message>
         <source>Edit IP List</source>
@@ -449,6 +500,85 @@
     <message>
         <source>Type to search profiles</source>
         <translation>برای جستجوی نمایه‌ها بنویسید</translation>
+    </message>
+</context>
+<context>
+    <name>DialogFailover</name>
+    <message>
+        <source> s</source>
+        <translation> ثانیه</translation>
+    </message>
+    <message>
+        <source>%1 is down; %2 stands in for it.</source>
+        <translation>%1 از کار افتاده؛ %2 جای آن کار می‌کند.</translation>
+    </message>
+    <message>
+        <source>(deleted profile)</source>
+        <translation>(نمایهٔ حذف‌شده)</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Add backups to a profile to watch it.</source>
+        <translation>برای پایش یک نمایه، به آن پشتیبان اضافه کنید.</translation>
+    </message>
+    <message>
+        <source>Backups</source>
+        <translation>پشتیبان‌ها</translation>
+    </message>
+    <message>
+        <source>Backups, in order</source>
+        <translation>پشتیبان‌ها، به ترتیب</translation>
+    </message>
+    <message>
+        <source>Check every</source>
+        <translation>بررسی هر</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Every watched profile is in use as configured.</source>
+        <translation>همهٔ نمایه‌های پایش‌شده طبق تنظیمات در حال استفاده‌اند.</translation>
+    </message>
+    <message>
+        <source>Failover</source>
+        <translation>جایگزینی خودکار</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>نمایه</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Switch after failed checks in a row</source>
+        <translation>جابه‌جایی پس از چند بررسی ناموفق پشت‌سرهم</translation>
+    </message>
+    <message>
+        <source>Switch back after it works for</source>
+        <translation>بازگشت وقتی این مدت کار کند</translation>
+    </message>
+    <message>
+        <source>The watchdog is off.</source>
+        <translation>پایشگر خاموش است.</translation>
+    </message>
+    <message>
+        <source>Type to search profiles</source>
+        <translation>برای جستجوی نمایه‌ها بنویسید</translation>
+    </message>
+    <message>
+        <source>Watch connections and switch to a backup when one goes down</source>
+        <translation>پایش اتصال‌ها و جابه‌جایی به پشتیبان وقتی یکی از کار بیفتد</translation>
+    </message>
+    <message>
+        <source>When a profile that has backups stops working while connected, its first working backup takes over: the started profile is switched, a listener or routing rule goes through the backup. The profile is put back once it works again. A local network outage does not count.</source>
+        <translation>وقتی نمایه‌ای که پشتیبان دارد هنگام اتصال از کار بیفتد، اولین پشتیبان سالم جای آن را می‌گیرد: نمایهٔ اجراشده عوض می‌شود و شنونده یا قاعدهٔ مسیریابی از پشتیبان می‌گذرد. وقتی نمایه دوباره کار کند، به آن برگردانده می‌شود. قطعی شبکهٔ محلی حساب نمی‌شود.</translation>
     </message>
 </context>
 <context>
@@ -862,6 +992,33 @@
     <message>
         <source>Default</source>
         <translation>پیش‌فرض</translation>
+    </message>
+</context>
+<context>
+    <name>Engine::FailoverController</name>
+    <message>
+        <source>%1 is down, using %2.</source>
+        <translation>%1 از کار افتاد؛ از %2 استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>%1 works again; switching back to it.</source>
+        <translation>%1 دوباره کار می‌کند؛ به آن برگردانده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Failover</source>
+        <translation>جایگزینی خودکار</translation>
+    </message>
+    <message>
+        <source>[Failover] %1</source>
+        <translation>[جایگزینی] %1</translation>
+    </message>
+    <message>
+        <source>[Failover] %1 failed its check (%2/%3).</source>
+        <translation>[جایگزینی] %1 در بررسی ناموفق بود (%2/%3).</translation>
+    </message>
+    <message>
+        <source>[Failover] %1 is down and no backup of %2 works; keeping it.</source>
+        <translation>[جایگزینی] %1 از کار افتاده و هیچ پشتیبانی از %2 کار نمی‌کند؛ همان می‌ماند.</translation>
     </message>
 </context>
 <context>
@@ -1486,6 +1643,10 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
     <message>
         <source>`scramble` is a patched OpenVPN obfuscation that the OpenVPN endpoint does not implement, so the server would refuse every connection.</source>
         <translation>`scramble` یک مبهم‌سازی از OpenVPN وصله‌شده است که نقطهٔ پایانی OpenVPN آن را پیاده‌سازی نمی‌کند، بنابراین سرور همهٔ اتصال‌ها را رد می‌کرد.</translation>
+    </message>
+    <message>
+        <source>backup for %1</source>
+        <translation>پشتیبان %1</translation>
     </message>
 </context>
 <context>
@@ -5543,6 +5704,10 @@ Error: %2</source>
     <message>
         <source>[Scene] Not applied: %1</source>
         <translation>[صحنه] اعمال نشد: %1</translation>
+    </message>
+    <message>
+        <source>Failover</source>
+        <translation>جایگزینی خودکار</translation>
     </message>
 </context>
 <context>
