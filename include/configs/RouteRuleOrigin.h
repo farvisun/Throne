@@ -20,6 +20,10 @@ namespace Configs
         L3Bridge,
         TunnelGate,
         BlockFinal,
+        // A copy of a rule sending to "proxy", aimed at a listener's own target instead.
+        ListenerCopy,
+        // What a listener's traffic matching no rule takes in place of the route's final; name is the listener tag.
+        ListenerFinal,
     };
 
     // profileRule indexes RouteProfile::Rules, or a raw profile's rules array; name is the rule's name, or the aux tag for EndpointGate.

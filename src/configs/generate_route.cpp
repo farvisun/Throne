@@ -17,6 +17,7 @@
 
 #include "include/database/GroupsRepo.h"
 #include "include/database/IpListsRepo.h"
+#include "include/database/ListenersRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
 
@@ -64,6 +65,80 @@ namespace Configs {
                     rule.value("outbound").toString() == tags::direct) {
                     res.append(l3BridgeTwin(rule));
                     if (tracked) resOrigins.append({RouteRuleOriginKind::L3Bridge, origins[i].profileRule, origins[i].name});
+                }
+                res.append(rule);
+                if (tracked) resOrigins.append(origins[i]);
+            }
+            origins = tracked ? resOrigins : QList<RouteRuleOrigin>{};
+            return res;
+        }
+
+        // Keys of a route rule that say what to do, not what it matches.
+        bool isRuleActionKey(const QString &key) {
+            static const QSet<QString> keys = {
+                "action", "outbound", "override_address", "override_port", "network_strategy", "network_type",
+                "fallback_network_type", "fallback_delay", "udp_disable_domain_unmapping", "udp_connect", "udp_timeout",
+                "tls_fragment", "tls_fragment_fallback_delay", "tls_record_fragment", "tls_spoof", "tls_spoof_method",
+            };
+            return keys.contains(key);
+        }
+
+        // rule, narrowed to traffic that came in on inboundTag and sent to outboundTag instead.
+        QJsonObject listenerTwin(const QJsonObject &rule, const QString &inboundTag, const QString &outboundTag) {
+            // An inverted or logical rule would negate or misplace an added inbound key, so it is wrapped instead.
+            if (rule.value("invert").toBool() || rule.value("type").toString() == QLatin1String("logical")) {
+                QJsonObject match;
+                QJsonObject twin;
+                for (auto it = rule.begin(); it != rule.end(); ++it) {
+                    if (isRuleActionKey(it.key())) twin.insert(it.key(), it.value());
+                    else match.insert(it.key(), it.value());
+                }
+                twin["type"] = "logical";
+                twin["mode"] = "and";
+                twin["rules"] = QJsonArray{QJsonObject{{"inbound", QJsonArray{inboundTag}}}, match};
+                twin["outbound"] = outboundTag;
+                return twin;
+            }
+            auto twin = rule;
+            twin["inbound"] = QJsonArray{inboundTag};
+            twin["outbound"] = outboundTag;
+            return twin;
+        }
+
+        // Before each rule sending to "proxy" (or warp-bypass), one copy per listener whose target is not "proxy" itself:
+        // a listener's target stands in for the started profile, so its traffic matching that rule goes there instead.
+        QJsonArray withListenerTwins(const QJsonArray &rules, QList<RouteRuleOrigin> &origins,
+                                     const QList<RoutingDeps::ListenerRoute> &listeners) {
+            QList<RoutingDeps::ListenerRoute> redirected;
+            for (const auto &listener : listeners) {
+                if (listener.outboundTag != tags::proxy) redirected << listener;
+            }
+            if (redirected.isEmpty()) return rules;
+            QJsonArray res;
+            QList<RouteRuleOrigin> resOrigins;
+            const bool tracked = origins.size() == rules.size();
+            for (qsizetype i = 0; i < rules.size(); i++) {
+                const auto rule = rules[i].toObject();
+                const auto action = rule.value("action").toString();
+                const auto outbound = rule.value("outbound").toString();
+                if ((action.isEmpty() || action == "route") && !rule.contains("preferred_by") &&
+                    (outbound == tags::proxy || outbound == tags::warpBypass)) {
+                    // A rule already limited to some inbounds only concerns the listeners it lists.
+                    const bool limited = rule.contains("inbound") && !rule.value("invert").toBool();
+                    QStringList allowed;
+                    if (limited) {
+                        const auto value = rule.value("inbound");
+                        if (value.isArray()) {
+                            for (const auto &tag : value.toArray()) allowed << tag.toString();
+                        } else {
+                            allowed << value.toString();
+                        }
+                    }
+                    for (const auto &listener : redirected) {
+                        if (limited && !allowed.contains(listener.inboundTag)) continue;
+                        res.append(listenerTwin(rule, listener.inboundTag, listener.outboundTag));
+                        if (tracked) resOrigins.append({RouteRuleOriginKind::ListenerCopy, origins[i].profileRule, origins[i].name});
+                    }
                 }
                 res.append(rule);
                 if (tracked) resOrigins.append(origins[i]);
@@ -198,6 +273,21 @@ namespace Configs {
                                                 {"password", settings.inbound_pass}
                         }
                     };
+                }
+                inbounds += inboundObj;
+            }
+
+            for (const auto &route : ctx.prerequisites.routing.listeners) {
+                const auto listener = dataManager->listenersRepo->GetListener(route.listenerID);
+                if (listener == nullptr) continue;
+                QJsonObject inboundObj{
+                    {"tag", route.inboundTag},
+                    {"type", "mixed"},
+                    {"listen", listener->listen.trimmed().isEmpty() ? QStringLiteral("127.0.0.1") : listener->listen.trimmed()},
+                    {"listen_port", listener->port},
+                };
+                if (listener->HasAuth()) {
+                    inboundObj["users"] = QJsonArray{QJsonObject{{"username", listener->username}, {"password", listener->password}}};
                 }
                 inbounds += inboundObj;
             }
@@ -344,6 +434,28 @@ namespace Configs {
                         }
                         rawRouteObj["rules"] = rawRules;
                     }
+                    // The rules are verbatim, so a listener's traffic goes to its target before any of them.
+                    if (!routeDeps.listeners.isEmpty()) {
+                        QJsonArray listenerRules;
+                        QList<RouteRuleOrigin> listenerOrigins;
+                        QJsonArray listenerTags;
+                        for (const auto &listener : routeDeps.listeners) listenerTags << listener.inboundTag;
+                        listenerRules.append(QJsonObject{{"inbound", listenerTags}, {"action", "sniff"}});
+                        listenerOrigins.append({RouteRuleOriginKind::Sniff, -1, {}});
+                        for (const auto &listener : routeDeps.listeners) {
+                            listenerRules.append(QJsonObject{
+                                {"inbound", QJsonArray{listener.inboundTag}},
+                                {"action", "route"},
+                                {"outbound", listener.outboundTag},
+                            });
+                            listenerOrigins.append({RouteRuleOriginKind::ListenerFinal, -1, listener.inboundTag});
+                        }
+                        for (const auto &rule : rawRules) listenerRules.append(rule);
+                        rawRules = listenerRules;
+                        listenerOrigins.append(origins);
+                        origins = listenerOrigins;
+                        rawRouteObj["rules"] = rawRules;
+                    }
                     ctx.result->routeRuleOrigins = origins;
                     ctx.result->coreConfig["route"] = rawRouteObj;
                     return;
@@ -368,8 +480,10 @@ namespace Configs {
             if (!routeChain->isRaw) {
                 injected.sniff = QJsonObject{{"action", "sniff"}};
                 if (!settings.resolve_domain_strategy.isEmpty()) {
-                    injected.resolve = QJsonObject{
-                        {"inbound", QJsonArray{tags::mixedIn, tags::tunIn}},
+                    QJsonArray resolveInbounds{tags::mixedIn, tags::tunIn};
+                for (const auto &listener : routeDeps.listeners) resolveInbounds << listener.inboundTag;
+                injected.resolve = QJsonObject{
+                        {"inbound", resolveInbounds},
                         {"action", "resolve"},
                         {"strategy", settings.resolve_domain_strategy},
                     };
@@ -399,6 +513,7 @@ namespace Configs {
                 }
             }
             if (ctx.l3Bridge) profileRules = withL3BridgeTwins(profileRules, profileOrigins);
+            profileRules = withListenerTwins(profileRules, profileOrigins, routeDeps.listeners);
 
             QJsonObject extraCoreDirect;
             if (!ctx.result->extraCoreData->path.isEmpty())
@@ -487,6 +602,15 @@ namespace Configs {
             for (const auto& r : profileRules) routeRules.append(r);
             origins.append(profileOrigins);
             for (const auto& r : vpnAuxRules) append(r, Kind::EndpointGate, r.toObject().value("outbound").toString());
+            // A listener's target replaces the final for its traffic, whatever the final is.
+            for (const auto &listener : routeDeps.listeners) {
+                append(QJsonObject{
+                           {"inbound", QJsonArray{listener.inboundTag}},
+                           {"action", "route"},
+                           {"outbound", listener.outboundTag},
+                       },
+                       Kind::ListenerFinal, listener.inboundTag);
+            }
             for (const auto& r : l3BridgeFinalRules) append(r, Kind::L3Bridge);
             // final still names the tunnel, but nothing may reach it unmatched.
             for (const auto& r : vpnFallthroughRules) append(r, Kind::TunnelGate, finalTag);

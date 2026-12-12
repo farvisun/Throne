@@ -18,6 +18,7 @@
 
 #include "include/database/GroupsRepo.h"
 #include "include/database/IpListsRepo.h"
+#include "include/database/ListenersRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
 
@@ -206,6 +207,126 @@ namespace Configs {
 
         QList<int> unwrapChain(int entID);
 
+        // Builds profile `item` into the config as its own tagged outbound chain, as a route rule naming it needs; the tag
+        // goes into outboundMap. Shared by route rule targets and listener targets; false with ctx.error set when it cannot be.
+        bool addAuxOutbound(BuildContext &ctx, int item, int &suffix) {
+            auto &preReqs = ctx.prerequisites;
+            if (item < 0 || preReqs.routing.outboundMap.contains(item)) return true;
+            auto neededEnt = getProfile(item);
+            if (neededEnt == nullptr) {
+                ctx.error = "The routing profile is referencing outbounds that no longer exist, consider revising your settings";
+                return false;
+            }
+            if ((neededEnt->outbound != nullptr && neededEnt->outbound->IsExtraCore()) || isCustomFullConfig(neededEnt)) {
+                ctx.error = "Outbounds used in routing profile cannot use an extra core or be a custom full config";
+                return false;
+            }
+            // Only rules saved before the editor refused selectors, or raw routes, get here.
+            if (neededEnt->type == "autoselector") {
+                ctx.error = QCoreApplication::translate("Validation", "Autoselector profiles cannot be used as route rule outbound. They are inherently too heavy to be used as auxiliary outbounds.");
+                return false;
+            }
+            QList<int> hopIDs;
+            if (neededEnt->type == "chain") {
+                auto chain = neededEnt->Chain();
+                if (chain == nullptr || chain->list.isEmpty()) {
+                    ctx.error = "Chain outbound in routing profile is empty or corrupted";
+                    return false;
+                }
+                for (int hopID : chain->list) {
+                    auto hopEnt = getProfile(hopID);
+                    if (hopEnt == nullptr) {
+                        ctx.error = "Chain outbound in routing profile contains a missing profile";
+                        return false;
+                    }
+                    if ((hopEnt->outbound != nullptr && hopEnt->outbound->IsExtraCore()) || isCustomFullConfig(hopEnt) || isXrayFullConfig(hopEnt) || hopEnt->type == "chain") {
+                        ctx.error = "Chain hops in routing profile cannot use an extra core, a custom full config, or be of type chain";
+                        return false;
+                    }
+                    if (hopEnt->type == "autoselector") {
+                        ctx.error = QObject::tr("The routing profile sends traffic to %1, which holds an auto selector; such a chain can only be started, not used in routing rules")
+                                        .arg(neededEnt->outbound->DisplayTypeAndName());
+                        return false;
+                    }
+                    if (usesXrayCore(hopEnt)) ctx.proxyUsesXray = true;
+                }
+                // Reversed to match the main-chain build order: outer hop first.
+                hopIDs = {chain->list.rbegin(), chain->list.rend()};
+            } else {
+                if (usesXrayCore(neededEnt)) ctx.proxyUsesXray = true;
+                hopIDs = {item};
+            }
+            // Wrapped in its own group's landing/front, as when the profile is started on its own.
+            if (const auto group = dataManager->groupsRepo->GetGroup(neededEnt->gid); group != nullptr) {
+                if (isXrayFullConfig(neededEnt) && (group->front_proxy_id >= 0 || group->landing_proxy_id >= 0)) {
+                    ctx.error = QCoreApplication::translate("Validation", "An Xray full config used in a routing rule cannot have a group front or landing proxy.");
+                    return false;
+                }
+                for (const int proxyID : {group->landing_proxy_id, group->front_proxy_id}) {
+                    const auto proxyEnt = proxyID >= 0 ? getProfile(proxyID) : nullptr;
+                    if (proxyEnt == nullptr) continue;
+                    // No extra core starts for a route chain, and a full config would take over the shared Xray config.
+                    if ((proxyEnt->outbound != nullptr && proxyEnt->outbound->IsExtraCore()) || isCustomFullConfig(proxyEnt) || isXrayFullConfig(proxyEnt)) {
+                        ctx.error = QObject::tr("Group \"%1\" has a front or landing proxy that uses an extra core or is a full config, so its profiles cannot be routing rule outbounds").arg(group->name);
+                        return false;
+                    }
+                    if (usesXrayCore(proxyEnt)) ctx.proxyUsesXray = true;
+                }
+                if (group->landing_proxy_id >= 0) hopIDs.prepend(group->landing_proxy_id);
+                if (group->front_proxy_id >= 0) hopIDs.append(group->front_proxy_id);
+            }
+            preReqs.routing.outboundMap[item] = hopTag(tags::routeChainPrefix, suffix);
+            preReqs.routing.routeOutboundGroups << RoutingDeps::RouteOutboundGroup{hopIDs, neededEnt->type == "chain" ? neededEnt : nullptr, neededEnt};
+            suffix += static_cast<int>(hopIDs.size());
+            return true;
+        }
+
+        // Checks the enabled listeners and gives each target an outbound; the started profile's own target is "proxy".
+        bool resolveListeners(BuildContext &ctx, int &suffix) {
+            const auto listeners = dataManager->listenersRepo->GetEnabledListeners();
+            if (listeners.isEmpty()) return true;
+            const auto &settings = *dataManager->settingsRepo;
+            QHash<int, QString> usedPorts;
+            if (!settings.disable_mixed_inbound) usedPorts.insert(settings.inbound_socks_port, QObject::tr("the main mixed inbound"));
+            usedPorts.insert(settings.core_dns_in_port, QObject::tr("the core DNS inbound"));
+            for (const auto &listener : listeners) {
+                const auto name = listener->DisplayName();
+                if (listener->port < 1 || listener->port > 65535) {
+                    ctx.error = QObject::tr("Listener \"%1\" has no valid port").arg(name);
+                    return false;
+                }
+                if (const auto it = usedPorts.constFind(listener->port); it != usedPorts.cend()) {
+                    ctx.error = QObject::tr("Listener \"%1\" uses port %2, which %3 already uses").arg(name).arg(listener->port).arg(*it);
+                    return false;
+                }
+                usedPorts.insert(listener->port, QObject::tr("listener \"%1\"").arg(name));
+                const auto target = listener->targetID >= 0 ? getProfile(listener->targetID) : nullptr;
+                // A deleted target must not keep the started profile from connecting; the listener sits out until fixed.
+                if (target == nullptr) {
+                    MW_show_log(QObject::tr("Listener \"%1\" is skipped: the profile it goes through no longer exists. Pick another one in Listeners.").arg(name));
+                    continue;
+                }
+                QString outboundTag;
+                if (target->id == ctx.ent->id) {
+                    outboundTag = tags::proxy;
+                } else {
+                    if ((target->outbound != nullptr && target->outbound->IsExtraCore()) || isCustomFullConfig(target)) {
+                        ctx.error = QObject::tr("Listener \"%1\" targets %2, which uses an extra core or is a custom full config; such a profile can only be started")
+                                        .arg(name, target->outbound != nullptr ? target->outbound->DisplayTypeAndName() : QString::number(target->id));
+                        return false;
+                    }
+                    if (target->type == "autoselector" || chainSelectorHop(target) != nullptr) {
+                        ctx.error = QObject::tr("Listener \"%1\" targets an auto selector, which can only be started for now").arg(name);
+                        return false;
+                    }
+                    if (!addAuxOutbound(ctx, target->id, suffix)) return false;
+                    outboundTag = ctx.prerequisites.routing.outboundMap.at(target->id);
+                }
+                ctx.prerequisites.routing.listeners << RoutingDeps::ListenerRoute{listener->Tag(), outboundTag, listener->id};
+            }
+            return true;
+        }
+
         void calculatePrerequisites(BuildContext &ctx) {
             const auto &settings = *dataManager->settingsRepo;
             ctx.tunEnabled = settings.spmode_vpn;
@@ -237,74 +358,10 @@ namespace Configs {
             int suffix = 0;
             if (proxyPathUsesXray(ctx, ctx.ent)) ctx.proxyUsesXray = true;
             for (const auto &item: *neededOutbounds) {
-                if (item < 0 || preReqs.routing.outboundMap.contains(item)) continue;
-                auto neededEnt = getProfile(item);
-                if (neededEnt == nullptr) {
-                    ctx.error = "The routing profile is referencing outbounds that no longer exist, consider revising your settings";
-                    return;
-                }
-                if ((neededEnt->outbound != nullptr && neededEnt->outbound->IsExtraCore()) || isCustomFullConfig(neededEnt)) {
-                    ctx.error = "Outbounds used in routing profile cannot use an extra core or be a custom full config";
-                    return;
-                }
-                // Only rules saved before the editor refused selectors, or raw routes, get here.
-                if (neededEnt->type == "autoselector") {
-                    ctx.error = QCoreApplication::translate("Validation", "Autoselector profiles cannot be used as route rule outbound. They are inherently too heavy to be used as auxiliary outbounds.");
-                    return;
-                }
-                QList<int> hopIDs;
-                if (neededEnt->type == "chain") {
-                    auto chain = neededEnt->Chain();
-                    if (chain == nullptr || chain->list.isEmpty()) {
-                        ctx.error = "Chain outbound in routing profile is empty or corrupted";
-                        return;
-                    }
-                    for (int hopID : chain->list) {
-                        auto hopEnt = getProfile(hopID);
-                        if (hopEnt == nullptr) {
-                            ctx.error = "Chain outbound in routing profile contains a missing profile";
-                            return;
-                        }
-                        if ((hopEnt->outbound != nullptr && hopEnt->outbound->IsExtraCore()) || isCustomFullConfig(hopEnt) || isXrayFullConfig(hopEnt) || hopEnt->type == "chain") {
-                            ctx.error = "Chain hops in routing profile cannot use an extra core, a custom full config, or be of type chain";
-                            return;
-                        }
-                        if (hopEnt->type == "autoselector") {
-                            ctx.error = QObject::tr("The routing profile sends traffic to %1, which holds an auto selector; such a chain can only be started, not used in routing rules")
-                                            .arg(neededEnt->outbound->DisplayTypeAndName());
-                            return;
-                        }
-                        if (usesXrayCore(hopEnt)) ctx.proxyUsesXray = true;
-                    }
-                    // Reversed to match the main-chain build order: outer hop first.
-                    hopIDs = {chain->list.rbegin(), chain->list.rend()};
-                } else {
-                    if (usesXrayCore(neededEnt)) ctx.proxyUsesXray = true;
-                    hopIDs = {item};
-                }
-                // Wrapped in its own group's landing/front, as when the profile is started on its own.
-                if (const auto group = dataManager->groupsRepo->GetGroup(neededEnt->gid); group != nullptr) {
-                    if (isXrayFullConfig(neededEnt) && (group->front_proxy_id >= 0 || group->landing_proxy_id >= 0)) {
-                        ctx.error = QCoreApplication::translate("Validation", "An Xray full config used in a routing rule cannot have a group front or landing proxy.");
-                        return;
-                    }
-                    for (const int proxyID : {group->landing_proxy_id, group->front_proxy_id}) {
-                        const auto proxyEnt = proxyID >= 0 ? getProfile(proxyID) : nullptr;
-                        if (proxyEnt == nullptr) continue;
-                        // No extra core starts for a route chain, and a full config would take over the shared Xray config.
-                        if ((proxyEnt->outbound != nullptr && proxyEnt->outbound->IsExtraCore()) || isCustomFullConfig(proxyEnt) || isXrayFullConfig(proxyEnt)) {
-                            ctx.error = QObject::tr("Group \"%1\" has a front or landing proxy that uses an extra core or is a full config, so its profiles cannot be routing rule outbounds").arg(group->name);
-                            return;
-                        }
-                        if (usesXrayCore(proxyEnt)) ctx.proxyUsesXray = true;
-                    }
-                    if (group->landing_proxy_id >= 0) hopIDs.prepend(group->landing_proxy_id);
-                    if (group->front_proxy_id >= 0) hopIDs.append(group->front_proxy_id);
-                }
-                preReqs.routing.outboundMap[item] = hopTag(tags::routeChainPrefix, suffix);
-                preReqs.routing.routeOutboundGroups << RoutingDeps::RouteOutboundGroup{hopIDs, neededEnt->type == "chain" ? neededEnt : nullptr, neededEnt};
-                suffix += static_cast<int>(hopIDs.size());
+                if (!addAuxOutbound(ctx, item, suffix)) return;
             }
+
+            if (ctx.policy.listeners && !resolveListeners(ctx, suffix)) return;
 
             if (!routeChain->endpointProfileIDs.isEmpty()) {
                 QSet<int> usedProfileIDs;

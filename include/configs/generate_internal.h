@@ -59,6 +59,7 @@ namespace Configs {
             constexpr auto testChainPrefix = "proxy";
             constexpr auto testXrayFullPrefix = "xrayfull";
             constexpr auto bridgePrefix = "bridge";
+            constexpr auto listenerPrefix = "listener-";
         }
 
         // -------------------------------------------------- prefixed selectors
@@ -115,6 +116,13 @@ namespace Configs {
             };
             QList<AuxEndpointGroup> auxEndpointGroups;
             QList<QString> endpointRuleTags;
+            // The enabled listeners: each inbound tag and the outbound its "proxy" traffic and final go to.
+            struct ListenerRoute {
+                QString inboundTag;
+                QString outboundTag;
+                int listenerID = -1;
+            };
+            QList<ListenerRoute> listeners;
             // AdBlock is on and the route section defines its rule-set, so DNS rules may name it too.
             bool adblock = false;
         };

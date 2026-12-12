@@ -532,6 +532,14 @@ QString DialogRuleTester::originLabel(const Configs::RouteRuleOrigin &origin, co
             return tr("Tunnel gate (Throne)");
         case Kind::BlockFinal:
             return tr("Block the rest (Throne)");
+        case Kind::ListenerCopy: {
+            const auto source = names.rawProfile        ? tr("raw rule %1").arg(origin.profileRule + 1)
+                                : origin.name.isEmpty() ? tr("rule %1").arg(origin.profileRule + 1)
+                                                        : tr("“%1”").arg(origin.name);
+            return tr("Listener copy of %1").arg(source);
+        }
+        case Kind::ListenerFinal:
+            return tr("Listener %1 default (Throne)").arg(origin.name);
     }
     return {};
 }
