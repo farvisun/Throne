@@ -103,6 +103,7 @@ namespace Configs::SettingsSchema {
                 {"max_log_line", &SettingsValues::max_log_line, Host, UiLogLines},
                 {"log_font_family", &SettingsValues::log_font_family, Host, UiLogFont},
                 {"log_font_size", &SettingsValues::log_font_size, Host, UiLogFont},
+                {"log_compact_connections", &SettingsValues::log_compact_connections, Host},
                 {"log_file_level", &SettingsValues::log_file_level, Host},
                 {"splitter_state", &SettingsValues::splitter_state, Host},
                 {"enable_stats", &SettingsValues::enable_stats, Portable, RestartProfile},

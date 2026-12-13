@@ -89,6 +89,8 @@ namespace Configs {
         // Log view font; empty family / 0 size fall back to the built-in monospace list / the app font size.
         QString log_font_family = "";
         int log_font_size = 0;
+        // The log shows one "app → destination via profile" line per connection instead of sing-box's several.
+        bool log_compact_connections = true;
         // On-disk diagnostic log only; log_level is the core's browser verbosity.
         QString log_file_level = "debug";
         QString splitter_state = "";

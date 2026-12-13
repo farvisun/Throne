@@ -363,6 +363,7 @@ namespace Configs {
                     ctx.result->liveTags[target->id] = outboundTag;
                 }
                 ctx.prerequisites.routing.listeners << RoutingDeps::ListenerRoute{listener->Tag(), outboundTag, listener->id};
+                ctx.result->inboundNames.insert(listener->Tag(), name);
             }
             return true;
         }

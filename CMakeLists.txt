@@ -594,6 +594,7 @@ set(PROJECT_SOURCES
         include/ui/profile/edit_masterdns.ui
         include/stats/connections/connectionLister.hpp
         src/stats/connectionLister/connectionLister.cpp
+        src/stats/connectionLister/ConnectionLog.cpp
         include/sys/windows/eventHandler.h
         include/configs/baseConfig.h
         include/configs/common/DialFields.h

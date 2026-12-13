@@ -17,6 +17,8 @@
 #include "include/ui/setting/ThemeManager.hpp"
 #include "include/ui/utils/ThemedIcon.hpp"
 #include "include/ui/utils/ReadableText.h"
+#include "include/global/RunningProfiles.hpp"
+#include "include/stats/connections/ConnectionLog.hpp"
 
 using Qv2ray::ui::LogLevel;
 
@@ -212,6 +214,7 @@ bool MainWindow::logLineVisible(const LogLine &line) const {
 }
 
 void MainWindow::setupLogView() {
+    m_logCompactConnections = Configs::dataManager->settingsRepo->log_compact_connections;
     qvLogDocument->setUndoRedoEnabled(false);
     ui->masterLogBrowser->setUndoRedoEnabled(false);
     ui->masterLogBrowser->setDocument(qvLogDocument);
@@ -298,10 +301,20 @@ void MainWindow::log_process_loop() {
         const QRegularExpression hide = logHidePattern;
         logMutex.unlock();
 
+        const bool compact = m_logCompactConnections.load();
+        Stats::ConnectionLog::Names names;
+        if (compact) {
+            const auto running = Configs::GetRunningRouteRules();
+            names = {running.outboundNames, running.inboundNames};
+        }
         QString batchToPrint;
         for (const auto& entry : pending) {
             for (auto logLine : entry.split('\n')) {
                 if (logLine.endsWith('\r')) logLine.chop(1);
+                if (compact) {
+                    if (Stats::ConnectionLog::IsCovered(logLine)) continue;
+                    Stats::ConnectionLog::Rewrite(logLine, names);
+                }
                 if (!shouldPrintLog(logLine, hide)) continue;
                 // QTextCursor::insertText starts a new block at these; keep each log line a single block.
                 for (QChar &c : logLine) {
@@ -460,6 +473,16 @@ void MainWindow::updateLogStatus() {
 void MainWindow::on_masterLogBrowser_customContextMenuRequested(const QPoint &pos) {
     const std::unique_ptr<QMenu> menu(ui->masterLogBrowser->createStandardContextMenu());
     menu->addSeparator();
+
+    auto *compact = menu->addAction(tr("One line per connection"));
+    compact->setCheckable(true);
+    compact->setChecked(m_logCompactConnections.load());
+    compact->setToolTip(tr("Show each connection as \"app → destination via profile\" instead of the core's several lines."));
+    connect(compact, &QAction::toggled, this, [this](bool on) {
+        m_logCompactConnections = on;
+        Configs::dataManager->settingsRepo->log_compact_connections = on;
+        Configs::dataManager->settingsRepo->Save();
+    });
 
     auto *action_clear = menu->addAction(tr("Clear"));
     connect(action_clear, &QAction::triggered, this, [=,this] {

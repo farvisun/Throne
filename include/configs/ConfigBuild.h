@@ -61,6 +61,8 @@ namespace Configs
         QMap<QString, int> vpnEndpointProfiles;
         // Rule-addressable outbound tag -> the profile it stands for, so connections are named after it.
         QHash<QString, QString> outboundNames;
+        // Listener inbound tag -> the listener's name, so log lines say which listener a connection came in on.
+        QHash<QString, QString> inboundNames;
         // Every profile the config was built from, chain hops and route members included.
         QSet<int> involvedProfiles;
         // The profiles besides the started one that got an outbound of their own: id -> what sends traffic there.

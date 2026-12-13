@@ -340,7 +340,7 @@ namespace Engine {
             m_stats->setOutboundNames(result->outboundNames);
             Configs::SetRunningProfiles(result->involvedProfiles);
             Configs::SetRunningRoute(result->routeId);
-            Configs::SetRunningRouteRules({result->routeRuleOrigins, result->outboundNames, result->vpnEndpointProfiles});
+            Configs::SetRunningRouteRules({result->routeRuleOrigins, result->outboundNames, result->vpnEndpointProfiles, result->inboundNames});
             for (auto it = result->liveProfiles.cbegin(); it != result->liveProfiles.cend(); ++it) {
                 if (it.key() == ent->id) continue;
                 const auto live = Configs::dataManager->profilesRepo->GetProfile(it.key());

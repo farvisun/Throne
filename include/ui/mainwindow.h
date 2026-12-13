@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QMainWindow>
+#include <atomic>
 #include <include/global/HTTPRequestHelper.hpp>
 #ifndef Q_MOC_RUN
 #include <core/gen/libcore.pb.h>
@@ -346,6 +347,8 @@ private:
     int m_profilesScrollValue = 0;
 
     QRegularExpression logHidePattern;
+    // log_compact_connections, read by the log thread: one reworded line per connection.
+    std::atomic<bool> m_logCompactConnections{true};
     QMutex logMutex;
     QQueue<QString> logQueue;
     QWaitCondition logWaiter;

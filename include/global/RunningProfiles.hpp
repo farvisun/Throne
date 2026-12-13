@@ -50,6 +50,7 @@ namespace Configs
         QList<RouteRuleOrigin> origins;
         QHash<QString, QString> outboundNames;
         QMap<QString, int> vpnEndpointProfiles;
+        QHash<QString, QString> inboundNames;
     };
 
     void SetRunningRouteRules(const RunningRouteRules &rules);
