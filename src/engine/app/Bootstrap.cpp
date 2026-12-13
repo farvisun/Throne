@@ -202,7 +202,7 @@ namespace Engine::Bootstrap {
     }
 
     void SetSoftwareNames() {
-        software_name = "Throne";
+        software_name = THRONE_APP_NAME;
         software_core_name = "sing-box";
     }
 
@@ -219,7 +219,7 @@ namespace Engine::Bootstrap {
 #ifdef NKR_CPP_USE_APPDATA
         res.useAppdata = true;
 #endif
-        QCoreApplication::setApplicationName("Throne");
+        QCoreApplication::setApplicationName(THRONE_APP_NAME);
         if (res.useAppdata) {
             if (!res.appdataDir.isEmpty()) {
                 res.wd.setPath(relativeBase.absoluteFilePath(res.appdataDir));

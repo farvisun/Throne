@@ -74,6 +74,11 @@ if (NKR_PACKAGE OR NKR_PACKAGE_MACOS)
     nkr_add_compile_definitions(NKR_CPP_USE_APPDATA)
 endif ()
 
+# A side-by-side build (e.g. ThroneB) gets its own name, data folder, bundle id and icon.
+set(THRONE_APP_NAME "Throne" CACHE STRING "App name; also names the data folder and the macOS bundle")
+set(THRONE_MACOS_ICON "${CMAKE_SOURCE_DIR}/res/Throne.icns" CACHE FILEPATH "macOS bundle icon")
+nkr_add_compile_definitions(THRONE_APP_NAME="${THRONE_APP_NAME}")
+
 # Distro packaging hooks: a core reached through a PATH wrapper, and prefixes the app cannot chmod itself.
 if (NKR_CORE_IN_PATH)
     nkr_add_compile_definitions(NKR_CORE_IN_PATH)
@@ -941,16 +946,18 @@ set_property(TARGET Throne PROPERTY AUTORCC ON)
 
 # Target Source macOS
 
-set(MACOSX_ICON ${CMAKE_SOURCE_DIR}/res/Throne.icns)
+set(MACOSX_ICON ${THRONE_MACOS_ICON})
+get_filename_component(MACOSX_ICON_NAME ${MACOSX_ICON} NAME)
 if (APPLE)
     target_sources(Throne PRIVATE ${MACOSX_ICON})
 endif ()
 
 set_target_properties(Throne PROPERTIES
-        MACOSX_BUNDLE_ICON_FILE "Throne.icns"
+        MACOSX_BUNDLE_ICON_FILE "${MACOSX_ICON_NAME}"
         RESOURCE ${MACOSX_ICON}
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/res/MacOSXBundleInfo.plist
-        MACOSX_BUNDLE_GUI_IDENTIFIER moe.Throne.macosx
+        MACOSX_BUNDLE_BUNDLE_NAME "${THRONE_APP_NAME}"
+        MACOSX_BUNDLE_GUI_IDENTIFIER moe.${THRONE_APP_NAME}.macosx
         MACOSX_BUNDLE TRUE
         WIN32_EXECUTABLE TRUE
 )

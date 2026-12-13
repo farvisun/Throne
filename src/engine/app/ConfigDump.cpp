@@ -301,7 +301,7 @@ namespace Engine {
         }
 #endif
         QCoreApplication app(argc, argv);
-        QCoreApplication::setApplicationName("Throne");
+        QCoreApplication::setApplicationName(THRONE_APP_NAME);
         Logging::EnableStdSink(Logging::Level::Info);
 
         QStringList arguments = QCoreApplication::arguments();
