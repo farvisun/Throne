@@ -9,6 +9,7 @@
 #include "include/stats/StatsSink.hpp"
 #include <include/stats/connections/connectionLister.hpp>
 #include "include/stats/traffic/TrafficStatsManager.hpp"
+#include "include/stats/connections/UsageTracker.hpp"
 #include "include/global/LocalNetwork.hpp"
 
 #include <algorithm>
@@ -283,6 +284,12 @@ namespace Stats
             rows.append(std::move(c));
         }
         speedSamples_ = newSamples; // drop ids for connections that have closed
+        {
+            QList<UsageKeys> live;
+            live.reserve(rows.size());
+            for (const auto& c : rows) live.append(UsageKeysFor(c));
+            usage_tracker->SetLive(live);
+        }
 
         // Credits the live set plus the newly closed (deduped by id), so a connection that opened and closed between polls still counts.
         auto credit = [&](const libcore::ConnectionMetaData& cm, const QString& id, qint64 curUp, qint64 curDown)
@@ -298,6 +305,7 @@ namespace Stats
             if (dUp < 0) dUp = 0;
             if (dDown < 0) dDown = 0;
             if (dUp == 0 && dDown == 0) return;
+            usage_tracker->Add(nowMs, UsageKeysFor(metaFromProto(cm, localLabel, outboundNames)), dUp, dDown);
             QString name = QString::fromStdString(cm.process.value());
             if (name.isEmpty()) name = "Unknown";
             trafficStatsManager->AddAppDelta(name, QString::fromStdString(cm.process_path.value()), dUp, dDown);

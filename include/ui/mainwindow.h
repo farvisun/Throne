@@ -310,6 +310,10 @@ private:
     QTimer *connectionFilterDebounce = nullptr;
     QToolButton *connectionExpandButton = nullptr;
     QToolButton *connectionCloseAllButton = nullptr;
+    QToolButton *connectionFilterButton = nullptr;
+    QToolButton *connectionUsageButton = nullptr;
+    class UsagePanel *connectionUsagePanel = nullptr;
+    class QSplitter *connectionUsageSplitter = nullptr;
     QIcon connectionCloseIcon;
     QIcon connectionExpandIcon;
     QIcon connectionCollapseIcon;
@@ -615,6 +619,7 @@ private:
     RuleToggle toggleRuleInCurrentRoute(const QString &rawRule, const Configs::SimpleTarget &target);
 
     void setupConnectionFilter();
+    void setupConnectionUsage();
 
     void restoreConnectionSort();
 

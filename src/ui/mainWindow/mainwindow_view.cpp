@@ -1,4 +1,5 @@
 #include "include/ui/mainwindow.h"
+#include "include/ui/stats/UsagePanel.h"
 #include "NkrVersion.h"
 
 #include <algorithm>
@@ -254,6 +255,7 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     refresh_speed_label();
 
     const auto running = runningSnapshot();
+    if (connectionUsagePanel != nullptr) connectionUsagePanel->setRunning(running != nullptr);
     const auto [group_name, runningDetail] = runningContextOf(running.get(), vpnAuth()->exitStateText());
     refresh_status_dot();
     const QStringList liveLines = running != nullptr ? liveConnectionLines(running->id) : QStringList();

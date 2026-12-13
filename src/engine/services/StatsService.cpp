@@ -1,3 +1,5 @@
+#include "include/stats/connections/UsageTracker.hpp"
+#include <QDateTime>
 #include "include/engine/services/StatsService.h"
 
 #include <QMetaObject>
@@ -46,6 +48,7 @@ namespace Engine {
     }
 
     void StatsService::beginRun(const QList<Configs::TrafficChainGroup> &chainGroups) {
+        Stats::usage_tracker->Reset(QDateTime::currentMSecsSinceEpoch());
         Stats::trafficLooper->SetChainGroups(chainGroups);
         Stats::trafficLooper->loop_enabled = true;
         Stats::connection_lister->suspend = false;

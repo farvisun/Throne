@@ -83,6 +83,14 @@ public:
         if (QLineEdit *edit = editForColumn(column)) edit->clear();
     }
 
+    // Shows the filter row with only this column's text set, e.g. from a click in the usage panel.
+    void showOnly(int column, const QString &text) {
+        for (QLineEdit *edit : filterEdits()) {
+            if (edit != editForColumn(column)) edit->clear();
+        }
+        if (QLineEdit *edit = editForColumn(column)) edit->setText(text);
+    }
+
     Filters filters() const {
         return {textFor(ConnectionsTreeModel::ColSource), textFor(ConnectionsTreeModel::ColTarget),
                 textFor(ConnectionsTreeModel::ColProtocol), textFor(ConnectionsTreeModel::ColOutbound)};

@@ -91,6 +91,13 @@ namespace Configs {
         int log_font_size = 0;
         // The log shows one "app → destination via profile" line per connection instead of sing-box's several.
         bool log_compact_connections = true;
+        // The Connections tab's usage panel: shown, grouped by (Stats::UsageGroup), speed (0) or data (1), period in
+        // seconds (0: since connected), and the splitter between it and the list.
+        bool connection_usage_shown = true;
+        int connection_usage_group = 0;
+        int connection_usage_metric = 0;
+        int connection_usage_window = 60;
+        QString connection_usage_splitter = "";
         // On-disk diagnostic log only; log_level is the core's browser verbosity.
         QString log_file_level = "debug";
         QString splitter_state = "";

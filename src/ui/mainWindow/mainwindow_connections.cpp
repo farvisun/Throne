@@ -19,6 +19,10 @@
 #include "include/ui/utils/ConnectionsTreeModel.h"
 #include "include/ui/utils/EmptyStateOverlay.h"
 #include "include/ui/utils/ThemedIcon.hpp"
+#include "include/ui/stats/UsagePanel.h"
+#include "include/ui/setting/ThemeManager.hpp"
+
+#include <QSplitter>
 
 #include <algorithm>
 #include <array>
@@ -291,6 +295,46 @@ void MainWindow::setupConnectionList()
     });
 
     syncConnectionSourceColumn();
+    setupConnectionUsage();
+}
+
+void MainWindow::setupConnectionUsage()
+{
+    // The list moves into a splitter, with the usage panel at its leading side.
+    auto* layout = ui->connections_tab->layout();
+    layout->removeWidget(ui->connections);
+    connectionUsageSplitter = new QSplitter(Qt::Horizontal, ui->connections_tab);
+    connectionUsageSplitter->setChildrenCollapsible(false);
+    connectionUsagePanel = new UsagePanel(connectionUsageSplitter);
+    connectionUsagePanel->setMinimumWidth(240);
+    connectionUsageSplitter->addWidget(connectionUsagePanel);
+    connectionUsageSplitter->addWidget(ui->connections);
+    connectionUsageSplitter->setStretchFactor(0, 0);
+    connectionUsageSplitter->setStretchFactor(1, 1);
+    layout->addWidget(connectionUsageSplitter);
+
+    auto* settings = Configs::dataManager->settingsRepo.get();
+    if (!settings->connection_usage_splitter.isEmpty())
+        connectionUsageSplitter->restoreState(QByteArray::fromBase64(settings->connection_usage_splitter.toLatin1()));
+    else
+        connectionUsageSplitter->setSizes({380, 900});
+    connect(connectionUsageSplitter, &QSplitter::splitterMoved, this, [this]
+    {
+        auto* s = Configs::dataManager->settingsRepo.get();
+        s->connection_usage_splitter = QString::fromLatin1(connectionUsageSplitter->saveState().toBase64());
+        s->Save();
+    });
+    connectionUsagePanel->setVisible(settings->connection_usage_shown);
+    connectionUsagePanel->setRunning(runningSnapshot() != nullptr);
+
+    connect(connectionUsagePanel, &UsagePanel::filterRequested, this, [this](Stats::UsageGroup group, const QString& name)
+    {
+        int column = ConnectionsTreeModel::ColTarget;
+        if (group == Stats::UsageGroup::Profile) column = ConnectionsTreeModel::ColOutbound;
+        else if (group == Stats::UsageGroup::Source) column = ConnectionsTreeModel::ColSource;
+        if (connectionFilterButton != nullptr) connectionFilterButton->setChecked(true);
+        connectionFilterHeader->showOnly(column, name);
+    });
 }
 
 void MainWindow::restoreConnectionSort()
@@ -322,6 +366,7 @@ void MainWindow::applyConnectionSort(Stats::ConnectionSort sort)
 void MainWindow::setupConnectionFilter()
 {
     auto* btnFilter = new QToolButton(this);
+    connectionFilterButton = btnFilter;
     btnFilter->setIcon(ThemedIcon(QStringLiteral("funnel")));
     btnFilter->setToolTip(tr("Enable Filter"));
     btnFilter->setCheckable(true);
@@ -349,7 +394,19 @@ void MainWindow::setupConnectionFilter()
     graphOptionsButton->setToolTip(tr("Graph options"));
     connect(graphOptionsButton, &QToolButton::clicked, this, &MainWindow::show_traffic_graph_options);
 
-    auto* connectionButtons = buttonGroup({btnFilter, connectionExpandButton, connectionCloseAllButton});
+    connectionUsageButton = new QToolButton(this);
+    connectionUsageButton->setCheckable(true);
+    connectionUsageButton->setChecked(Configs::dataManager->settingsRepo->connection_usage_shown);
+    connectionUsageButton->setIcon(UsageBarsIcon(palette().color(QPalette::ButtonText)));
+    connectionUsageButton->setToolTip(tr("Show what uses the network"));
+    connect(connectionUsageButton, &QToolButton::toggled, this, [this](bool shown)
+    {
+        if (connectionUsagePanel != nullptr) connectionUsagePanel->setVisible(shown);
+        Configs::dataManager->settingsRepo->connection_usage_shown = shown;
+        Configs::dataManager->settingsRepo->Save();
+    });
+
+    auto* connectionButtons = buttonGroup({connectionUsageButton, btnFilter, connectionExpandButton, connectionCloseAllButton});
     // A tab widget has one top-right corner, so the Logs and Graph tabs' buttons share it.
     auto* logButtons = buttonGroup({logJumpLatestButton, logFilterButton});
     auto* corner = buttonGroup({logButtons, connectionButtons, graphOptionsButton});
@@ -457,6 +514,7 @@ void MainWindow::setupConnectionSortMenu()
 
 void MainWindow::refreshConnectionIcons()
 {
+    if (connectionUsageButton != nullptr) connectionUsageButton->setIcon(UsageBarsIcon(palette().color(QPalette::ButtonText)));
     const QColor color = palette().color(QPalette::ButtonText);
     connectionCloseIcon = RecolorIcon(":/icon/material/cancel.png", color);
     connectionExpandIcon = FoldIcon(true, color);

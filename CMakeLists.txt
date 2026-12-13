@@ -523,9 +523,11 @@ set(PROJECT_SOURCES
         include/ui/stats/dialog_traffic_stats.h
         include/ui/stats/dialog_traffic_stats.ui
         src/ui/stats/TrafficChartWidget.cpp
+        src/ui/stats/UsagePanel.cpp
         include/ui/stats/TrafficDashboard.h
         src/ui/stats/TrafficDashboard.cpp
         include/ui/stats/TrafficChartWidget.h
+        include/ui/stats/UsagePanel.h
 
         src/ui/stats/RuntimeStatsWidget.cpp
         include/ui/stats/RuntimeStatsWidget.h
@@ -595,6 +597,7 @@ set(PROJECT_SOURCES
         include/stats/connections/connectionLister.hpp
         src/stats/connectionLister/connectionLister.cpp
         src/stats/connectionLister/ConnectionLog.cpp
+        src/stats/connectionLister/UsageTracker.cpp
         include/sys/windows/eventHandler.h
         include/configs/baseConfig.h
         include/configs/common/DialFields.h
