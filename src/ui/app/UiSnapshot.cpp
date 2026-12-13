@@ -19,6 +19,7 @@
 #include "include/ui/setting/dialog_dev_proxy.h"
 #include "include/ui/setting/dialog_scenes.h"
 #include "include/database/ScenesRepo.h"
+#include "include/ui/stats/UsagePanel.h"
 #include "include/engine/EngineHost.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/services/SceneService.h"
@@ -74,7 +75,13 @@ namespace UiSnapshot {
         QTimer::singleShot(at, mainWindow, [mainWindow] { save(mainWindow, QStringLiteral("main")); });
         // The bottom pane's pages, each on the main window.
         const QList<QPair<int, QString>> pages = {{0, QStringLiteral("main-logs")}, {2, QStringLiteral("main-graph")},
-                                                  {3, QStringLiteral("main-runtime")}, {1, QString()}};
+                                                  {3, QStringLiteral("main-runtime")}, {1, QStringLiteral("main-connections")}};
+        // THRONE_UI_SNAPSHOT_USAGE_FILTER=<name>: acts as a click on that usage panel row before the Connections capture.
+        if (const auto filter = qEnvironmentVariable("THRONE_UI_SNAPSHOT_USAGE_FILTER"); !filter.isEmpty()) {
+            QTimer::singleShot(at + 900 * static_cast<int>(pages.size()) - 300, mainWindow, [mainWindow, filter] {
+                if (auto *panel = mainWindow->findChild<UsagePanel *>()) emit panel->filterRequested(panel->group(), filter);
+            });
+        }
         for (const auto &[index, name] : pages) {
             at += 900;
             QTimer::singleShot(at, mainWindow, [mainWindow, index, name] {
@@ -83,6 +90,14 @@ namespace UiSnapshot {
             });
         }
         at += 1200;
+        // THRONE_UI_SNAPSHOT_MAIN_ONLY=1: just the main window pages, then quit after any hold.
+        if (qEnvironmentVariableIntValue("THRONE_UI_SNAPSHOT_MAIN_ONLY") == 1) {
+            at += qMax(0, qEnvironmentVariableIntValue("THRONE_UI_SNAPSHOT_HOLD")) * 1000;
+            QTimer::singleShot(at, mainWindow, [mainWindow] {
+                QMetaObject::invokeMethod(mainWindow, "on_menu_exit_triggered", Qt::QueuedConnection);
+            });
+            return;
+        }
         captureDialog(mainWindow, "on_menu_listeners_triggered", QStringLiteral("listeners"), at);
         at += 2000;
         captureDialog(mainWindow, "on_menu_basic_settings_triggered", QStringLiteral("settings"), at);
