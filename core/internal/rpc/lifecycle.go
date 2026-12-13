@@ -12,6 +12,7 @@ import (
 	"ThroneCore/internal/boxmain"
 	"ThroneCore/internal/probe"
 	"ThroneCore/internal/process"
+	"ThroneCore/internal/routelog"
 	"ThroneCore/internal/sysdns"
 	"ThroneCore/internal/xray"
 
@@ -116,7 +117,11 @@ func (s *server) Start(ctx context.Context, in *gen.LoadConfigReq) (out *gen.Err
 
 	var routeRules []option.Rule
 	var probeRoutes probe.XrayProbeRoutes
-	box, cancel, err := boxmain.Create([]byte(*in.CoreConfig), stack.PublishBoxContext, func(options *option.Options) {
+	onCreated := func(ctx context.Context) {
+		stack.PublishBoxContext(ctx)
+		routelog.Register(ctx)
+	}
+	box, cancel, err := boxmain.Create([]byte(*in.CoreConfig), onCreated, func(options *option.Options) {
 		if options.Route != nil {
 			routeRules = options.Route.Rules
 		}
