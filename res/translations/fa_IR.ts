@@ -1648,6 +1648,14 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <source>backup for %1</source>
         <translation>پشتیبان %1</translation>
     </message>
+    <message>
+        <source>Other</source>
+        <translation>سایر</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>سیستم</translation>
+    </message>
 </context>
 <context>
     <name>DialogAbout</name>
@@ -5708,6 +5716,18 @@ Error: %2</source>
     <message>
         <source>Failover</source>
         <translation>جایگزینی خودکار</translation>
+    </message>
+    <message>
+        <source>One line per connection</source>
+        <translation>یک خط برای هر اتصال</translation>
+    </message>
+    <message>
+        <source>Show each connection as &quot;app → destination via profile&quot; instead of the core&apos;s several lines.</source>
+        <translation>هر اتصال را به شکل «برنامه ← مقصد از طریق پروفایل» نشان بده، به جای چند خطی که هسته می‌نویسد.</translation>
+    </message>
+    <message>
+        <source>Show what uses the network</source>
+        <translation>نمایش آنچه از شبکه استفاده می‌کند</translation>
     </message>
 </context>
 <context>
@@ -10355,6 +10375,128 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Type to search profiles</source>
         <translation>برای جستجوی پروفایل تایپ کنید</translation>
+    </message>
+</context>
+<context>
+    <name>UsageBarsView</name>
+    <message>
+        <source>%1 open</source>
+        <translation>%1 باز</translation>
+    </message>
+    <message>
+        <source>Click to list its connections.</source>
+        <translation>برای دیدن اتصال‌هایش کلیک کنید.</translation>
+    </message>
+    <message>
+        <source>Download: %1</source>
+        <translation>دانلود: %1</translation>
+    </message>
+    <message>
+        <source>Open connections: %1</source>
+        <translation>اتصال‌های باز: %1</translation>
+    </message>
+    <message>
+        <source>Other (%1)</source>
+        <translation>سایر (%1)</translation>
+    </message>
+    <message>
+        <source>Share: %1%</source>
+        <translation>سهم: %1%</translation>
+    </message>
+    <message>
+        <source>Upload: %1</source>
+        <translation>آپلود: %1</translation>
+    </message>
+</context>
+<context>
+    <name>UsagePanel</name>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 ساعت</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 دقیقه</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 ثانیه</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Average speed over the period</source>
+        <translation>میانگین سرعت در این بازه</translation>
+    </message>
+    <message>
+        <source>Connect a profile to see what uses the network.</source>
+        <translation>یک پروفایل را وصل کنید تا ببینید چه چیزی از شبکه استفاده می‌کند.</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>حجم</translation>
+    </message>
+    <message>
+        <source>Data moved during the period</source>
+        <translation>حجم داده‌ی جابه‌جا شده در این بازه</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>میزبان‌ها</translation>
+    </message>
+    <message>
+        <source>No traffic in the last %1.</source>
+        <translation>در %1 گذشته ترافیکی نبوده است.</translation>
+    </message>
+    <message>
+        <source>No traffic since connecting.</source>
+        <translation>از زمان اتصال ترافیکی نبوده است.</translation>
+    </message>
+    <message>
+        <source>Period the bars cover</source>
+        <translation>بازه‌ای که نمودار نشان می‌دهد</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>پروفایل‌ها</translation>
+    </message>
+    <message>
+        <source>Since connected</source>
+        <translation>از زمان اتصال</translation>
+    </message>
+    <message>
+        <source>Sources</source>
+        <translation>مبدأها</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>سرعت</translation>
+    </message>
+    <message>
+        <source>Traffic per app on this machine</source>
+        <translation>ترافیک هر برنامه روی این دستگاه</translation>
+    </message>
+    <message>
+        <source>Traffic per device: this machine or a LAN client</source>
+        <translation>ترافیک هر دستگاه: همین دستگاه یا دستگاهی در شبکه‌ی محلی</translation>
+    </message>
+    <message>
+        <source>Traffic per profile it went through</source>
+        <translation>ترافیک هر پروفایلی که از آن گذشته</translation>
+    </message>
+    <message>
+        <source>Traffic per site, subdomains counted together</source>
+        <translation>ترافیک هر سایت، با زیردامنه‌ها روی هم</translation>
+    </message>
+    <message>
+        <source>over %1</source>
+        <translation>در %1 گذشته</translation>
+    </message>
+    <message>
+        <source>since connected</source>
+        <translation>از زمان اتصال</translation>
     </message>
 </context>
 </TS>

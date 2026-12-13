@@ -10722,6 +10722,18 @@ Error: %2</source>
         <source>Failover</source>
         <translation>故障转移</translation>
     </message>
+    <message>
+        <source>One line per connection</source>
+        <translation>每个连接一行</translation>
+    </message>
+    <message>
+        <source>Show each connection as &quot;app → destination via profile&quot; instead of the core&apos;s several lines.</source>
+        <translation>将每个连接显示为“应用 → 目标 经由 配置档”，而不是核心输出的多行。</translation>
+    </message>
+    <message>
+        <source>Show what uses the network</source>
+        <translation>显示占用网络的项目</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -12711,6 +12723,14 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     <message>
         <source>backup for %1</source>
         <translation>%1 的备用</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>系统</translation>
     </message>
 </context>
 <context>
@@ -19043,6 +19063,128 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Type to search profiles</source>
         <translation>输入以搜索配置</translation>
+    </message>
+</context>
+<context>
+    <name>UsageBarsView</name>
+    <message>
+        <source>%1 open</source>
+        <translation>%1 个打开</translation>
+    </message>
+    <message>
+        <source>Click to list its connections.</source>
+        <translation>点击列出其连接。</translation>
+    </message>
+    <message>
+        <source>Download: %1</source>
+        <translation>下载：%1</translation>
+    </message>
+    <message>
+        <source>Open connections: %1</source>
+        <translation>打开的连接：%1</translation>
+    </message>
+    <message>
+        <source>Other (%1)</source>
+        <translation>其他（%1）</translation>
+    </message>
+    <message>
+        <source>Share: %1%</source>
+        <translation>占比：%1%</translation>
+    </message>
+    <message>
+        <source>Upload: %1</source>
+        <translation>上传：%1</translation>
+    </message>
+</context>
+<context>
+    <name>UsagePanel</name>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 小时</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Average speed over the period</source>
+        <translation>该时段内的平均速度</translation>
+    </message>
+    <message>
+        <source>Connect a profile to see what uses the network.</source>
+        <translation>连接一个配置档以查看哪些在使用网络。</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>流量</translation>
+    </message>
+    <message>
+        <source>Data moved during the period</source>
+        <translation>该时段内传输的数据量</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>主机</translation>
+    </message>
+    <message>
+        <source>No traffic in the last %1.</source>
+        <translation>最近 %1 内没有流量。</translation>
+    </message>
+    <message>
+        <source>No traffic since connecting.</source>
+        <translation>自连接以来没有流量。</translation>
+    </message>
+    <message>
+        <source>Period the bars cover</source>
+        <translation>条形图覆盖的时段</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>配置档</translation>
+    </message>
+    <message>
+        <source>Since connected</source>
+        <translation>自连接以来</translation>
+    </message>
+    <message>
+        <source>Sources</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <source>Traffic per app on this machine</source>
+        <translation>本机每个应用的流量</translation>
+    </message>
+    <message>
+        <source>Traffic per device: this machine or a LAN client</source>
+        <translation>每个设备的流量：本机或局域网客户端</translation>
+    </message>
+    <message>
+        <source>Traffic per profile it went through</source>
+        <translation>经过的每个配置档的流量</translation>
+    </message>
+    <message>
+        <source>Traffic per site, subdomains counted together</source>
+        <translation>每个站点的流量，子域名合并计算</translation>
+    </message>
+    <message>
+        <source>over %1</source>
+        <translation>最近 %1</translation>
+    </message>
+    <message>
+        <source>since connected</source>
+        <translation>自连接以来</translation>
     </message>
 </context>
 </TS>

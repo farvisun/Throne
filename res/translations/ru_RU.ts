@@ -10810,6 +10810,18 @@ Error: %2</source>
         <source>Failover</source>
         <translation>Резервирование</translation>
     </message>
+    <message>
+        <source>One line per connection</source>
+        <translation>Одна строка на соединение</translation>
+    </message>
+    <message>
+        <source>Show each connection as &quot;app → destination via profile&quot; instead of the core&apos;s several lines.</source>
+        <translation>Показывать каждое соединение как «приложение → назначение через профиль» вместо нескольких строк ядра.</translation>
+    </message>
+    <message>
+        <source>Show what uses the network</source>
+        <translation>Показать, что использует сеть</translation>
+    </message>
 </context>
 <context>
     <name>OtpItem</name>
@@ -12748,6 +12760,14 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>backup for %1</source>
         <translation>резерв для %1</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Система</translation>
     </message>
 </context>
 <context>
@@ -19195,6 +19215,128 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Type to search profiles</source>
         <translation>Введите для поиска профиля</translation>
+    </message>
+</context>
+<context>
+    <name>UsageBarsView</name>
+    <message>
+        <source>%1 open</source>
+        <translation>открыто: %1</translation>
+    </message>
+    <message>
+        <source>Click to list its connections.</source>
+        <translation>Нажмите, чтобы показать его соединения.</translation>
+    </message>
+    <message>
+        <source>Download: %1</source>
+        <translation>Загрузка: %1</translation>
+    </message>
+    <message>
+        <source>Open connections: %1</source>
+        <translation>Открытые соединения: %1</translation>
+    </message>
+    <message>
+        <source>Other (%1)</source>
+        <translation>Другое (%1)</translation>
+    </message>
+    <message>
+        <source>Share: %1%</source>
+        <translation>Доля: %1%</translation>
+    </message>
+    <message>
+        <source>Upload: %1</source>
+        <translation>Отдача: %1</translation>
+    </message>
+</context>
+<context>
+    <name>UsagePanel</name>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 ч</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 мин</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 с</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>Приложения</translation>
+    </message>
+    <message>
+        <source>Average speed over the period</source>
+        <translation>Средняя скорость за период</translation>
+    </message>
+    <message>
+        <source>Connect a profile to see what uses the network.</source>
+        <translation>Подключите профиль, чтобы увидеть, что использует сеть.</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>Объём</translation>
+    </message>
+    <message>
+        <source>Data moved during the period</source>
+        <translation>Объём данных за период</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>Узлы</translation>
+    </message>
+    <message>
+        <source>No traffic in the last %1.</source>
+        <translation>Нет трафика за последние %1.</translation>
+    </message>
+    <message>
+        <source>No traffic since connecting.</source>
+        <translation>Нет трафика с момента подключения.</translation>
+    </message>
+    <message>
+        <source>Period the bars cover</source>
+        <translation>Период, который охватывают полосы</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Профили</translation>
+    </message>
+    <message>
+        <source>Since connected</source>
+        <translation>С подключения</translation>
+    </message>
+    <message>
+        <source>Sources</source>
+        <translation>Источники</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Скорость</translation>
+    </message>
+    <message>
+        <source>Traffic per app on this machine</source>
+        <translation>Трафик по приложениям на этом компьютере</translation>
+    </message>
+    <message>
+        <source>Traffic per device: this machine or a LAN client</source>
+        <translation>Трафик по устройствам: этот компьютер или клиент в LAN</translation>
+    </message>
+    <message>
+        <source>Traffic per profile it went through</source>
+        <translation>Трафик по профилям, через которые он прошёл</translation>
+    </message>
+    <message>
+        <source>Traffic per site, subdomains counted together</source>
+        <translation>Трафик по сайтам, поддомены считаются вместе</translation>
+    </message>
+    <message>
+        <source>over %1</source>
+        <translation>за %1</translation>
+    </message>
+    <message>
+        <source>since connected</source>
+        <translation>с подключения</translation>
     </message>
 </context>
 </TS>
